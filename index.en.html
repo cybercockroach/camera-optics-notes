@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1-Minute Optics &amp; Sensor Field Notes</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --border: #d0d7de;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .nav-brand:hover { background: #e5e7eb; }
+    .nav-btn {
+      font-size: 0.9em;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .copy-btn {
+      display: none;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: #ffffff;
+      background: #0a66c2;
+      border: 1px solid #0a66c2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #004182; border-color: #004182; }
+    .copy-btn-secondary {
+      color: #0a66c2;
+      background: #ffffff;
+    }
+    .copy-btn-secondary:hover { background: var(--accent-soft); color: #004182; }
+    .copy-btn.copied {
+      background: #1a7f37;
+      border-color: #1a7f37;
+      color: #ffffff;
+    }
+    .lang-pill {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .container {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75em;
+      line-height: 1.3;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25em;
+      margin-top: 1.6em;
+      margin-bottom: 0.55em;
+      color: #0f172a;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0.75em 0; }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.25em auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    blockquote {
+      margin: 1em 0;
+      padding: 8px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0.25em 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0;
+      font-size: 0.94em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    details.quiz-box {
+      margin-top: 1em;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: #f8fbff;
+      padding: 10px 16px;
+    }
+    details.quiz-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    details.quiz-box[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #bfdbfe;
+    }
+    .quiz-answer p { margin: 0.4em 0; }
+    @media (max-width: 680px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 22px 18px;
+      }
+    }
+    @media print {
+      .top-nav { display: none; }
+      body { background: #ffffff; }
+      .container {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-left"><a class="nav-brand" href="index.en.html">Series Index</a></div>
+    <div class="nav-right"><a class="lang-pill" href="index.html">繁體中文</a></div>
+  </div>
+</nav>
+<main class="container">
+<h1>1-Minute Optics &amp; Sensor Field Notes</h1>
+<p><a href="index.html">繁體中文目錄</a></p>
+<p>This series pairs <strong>synthetic RAW images with exact optical/sensor ground truth</strong> with <strong>quantitative optical &amp; ISP analysis</strong> to create reproducible, bite-sized technical notes (~300 words + 1 benchmark figure each). Every episode works both as a standalone public post and as a 1-minute review card.</p>
+<p>Fixed structure: <strong>Counterintuitive Trap → Core Physics → Synthetic RAW Verification → One-Line Takeaway &amp; Quiz</strong>.</p>
+<hr />
+<h2>Module A | Optics &amp; Lenses (Scene to Focal Plane)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Ep.</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Core Concept</th>
+<th style="text-align: center;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>Ep.01</strong></td>
+<td style="text-align: left;"><a href="ep01_sfr_vs_theory.en.html">Why Can Measured MTF Exceed Theoretical MTF?</a></td>
+<td style="text-align: left;">$2\pi f$ noise amplification, <code>|FFT|</code> rectification, Monotone Spline</td>
+<td style="text-align: center;">✅ Published</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.02</strong></td>
+<td style="text-align: left;">Reading Through-Focus MTF: Field Curvature &amp; Astigmatism</td>
+<td style="text-align: left;">T/S separation &amp; best-focus shift</td>
+<td style="text-align: center;">🗓️ Planned</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.03</strong></td>
+<td style="text-align: left;">Barrel Distortion vs. Purple Fringing: GDC and TCA</td>
+<td style="text-align: left;">Brown-Conrady model &amp; R/G/B alignment</td>
+<td style="text-align: center;">🗓️ Planned</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.04</strong></td>
+<td style="text-align: left;">The Hidden Cost of Lens Shading Correction (LSC)</td>
+<td style="text-align: left;">$\cos^4\theta$ falloff &amp; noise amplification</td>
+<td style="text-align: center;">🗓️ Planned</td>
+</tr>
+</tbody>
+</table>
+<h2>Module B | Sensor Physics &amp; HDR (Photons to DN)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Ep.</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Core Concept</th>
+<th style="text-align: center;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>Ep.05</strong></td>
+<td style="text-align: left;">Light Itself Is Noisy: Read, Shot &amp; PRNU on a PTC Curve</td>
+<td style="text-align: left;">Slopes 0 / 0.5 / 1 &amp; System Gain</td>
+<td style="text-align: center;">🗓️ Planned</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.06</strong></td>
+<td style="text-align: left;">Off by 10 DN in Black Level (BLC): What Breaks Downstream?</td>
+<td style="text-align: left;">Shadow color cast &amp; AWB shift</td>
+<td style="text-align: center;">🗓️ Planned</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.07</strong></td>
+<td style="text-align: left;">Why HDR Sensors Show SNR Drops: DCG + LOFIC Switching</td>
+<td style="text-align: left;">Full-well transitions vs. smooth blending</td>
+<td style="text-align: center;">🗓️ Planned</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.08</strong></td>
+<td style="text-align: left;">Why Classic PTC Fails on HDR Sensors</td>
+<td style="text-align: left;">Nonlinear compression &amp; Step-Chart DR</td>
+<td style="text-align: center;">🗓️ Planned</td>
+</tr>
+</tbody>
+</table>
+<h2>Module C | ISP &amp; Color Pipeline (RAW to Display)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Ep.</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Core Concept</th>
+<th style="text-align: center;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>Ep.09</strong></td>
+<td style="text-align: left;">Zeroing the MSB of a RAW Pixel: Bit-Depth &amp; Highlight Cast</td>
+<td style="text-align: left;">Bit significance &amp; channel clipping</td>
+<td style="text-align: center;">🗓️ Planned</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.10</strong></td>
+<td style="text-align: left;">Demosaic Trade-Offs: Bilinear vs. VNG Zipper &amp; False Color</td>
+<td style="text-align: left;">Spatial resolution vs. color artifacts</td>
+<td style="text-align: center;">🗓️ Planned</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.11</strong></td>
+<td style="text-align: left;">Why AWB Must Precede CCM</td>
+<td style="text-align: left;">White-preserving <code>[1,1,1]</code> &amp; multi-illuminant CCM</td>
+<td style="text-align: center;">🗓️ Planned</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.12</strong></td>
+<td style="text-align: left;">Gamma Isn't Brightness: Bit Allocation from Linear Light to Vision</td>
+<td style="text-align: left;">Linear processing boundaries</td>
+<td style="text-align: center;">🗓️ Planned</td>
+</tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>

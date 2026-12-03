@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ep.01 | Why Can Measured MTF Exceed Theoretical MTF?</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --border: #d0d7de;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .nav-brand:hover { background: #e5e7eb; }
+    .nav-btn {
+      font-size: 0.9em;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .copy-btn {
+      display: none;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: #ffffff;
+      background: #0a66c2;
+      border: 1px solid #0a66c2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #004182; border-color: #004182; }
+    .copy-btn-secondary {
+      color: #0a66c2;
+      background: #ffffff;
+    }
+    .copy-btn-secondary:hover { background: var(--accent-soft); color: #004182; }
+    .copy-btn.copied {
+      background: #1a7f37;
+      border-color: #1a7f37;
+      color: #ffffff;
+    }
+    .lang-pill {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .container {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75em;
+      line-height: 1.3;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25em;
+      margin-top: 1.6em;
+      margin-bottom: 0.55em;
+      color: #0f172a;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0.75em 0; }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.25em auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    blockquote {
+      margin: 1em 0;
+      padding: 8px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0.25em 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0;
+      font-size: 0.94em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    details.quiz-box {
+      margin-top: 1em;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: #f8fbff;
+      padding: 10px 16px;
+    }
+    details.quiz-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    details.quiz-box[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #bfdbfe;
+    }
+    .quiz-answer p { margin: 0.4em 0; }
+    @media (max-width: 680px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 22px 18px;
+      }
+    }
+    @media print {
+      .top-nav { display: none; }
+      body { background: #ffffff; }
+      .container {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-left"><a class="nav-brand" href="index.en.html">Series Index</a></div>
+    <div class="nav-right"><button type="button" class="copy-btn" data-copy-target="post" data-default-label="Copy LinkedIn Post">Copy LinkedIn Post</button><button type="button" class="copy-btn copy-btn-secondary" data-copy-target="comment" data-default-label="Copy Quiz Answer">Copy Quiz Answer</button><a class="lang-pill" href="ep01_sfr_vs_theory.html">繁體中文</a></div>
+  </div>
+</nav>
+<main class="container">
+<h1>Ep.01 | Why Can Measured MTF Exceed Theoretical MTF?</h1>
+<p><a href="ep01_sfr_vs_theory.html">繁體中文版</a> · <a href="index.en.html">Series Index</a></p>
+<p><img alt="Ep.01 SFR vs Theoretical MTF" src="images/ep01_sfr_vs_theory.png" /></p>
+<h2>1. The Counterintuitive Trap</h2>
+<p>Even with zero sharpening, noisy RAW images often yield slanted-edge SFR curves sitting noticeably above the optical ground truth. Sensor noise obviously cannot make a lens sharper—the illusion comes from two mathematical steps inside the SFR pipeline.</p>
+<h2>2. Core Physics</h2>
+<p>The slanted-edge method runs as <code>Oversampled ESF → Derivative (LSF) → |FFT| → MTF</code>. Two subtle effects combine to inflate high frequencies:</p>
+<ol>
+<li><strong>Differentiation amplifies high-frequency noise</strong>: Taking a spatial derivative equals multiplying by $2\pi f$ in frequency space—noise grows linearly with frequency.</li>
+<li><strong><code>|FFT|</code> rectifies noise one-way</strong>: Zero-mean random fluctuations turn strictly positive when taking the magnitude, so noise never averages out and instead lifts the entire high-frequency tail.</li>
+</ol>
+<p>This creates a classic bias–variance trade-off across ESF fitting methods: <strong>Standard Binning</strong> passes raw noise straight into high frequencies; <strong>LOESS</strong> smooths out spikes at the cost of blunting the true edge and under-reporting MTF50; <strong>Monotone Spline</strong> enforces the physical prior that an ideal step edge is monotonic before differentiation, suppressing oscillatory noise without blurring the real slope.</p>
+<h2>3. Synthetic RAW Verification</h2>
+<p>Using a physically synthesized slanted-edge RAW image (F/1.6 Seidel optics, 2.0 µm RGGB, low-noise baseline), we run SFR analysis on an <code>80×120</code> G-channel ROI and compare it against a high-noise counterpart (<code>+3500 DN</code> Gaussian). The theoretical system benchmark is <code>MTF50 = 0.1940</code>, <code>@0.25 cy/px = 0.3295</code>, and <code>@0.45 cy/px = 0.0040</code>:</p>
+<ul>
+<li><strong>Low Noise</strong>: Standard Binning (<code>MTF50 = 0.1992</code>) and Monotone Spline (<code>0.2006</code>) track theory closely, while LOESS dips slightly to <code>0.1882</code> due to over-smoothing.</li>
+<li><strong>High Noise</strong>: Standard Binning spikes wildly to <code>0.5165</code> at <code>0.25 cy/px</code> and stays inflated at <code>0.1532</code> at <code>0.45 cy/px</code> (versus <code>0.0040</code> theory). Monotone Spline (<code>MTF50 = 0.2165</code>, <code>@0.45 = 0.0408</code>) eliminates the spurious high-frequency peaks while preserving a clean decay.</li>
+</ul>
+<h2>4. Review Anchors</h2>
+<ul>
+<li><strong>One-Line Takeaway</strong>: <em>Differentiation multiplies noise by $2\pi f$ and <code>|FFT|</code> rectifies it upward—enforce monotonicity on the ESF before differentiating.</em></li>
+<li><strong>Self-Check Quiz</strong>: When a measured SFR curve lifts above theory near Nyquist, what should you suspect first and why?</li>
+</ul>
+<details class="quiz-box">
+  <summary>Show Answer</summary>
+  <div class="quiz-answer"><p>Suspect <strong>noise inflation from low SNR or too small an ROI</strong>, not better optics. Spatial differentiation boosts high-frequency noise by $2\pi f$, and taking <code>|FFT|</code> converts zero-mean noise into a strictly positive bias floor.</p></div>
+</details>
+</main>
+<script type="application/json" id="linkedin-data">{"post": "Ep.01 | Why Can Measured MTF Exceed Theoretical MTF?\n\n1. The Counterintuitive Trap\nEven with zero sharpening, noisy RAW images often yield slanted-edge SFR curves sitting noticeably above the optical ground truth. Sensor noise obviously cannot make a lens sharper—the illusion comes from two mathematical steps inside the SFR pipeline.\n\n2. Core Physics\nThe slanted-edge method runs as Oversampled ESF → Derivative (LSF) → |FFT| → MTF. Two subtle effects combine to inflate high frequencies:\n\n1. Differentiation amplifies high-frequency noise: Taking a spatial derivative equals multiplying by 2πf in frequency space—noise grows linearly with frequency.\n2. |FFT| rectifies noise one-way: Zero-mean random fluctuations turn strictly positive when taking the magnitude, so noise never averages out and instead lifts the entire high-frequency tail.\n\nThis creates a classic bias–variance trade-off across ESF fitting methods: Standard Binning passes raw noise straight into high frequencies; LOESS smooths out spikes at the cost of blunting the true edge and under-reporting MTF50; Monotone Spline enforces the physical prior that an ideal step edge is monotonic before differentiation, suppressing oscillatory noise without blurring the real slope.\n\n3. Synthetic RAW Verification\nUsing a physically synthesized slanted-edge RAW image (F/1.6 Seidel optics, 2.0 µm RGGB, low-noise baseline), we run SFR analysis on an 80×120 G-channel ROI and compare it against a high-noise counterpart (+3500 DN Gaussian). The theoretical system benchmark is MTF50 = 0.1940, @0.25 cy/px = 0.3295, and @0.45 cy/px = 0.0040:\n\n▪ Low Noise: Standard Binning (MTF50 = 0.1992) and Monotone Spline (0.2006) track theory closely, while LOESS dips slightly to 0.1882 due to over-smoothing.\n▪ High Noise: Standard Binning spikes wildly to 0.5165 at 0.25 cy/px and stays inflated at 0.1532 at 0.45 cy/px (versus 0.0040 theory). Monotone Spline (MTF50 = 0.2165, @0.45 = 0.0408) eliminates the spurious high-frequency peaks while preserving a clean decay.\n\n4. Review Anchors\n▪ One-Line Takeaway: Differentiation multiplies noise by 2πf and |FFT| rectifies it upward—enforce monotonicity on the ESF before differentiating.\n▪ Self-Check Quiz: When a measured SFR curve lifts above theory near Nyquist, what should you suspect first and why?\n\n(Answer in the first comment 👇)\n\n#Optics #ImageQuality #ISP #CameraEngineering", "comment": "💡 Answer: Suspect noise inflation from low SNR or too small an ROI, not better optics. Spatial differentiation boosts high-frequency noise by 2πf, and taking |FFT| converts zero-mean noise into a strictly positive bias floor."}</script>
+<script>
+(function() {
+  var dataEl = document.getElementById("linkedin-data");
+  if (!dataEl) return;
+  var payload = JSON.parse(dataEl.textContent);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn) {
+    var done = function() {
+      var orig = btn.getAttribute("data-default-label");
+      btn.textContent = "Copied ✓";
+      btn.classList.add("copied");
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function() {
+        if (fallbackCopy(text)) done();
+      });
+    } else if (fallbackCopy(text)) {
+      done();
+    }
+  }
+
+  var isAuthor = location.protocol === "file:" || location.search.indexOf("author=1") !== -1;
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    if (isAuthor) btn.style.display = "inline-block";
+    btn.addEventListener("click", function() {
+      var key = btn.getAttribute("data-copy-target");
+      if (payload[key]) copyText(payload[key], btn);
+    });
+  });
+})();
+</script>
+</body>
+</html>

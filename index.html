@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>光學與感測器 1 分鐘實戰筆記系列</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --border: #d0d7de;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .nav-brand:hover { background: #e5e7eb; }
+    .nav-btn {
+      font-size: 0.9em;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .copy-btn {
+      display: none;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: #ffffff;
+      background: #0a66c2;
+      border: 1px solid #0a66c2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #004182; border-color: #004182; }
+    .copy-btn-secondary {
+      color: #0a66c2;
+      background: #ffffff;
+    }
+    .copy-btn-secondary:hover { background: var(--accent-soft); color: #004182; }
+    .copy-btn.copied {
+      background: #1a7f37;
+      border-color: #1a7f37;
+      color: #ffffff;
+    }
+    .lang-pill {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .container {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75em;
+      line-height: 1.3;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25em;
+      margin-top: 1.6em;
+      margin-bottom: 0.55em;
+      color: #0f172a;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0.75em 0; }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.25em auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    blockquote {
+      margin: 1em 0;
+      padding: 8px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0.25em 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0;
+      font-size: 0.94em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    details.quiz-box {
+      margin-top: 1em;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: #f8fbff;
+      padding: 10px 16px;
+    }
+    details.quiz-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    details.quiz-box[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #bfdbfe;
+    }
+    .quiz-answer p { margin: 0.4em 0; }
+    @media (max-width: 680px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 22px 18px;
+      }
+    }
+    @media print {
+      .top-nav { display: none; }
+      body { background: #ffffff; }
+      .container {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-left"><a class="nav-brand" href="index.html">系列目錄</a></div>
+    <div class="nav-right"><a class="lang-pill" href="index.en.html">English</a></div>
+  </div>
+</nav>
+<main class="container">
+<h1>光學與感測器 1 分鐘實戰筆記系列</h1>
+<p><a href="index.en.html">English Index</a></p>
+<p>本系列以<strong>合成物理 Ground Truth RAW 檔</strong>搭配<strong>定量光學／影像分析程式</strong>進行驗證，每篇精煉約 <strong>500 字 + 1 張關鍵對照圖</strong>，設計成既能對外公開分享、也能在 1 分鐘內重複複習的核心光學卡片。</p>
+<p>每篇固定結構：<strong>反直覺現象 → 核心物理 → 合成 RAW 實測驗證 → 一句話口訣＋快問快答</strong>。</p>
+<hr />
+<h2>模組 A｜光學與鏡頭（從物體到焦平面）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">篇別</th>
+<th style="text-align: left;">主題</th>
+<th style="text-align: left;">核心觀念</th>
+<th style="text-align: center;">狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>Ep.01</strong></td>
+<td style="text-align: left;"><a href="ep01_sfr_vs_theory.html">實測 MTF 為什麼會比理論還高？</a></td>
+<td style="text-align: left;">微分放大高頻雜訊、<code>|FFT|</code> 整流與 Monotone Spline</td>
+<td style="text-align: center;">✅ 已發布</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.02</strong></td>
+<td style="text-align: left;">看懂 Through-Focus MTF：場曲與像散怎麼在圖上現形？</td>
+<td style="text-align: left;">T/S 分離與最佳焦面偏移</td>
+<td style="text-align: center;">🗓️ 規劃中</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.03</strong></td>
+<td style="text-align: left;">邊緣變形又鑲紫邊：畸變 (GDC) 與橫向色差 (TCA) 的拆解</td>
+<td style="text-align: left;">Brown-Conrady 模型與 R/G/B 對齊</td>
+<td style="text-align: center;">🗓️ 規劃中</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.04</strong></td>
+<td style="text-align: left;">平場校正 (LSC) 的隱藏代價：暗角拉亮了，雜訊卻爆了</td>
+<td style="text-align: left;">$\cos^4\theta$ 漸暈與數位增益放大雜訊</td>
+<td style="text-align: center;">🗓️ 規劃中</td>
+</tr>
+</tbody>
+</table>
+<h2>模組 B｜感測器物理與 HDR（光子變成 DN）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">篇別</th>
+<th style="text-align: left;">主題</th>
+<th style="text-align: left;">核心觀念</th>
+<th style="text-align: center;">狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>Ep.05</strong></td>
+<td style="text-align: left;">光本身就有雜訊？一張 PTC 曲線看懂 Read / Shot / PRNU</td>
+<td style="text-align: left;">斜率 0 / 0.5 / 1 與 System Gain</td>
+<td style="text-align: center;">🗓️ 規劃中</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.06</strong></td>
+<td style="text-align: left;">黑電平 (BLC) 少扣 10 DN，畫面會出什麼事？</td>
+<td style="text-align: left;">暗部偏色與 AWB 基準偏移</td>
+<td style="text-align: center;">🗓️ 規劃中</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.07</strong></td>
+<td style="text-align: left;">HDR Sensor 為什麼會有 SNR Drop？DCG + LOFIC 硬切 vs 平滑融合</td>
+<td style="text-align: left;">Full Well 切換點與過渡帶權衡</td>
+<td style="text-align: center;">🗓️ 規劃中</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.08</strong></td>
+<td style="text-align: left;">傳統 PTC 模型遇到 HDR 為什麼全面失準？</td>
+<td style="text-align: left;">非線性壓縮與 Step Chart DR 評估</td>
+<td style="text-align: center;">🗓️ 規劃中</td>
+</tr>
+</tbody>
+</table>
+<h2>模組 C｜ISP 還原與色彩（RAW 變成看得見的圖）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">篇別</th>
+<th style="text-align: left;">主題</th>
+<th style="text-align: left;">核心觀念</th>
+<th style="text-align: center;">狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>Ep.09</strong></td>
+<td style="text-align: left;">把像素最高位元歸零會怎樣？看懂 RAW Bit-Depth 與高亮色偏</td>
+<td style="text-align: left;">位元權重與通道溢位色偏</td>
+<td style="text-align: center;">🗓️ 規劃中</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.10</strong></td>
+<td style="text-align: left;">Demosaic 的隱形代價：Bilinear vs VNG 的偽色與拉鍊效應</td>
+<td style="text-align: left;">空間解析力與偽色取捨</td>
+<td style="text-align: center;">🗓️ 規劃中</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.11</strong></td>
+<td style="text-align: left;">為什麼一定要先 AWB 再套 CCM？</td>
+<td style="text-align: left;">White-Preserving <code>[1,1,1]</code> 與雙色溫 CCM</td>
+<td style="text-align: center;">🗓️ 規劃中</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Ep.12</strong></td>
+<td style="text-align: left;">Gamma 不是把圖調亮：線性光到人眼感知的位元分配</td>
+<td style="text-align: left;">線性處理邊界與暗部灰階分配</td>
+<td style="text-align: center;">🗓️ 規劃中</td>
+</tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>
