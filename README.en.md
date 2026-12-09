@@ -13,7 +13,7 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 | Ep. | Topic | Core Concept | Status |
 | :---: | :--- | :--- | :---: |
 | **Ep.01** | [Why Can Measured MTF Exceed Theoretical MTF?](ep01_sfr_vs_theory.en.md) | $2\pi f$ noise amplification, `|FFT|` rectification, Monotone Spline | ✅ Published |
-| **Ep.02** | Reading Through-Focus MTF: Field Curvature & Astigmatism | T/S separation & best-focus shift | 🗓️ Planned |
+| **Ep.02** | [Reading Through-Focus MTF: Field Curvature & Astigmatism](ep02_through_focus_mtf.en.md) | T/S separation & best-focus shift | ✅ Published |
 | **Ep.03** | Barrel Distortion vs. Purple Fringing: GDC and TCA | Brown-Conrady model & R/G/B alignment | 🗓️ Planned |
 | **Ep.04** | The Hidden Cost of Lens Shading Correction (LSC) | $\cos^4\theta$ falloff & noise amplification | 🗓️ Planned |
 

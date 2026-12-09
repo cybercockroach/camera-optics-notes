@@ -112,11 +112,15 @@ def _clean_plain_text(text: str) -> str:
     def _latex_to_unicode(s: str) -> str:
         s = re.sub(r"\\pi\s*", "π", s)
         s = re.sub(r"\\theta\s*", "θ", s)
+        s = re.sub(r"\\rho\s*", "ρ", s)
+        s = re.sub(r"\\lambda\s*", "λ", s)
         s = re.sub(r"\\sigma\s*", "σ", s)
         s = re.sub(r"\\mu\s*", "µ", s)
         s = re.sub(r"\\times\s*", "×", s)
         s = s.replace(r"\cos", "cos").replace(r"\sin", "sin")
-        s = s.replace("^4", "⁴").replace("^2", "²")
+        s = re.sub(r"_\{([^}]+)\}", r"\1", s)
+        s = s.replace("^4", "⁴").replace("^{4}", "⁴")
+        s = s.replace("^2", "²").replace("^{2}", "²")
         return s.strip()
 
     text = re.sub(r"\$\$(.*?)\$\$", lambda m: _latex_to_unicode(m.group(1)), text, flags=re.DOTALL)

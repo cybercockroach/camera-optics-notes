@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ep.02 | Reading Through-Focus MTF: Field Curvature &amp; Astigmatism</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --border: #d0d7de;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .nav-brand:hover { background: #e5e7eb; }
+    .nav-btn {
+      font-size: 0.9em;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .copy-btn {
+      display: none;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: #ffffff;
+      background: #0a66c2;
+      border: 1px solid #0a66c2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #004182; border-color: #004182; }
+    .copy-btn-secondary {
+      color: #0a66c2;
+      background: #ffffff;
+    }
+    .copy-btn-secondary:hover { background: var(--accent-soft); color: #004182; }
+    .copy-btn.copied {
+      background: #1a7f37;
+      border-color: #1a7f37;
+      color: #ffffff;
+    }
+    .lang-pill {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .container {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75em;
+      line-height: 1.3;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25em;
+      margin-top: 1.6em;
+      margin-bottom: 0.55em;
+      color: #0f172a;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0.75em 0; }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.25em auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    blockquote {
+      margin: 1em 0;
+      padding: 8px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0.25em 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0;
+      font-size: 0.94em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    details.quiz-box {
+      margin-top: 1em;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: #f8fbff;
+      padding: 10px 16px;
+    }
+    details.quiz-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    details.quiz-box[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #bfdbfe;
+    }
+    .quiz-answer p { margin: 0.4em 0; }
+    @media (max-width: 680px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 22px 18px;
+      }
+    }
+    @media print {
+      .top-nav { display: none; }
+      body { background: #ffffff; }
+      .container {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-left"><a class="nav-brand" href="index.en.html">Series Index</a><a class="nav-btn" href="ep01_sfr_vs_theory.en.html">&larr; Ep.01</a></div>
+    <div class="nav-right"><button type="button" class="copy-btn" data-copy-target="post" data-default-label="Copy LinkedIn Post">Copy LinkedIn Post</button><button type="button" class="copy-btn copy-btn-secondary" data-copy-target="comment" data-default-label="Copy Quiz Answer">Copy Quiz Answer</button><a class="lang-pill" href="ep02_through_focus_mtf.html">繁體中文</a></div>
+  </div>
+</nav>
+<main class="container">
+<h1>Ep.02 | Reading Through-Focus MTF: Field Curvature &amp; Astigmatism</h1>
+<p><a href="ep02_through_focus_mtf.html">繁體中文版</a> · <a href="index.en.html">Series Index</a></p>
+<p><img alt="Ep.02 Through-Focus MTF: Field Curvature &amp; Astigmatism" src="images/ep02_through_focus_mtf.png" /></p>
+<h2>1. The Counterintuitive Trap</h2>
+<p>When testing a lens, a sharp center doesn't guarantee sharp corners—and worse, you may see horizontal lines crisp while vertical lines smear out at the exact same corner. That isn't a tilted sensor; it's the signature of <strong>field curvature</strong> and <strong>astigmatism</strong> on a through-focus MTF scan.</p>
+<h2>2. Core Physics</h2>
+<p>Sweeping defocus $w_{020}$ exposes two $H^2$-dependent off-axis Seidel terms—field curvature $W_{220}H^2\rho^2$ and astigmatism $W_{222}H^2\rho^2\cos^2\theta$. You can diagnose both in seconds from two curve shapes:</p>
+<ol>
+<li><strong>Corner peaks shift away from center → Field Curvature</strong>: The focal surface bends into a curved bowl instead of a flat plane, so center and corners peak at different focus positions.</li>
+<li><strong>Corner Tangential (T) and Sagittal (S) split into two peaks at different focus planes → Astigmatism</strong>: Orthogonal ray fans see different optical path errors (unlike coma, which separates T/S height at the same focus plane). The PSF collapses into a horizontal streak at S-focus, a vertical streak at T-focus, and a symmetric Circle of Least Confusion only at the medial focus in between.</li>
+</ol>
+<h2>3. Synthetic RAW Verification</h2>
+<p>We synthesize slanted-edge RAWs (F/2.0, 2.0 µm RGGB, $W_{220}=0.40\lambda$, $W_{222}=0.80\lambda$) and run vertical (T) and horizontal (S) SFR at <code>0.25 cy/px</code>:</p>
+<ul>
+<li><strong>Locked on center best focus (<code>0.00λ</code>)</strong>: Center MTF hits <code>0.7588</code> and corner S stays at <code>0.6318</code>, yet corner T collapses to <code>0.0654</code>—virtually wiped out.</li>
+<li><strong>Sweeping to the corner peaks</strong>: S peaks at <code>-0.40λ</code> (<code>0.7569</code>), while T peaks way over at <code>-1.20λ</code> (<code>0.7554</code>). That <code>0.80λ</code> split directly mirrors $W_{222}$, with S and T crossing symmetrically at the <code>-0.80λ</code> medial plane (<code>0.6350 / 0.6367</code>).</li>
+<li><strong>Why factories defocus slightly</strong>: Shifting focus to <code>-0.60λ</code> sacrifices a bit of peak center contrast (<code>0.5056</code>) so corner S (<code>0.7233</code>) and corner T (<code>0.5028</code>) all stay above <code>0.50</code> across the frame.</li>
+</ul>
+<h2>4. Review Anchors</h2>
+<ul>
+<li><strong>One-Line Takeaway</strong>: <em>Peak shift means field curvature; T–S peak split means astigmatism—production focus trades peak center sharpness for the compromise plane.</em></li>
+<li><strong>Self-Check Quiz</strong>: If edge T and S curves overlap tightly into a single peak, yet that peak sits far from the center curve's peak, which aberration dominates?</li>
+</ul>
+<details class="quiz-box">
+  <summary>Show Answer</summary>
+  <div class="quiz-answer"><p><strong>Field curvature</strong> dominates. Overlapping T and S curves mean <strong>astigmatism is minimal</strong>, while the shared focal plane is simply curved away from the center plane.</p></div>
+</details>
+</main>
+<script type="application/json" id="linkedin-data">{"post": "Ep.02 | Reading Through-Focus MTF: Field Curvature & Astigmatism\n\n1. The Counterintuitive Trap\nWhen testing a lens, a sharp center doesn't guarantee sharp corners—and worse, you may see horizontal lines crisp while vertical lines smear out at the exact same corner. That isn't a tilted sensor; it's the signature of field curvature and astigmatism on a through-focus MTF scan.\n\n2. Core Physics\nSweeping defocus w020 exposes two H²-dependent off-axis Seidel terms—field curvature W220H²ρ² and astigmatism W222H²ρ²cos²θ. You can diagnose both in seconds from two curve shapes:\n\n1. Corner peaks shift away from center → Field Curvature: The focal surface bends into a curved bowl instead of a flat plane, so center and corners peak at different focus positions.\n2. Corner Tangential (T) and Sagittal (S) split into two peaks at different focus planes → Astigmatism: Orthogonal ray fans see different optical path errors (unlike coma, which separates T/S height at the same focus plane). The PSF collapses into a horizontal streak at S-focus, a vertical streak at T-focus, and a symmetric Circle of Least Confusion only at the medial focus in between.\n\n3. Synthetic RAW Verification\nWe synthesize slanted-edge RAWs (F/2.0, 2.0 µm RGGB, W220=0.40λ, W222=0.80λ) and run vertical (T) and horizontal (S) SFR at 0.25 cy/px:\n\n▪ Locked on center best focus (0.00λ): Center MTF hits 0.7588 and corner S stays at 0.6318, yet corner T collapses to 0.0654—virtually wiped out.\n▪ Sweeping to the corner peaks: S peaks at -0.40λ (0.7569), while T peaks way over at -1.20λ (0.7554). That 0.80λ split directly mirrors W222, with S and T crossing symmetrically at the -0.80λ medial plane (0.6350 / 0.6367).\n▪ Why factories defocus slightly: Shifting focus to -0.60λ sacrifices a bit of peak center contrast (0.5056) so corner S (0.7233) and corner T (0.5028) all stay above 0.50 across the frame.\n\n4. Review Anchors\n▪ One-Line Takeaway: Peak shift means field curvature; T–S peak split means astigmatism—production focus trades peak center sharpness for the compromise plane.\n▪ Self-Check Quiz: If edge T and S curves overlap tightly into a single peak, yet that peak sits far from the center curve's peak, which aberration dominates?\n\n(Answer in the first comment 👇)\n\n#Optics #ImageQuality #ISP #CameraEngineering", "comment": "💡 Answer: Field curvature dominates. Overlapping T and S curves mean astigmatism is minimal, while the shared focal plane is simply curved away from the center plane."}</script>
+<script>
+(function() {
+  var dataEl = document.getElementById("linkedin-data");
+  if (!dataEl) return;
+  var payload = JSON.parse(dataEl.textContent);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn) {
+    var done = function() {
+      var orig = btn.getAttribute("data-default-label");
+      btn.textContent = "Copied ✓";
+      btn.classList.add("copied");
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function() {
+        if (fallbackCopy(text)) done();
+      });
+    } else if (fallbackCopy(text)) {
+      done();
+    }
+  }
+
+  var isAuthor = location.protocol === "file:" || location.search.indexOf("author=1") !== -1;
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    if (isAuthor) btn.style.display = "inline-block";
+    btn.addEventListener("click", function() {
+      var key = btn.getAttribute("data-copy-target");
+      if (payload[key]) copyText(payload[key], btn);
+    });
+  });
+})();
+</script>
+</body>
+</html>
