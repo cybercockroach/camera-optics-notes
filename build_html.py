@@ -243,11 +243,13 @@ def render_page_html(
     nav_html: str,
     body_html: str,
     linkedin_payload: dict[str, str] | None = None,
+    is_index: bool = False,
 ) -> str:
     """Wrap rendered body HTML into a responsive browser-ready document."""
     html_lang = "en" if lang == "en" else "zh-Hant"
     escaped_title = html.escape(title)
     copied_label = "Copied ✓" if lang == "en" else "已複製 ✓"
+    body_class_attr = ' class="is-index"' if is_index else ""
 
     linkedin_block = ""
     if linkedin_payload:
@@ -304,6 +306,125 @@ def render_page_html(
   }});
 }})();
 </script>"""
+
+    index_filter_block = ""
+    if is_index:
+        all_label = "All" if lang == "en" else "全部"
+        aria_label = "Filter by category" if lang == "en" else "依分類篩選"
+        index_filter_block = """
+<script>
+(function() {
+  var table = document.querySelector("main.container table");
+  if (!table) return;
+
+  var wrap = document.createElement("div");
+  wrap.className = "table-wrap";
+  table.parentNode.insertBefore(wrap, table);
+  wrap.appendChild(table);
+
+  var headers = table.querySelectorAll("thead th");
+  var catColIdx = 1;
+  for (var i = 0; i < headers.length; i++) {
+    var hText = headers[i].textContent.trim();
+    if (hText === "分類" || hText === "Category") {
+      catColIdx = i;
+      break;
+    }
+  }
+
+  var rows = Array.prototype.slice.call(table.querySelectorAll("tbody tr"));
+  var categories = [];
+  var counts = {};
+  var colorMap = {};
+
+  rows.forEach(function(row) {
+    var cells = row.querySelectorAll("td");
+    if (cells.length <= catColIdx) return;
+    var catCell = cells[catColIdx];
+    var cat = catCell.textContent.trim();
+    if (!cat) return;
+
+    if (!Object.prototype.hasOwnProperty.call(counts, cat)) {
+      counts[cat] = 0;
+      colorMap[cat] = categories.length % 5;
+      categories.push(cat);
+    }
+    counts[cat] += 1;
+    row.dataset.category = cat;
+
+    var badge = document.createElement("span");
+    badge.className = "cat-badge cat-c" + colorMap[cat];
+    badge.textContent = cat;
+    catCell.textContent = "";
+    catCell.appendChild(badge);
+  });
+
+  if (categories.length === 0) return;
+
+  var bar = document.createElement("div");
+  bar.className = "filter-bar";
+  bar.setAttribute("role", "toolbar");
+  bar.setAttribute("aria-label", __ARIA_LABEL__);
+
+  function makePill(label, count, value) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-pill";
+    btn.dataset.filter = value;
+    btn.appendChild(document.createTextNode(label + " "));
+    var cnt = document.createElement("span");
+    cnt.className = "filter-count";
+    cnt.textContent = "(" + count + ")";
+    btn.appendChild(cnt);
+    return btn;
+  }
+
+  var pills = [];
+  var allPill = makePill(__ALL_LABEL__, rows.length, "__all__");
+  bar.appendChild(allPill);
+  pills.push(allPill);
+
+  categories.forEach(function(cat) {
+    var pill = makePill(cat, counts[cat], cat);
+    bar.appendChild(pill);
+    pills.push(pill);
+  });
+
+  wrap.parentNode.insertBefore(bar, wrap);
+
+  function applyFilter(selected) {
+    pills.forEach(function(pill) {
+      var active = pill.dataset.filter === selected;
+      pill.classList.toggle("active", active);
+      pill.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    var visibleIdx = 0;
+    rows.forEach(function(row) {
+      var match = selected === "__all__" || row.dataset.category === selected;
+      row.classList.toggle("row-hidden", !match);
+      row.classList.remove("row-even");
+      if (match) {
+        if (visibleIdx % 2 === 1) row.classList.add("row-even");
+        visibleIdx += 1;
+      }
+    });
+  }
+
+  pills.forEach(function(pill) {
+    pill.addEventListener("click", function() {
+      applyFilter(pill.dataset.filter);
+    });
+  });
+
+  applyFilter("__all__");
+})();
+</script>"""
+        index_filter_block = (
+            index_filter_block
+            .replace("__ALL_LABEL__", json.dumps(all_label, ensure_ascii=False))
+            .replace("__ARIA_LABEL__", json.dumps(aria_label, ensure_ascii=False))
+        )
     return f"""<!DOCTYPE html>
 <html lang="{html_lang}">
 <head>
@@ -512,6 +633,75 @@ def render_page_html(
       border-bottom: 1px dashed #bfdbfe;
     }}
     .quiz-answer p {{ margin: 0.4em 0; }}
+    .is-index .nav-inner,
+    .is-index .container {{
+      max-width: 960px;
+    }}
+    .table-wrap {{
+      width: 100%;
+      overflow-x: auto;
+    }}
+    .filter-bar {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 1em 0 0.85em;
+    }}
+    .filter-pill {{
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }}
+    .filter-pill:hover {{
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }}
+    .filter-pill.active {{
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }}
+    .filter-count {{
+      font-weight: 500;
+      opacity: 0.78;
+      margin-left: 4px;
+      font-size: 0.92em;
+    }}
+    .cat-badge {{
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      font-weight: 600;
+      white-space: nowrap;
+    }}
+    .cat-c0 {{ background: #e8f1ff; color: #1d4ed8; }}
+    .cat-c1 {{ background: #e6f7f1; color: #0f766e; }}
+    .cat-c2 {{ background: #f3ecff; color: #6d28d9; }}
+    .cat-c3 {{ background: #fef3c7; color: #b45309; }}
+    .cat-c4 {{ background: #ffe4e6; color: #be123c; }}
+    .is-index table th:nth-child(1),
+    .is-index table td:nth-child(1),
+    .is-index table th:nth-child(2),
+    .is-index table td:nth-child(2),
+    .is-index table th:nth-child(5),
+    .is-index table td:nth-child(5) {{
+      white-space: nowrap;
+      text-align: center;
+    }}
+    .is-index tbody tr:nth-child(even) td {{ background: transparent; }}
+    .is-index tbody tr.row-even td {{ background: #fafbfc; }}
+    .is-index tbody tr:hover td {{ background: #f3f7fc; }}
+    .is-index tbody tr.row-hidden {{ display: none; }}
     @media (max-width: 680px) {{
       .container {{
         margin: 0;
@@ -522,7 +712,7 @@ def render_page_html(
       }}
     }}
     @media print {{
-      .top-nav {{ display: none; }}
+      .top-nav, .filter-bar {{ display: none; }}
       body {{ background: #ffffff; }}
       .container {{
         margin: 0;
@@ -533,11 +723,11 @@ def render_page_html(
     }}
   </style>
 </head>
-<body>
+<body{body_class_attr}>
 {nav_html}
 <main class="container">
 {body_html}
-</main>{linkedin_block}
+</main>{linkedin_block}{index_filter_block}
 </body>
 </html>
 """
@@ -632,6 +822,7 @@ def main() -> int:
             nav_html,
             body_html,
             linkedin_payload=linkedin_payload,
+            is_index=entry["is_index"],
         )
 
         out_path = os.path.join(ARTICLES_DIR, entry["out"])

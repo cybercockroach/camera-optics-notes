@@ -8,29 +8,19 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 
 ---
 
-## Module A | Optics & Lenses (Scene to Focal Plane)
+## Episode List
 
-| Ep. | Topic | Core Concept | Status |
-| :---: | :--- | :--- | :---: |
-| **Ep.01** | [Why Can Measured MTF Exceed Theoretical MTF?](ep01_sfr_vs_theory.en.md) | $2\pi f$ noise amplification, `|FFT|` rectification, Monotone Spline | ✅ Published |
-| **Ep.02** | [Reading Through-Focus MTF: Field Curvature & Astigmatism](ep02_through_focus_mtf.en.md) | T/S separation & best-focus shift | ✅ Published |
-| **Ep.03** | Barrel Distortion vs. Purple Fringing: GDC and TCA | Brown-Conrady model & R/G/B alignment | 🗓️ Planned |
-| **Ep.04** | The Hidden Cost of Lens Shading Correction (LSC) | $\cos^4\theta$ falloff & noise amplification | 🗓️ Planned |
-
-## Module B | Sensor Physics & HDR (Photons to DN)
-
-| Ep. | Topic | Core Concept | Status |
-| :---: | :--- | :--- | :---: |
-| **Ep.05** | Light Itself Is Noisy: Read, Shot & PRNU on a PTC Curve | Slopes 0 / 0.5 / 1 & System Gain | 🗓️ Planned |
-| **Ep.06** | Off by 10 DN in Black Level (BLC): What Breaks Downstream? | Shadow color cast & AWB shift | 🗓️ Planned |
-| **Ep.07** | Why HDR Sensors Show SNR Drops: DCG + LOFIC Switching | Full-well transitions vs. smooth blending | 🗓️ Planned |
-| **Ep.08** | Why Classic PTC Fails on HDR Sensors | Nonlinear compression & Step-Chart DR | 🗓️ Planned |
-
-## Module C | ISP & Color Pipeline (RAW to Display)
-
-| Ep. | Topic | Core Concept | Status |
-| :---: | :--- | :--- | :---: |
-| **Ep.09** | Zeroing the MSB of a RAW Pixel: Bit-Depth & Highlight Cast | Bit significance & channel clipping | 🗓️ Planned |
-| **Ep.10** | Demosaic Trade-Offs: Bilinear vs. VNG Zipper & False Color | Spatial resolution vs. color artifacts | 🗓️ Planned |
-| **Ep.11** | Why AWB Must Precede CCM | White-preserving `[1,1,1]` & multi-illuminant CCM | 🗓️ Planned |
-| **Ep.12** | Gamma Isn't Brightness: Bit Allocation from Linear Light to Vision | Linear processing boundaries | 🗓️ Planned |
+| Ep. | Category | Topic | Core Concept | Status |
+| :---: | :---: | :--- | :--- | :---: |
+| **Ep.01** | Optics & Lenses | [Why Can Measured MTF Exceed Theoretical MTF?](ep01_sfr_vs_theory.en.md) | $2\pi f$ noise amplification, `|FFT|` rectification, Monotone Spline | ✅ Published |
+| **Ep.02** | Optics & Lenses | [Reading Through-Focus MTF: Field Curvature & Astigmatism](ep02_through_focus_mtf.en.md) | T/S separation & best-focus shift | ✅ Published |
+| **Ep.03** | Optics & Lenses | Barrel Distortion vs. Purple Fringing: GDC and TCA | Brown-Conrady model & R/G/B alignment | 🗓️ Planned |
+| **Ep.04** | Optics & Lenses | The Hidden Cost of Lens Shading Correction (LSC) | $\cos^4\theta$ falloff & noise amplification | 🗓️ Planned |
+| **Ep.05** | Sensor & HDR | Light Itself Is Noisy: Read, Shot & PRNU on a PTC Curve | Slopes 0 / 0.5 / 1 & System Gain | 🗓️ Planned |
+| **Ep.06** | Sensor & HDR | Off by 10 DN in Black Level (BLC): What Breaks Downstream? | Shadow color cast & AWB shift | 🗓️ Planned |
+| **Ep.07** | Sensor & HDR | Why HDR Sensors Show SNR Drops: DCG + LOFIC Switching | Full-well transitions vs. smooth blending | 🗓️ Planned |
+| **Ep.08** | Sensor & HDR | Why Classic PTC Fails on HDR Sensors | Nonlinear compression & Step-Chart DR | 🗓️ Planned |
+| **Ep.09** | ISP & Color | Zeroing the MSB of a RAW Pixel: Bit-Depth & Highlight Cast | Bit significance & channel clipping | 🗓️ Planned |
+| **Ep.10** | ISP & Color | Demosaic Trade-Offs: Bilinear vs. VNG Zipper & False Color | Spatial resolution vs. color artifacts | 🗓️ Planned |
+| **Ep.11** | ISP & Color | Why AWB Must Precede CCM | White-preserving `[1,1,1]` & multi-illuminant CCM | 🗓️ Planned |
+| **Ep.12** | ISP & Color | Gamma Isn't Brightness: Bit Allocation from Linear Light to Vision | Linear processing boundaries | 🗓️ Planned |

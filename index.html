@@ -206,6 +206,75 @@
       border-bottom: 1px dashed #bfdbfe;
     }
     .quiz-answer p { margin: 0.4em 0; }
+    .is-index .nav-inner,
+    .is-index .container {
+      max-width: 960px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 1em 0 0.85em;
+    }
+    .filter-pill {
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .filter-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .filter-count {
+      font-weight: 500;
+      opacity: 0.78;
+      margin-left: 4px;
+      font-size: 0.92em;
+    }
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cat-c0 { background: #e8f1ff; color: #1d4ed8; }
+    .cat-c1 { background: #e6f7f1; color: #0f766e; }
+    .cat-c2 { background: #f3ecff; color: #6d28d9; }
+    .cat-c3 { background: #fef3c7; color: #b45309; }
+    .cat-c4 { background: #ffe4e6; color: #be123c; }
+    .is-index table th:nth-child(1),
+    .is-index table td:nth-child(1),
+    .is-index table th:nth-child(2),
+    .is-index table td:nth-child(2),
+    .is-index table th:nth-child(5),
+    .is-index table td:nth-child(5) {
+      white-space: nowrap;
+      text-align: center;
+    }
+    .is-index tbody tr:nth-child(even) td { background: transparent; }
+    .is-index tbody tr.row-even td { background: #fafbfc; }
+    .is-index tbody tr:hover td { background: #f3f7fc; }
+    .is-index tbody tr.row-hidden { display: none; }
     @media (max-width: 680px) {
       .container {
         margin: 0;
@@ -216,7 +285,7 @@
       }
     }
     @media print {
-      .top-nav { display: none; }
+      .top-nav, .filter-bar { display: none; }
       body { background: #ffffff; }
       .container {
         margin: 0;
@@ -227,7 +296,7 @@
     }
   </style>
 </head>
-<body>
+<body class="is-index">
 <nav class="top-nav">
   <div class="nav-inner">
     <div class="nav-left"><a class="nav-brand" href="index.html">系列目錄</a></div>
@@ -240,11 +309,12 @@
 <p>本系列以<strong>合成物理 Ground Truth RAW 檔</strong>搭配<strong>定量光學／影像分析程式</strong>進行驗證，每篇精煉約 <strong>500 字 + 1 張關鍵對照圖</strong>，設計成既能對外公開分享、也能在 1 分鐘內重複複習的核心光學卡片。</p>
 <p>每篇固定結構：<strong>反直覺現象 → 核心物理 → 合成 RAW 實測驗證 → 一句話口訣＋快問快答</strong>。</p>
 <hr />
-<h2>模組 A｜光學與鏡頭（從物體到焦平面）</h2>
+<h2>筆記列表</h2>
 <table>
 <thead>
 <tr>
 <th style="text-align: center;">篇別</th>
+<th style="text-align: center;">分類</th>
 <th style="text-align: left;">主題</th>
 <th style="text-align: left;">核心觀念</th>
 <th style="text-align: center;">狀態</th>
@@ -253,98 +323,84 @@
 <tbody>
 <tr>
 <td style="text-align: center;"><strong>Ep.01</strong></td>
+<td style="text-align: center;">光學與鏡頭</td>
 <td style="text-align: left;"><a href="ep01_sfr_vs_theory.html">實測 MTF 為什麼會比理論還高？</a></td>
 <td style="text-align: left;">微分放大高頻雜訊、<code>|FFT|</code> 整流與 Monotone Spline</td>
 <td style="text-align: center;">✅ 已發布</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>Ep.02</strong></td>
+<td style="text-align: center;">光學與鏡頭</td>
 <td style="text-align: left;"><a href="ep02_through_focus_mtf.html">看懂 Through-Focus MTF：場曲與像散怎麼在圖上現形？</a></td>
 <td style="text-align: left;">T/S 分離與最佳焦面偏移</td>
 <td style="text-align: center;">✅ 已發布</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>Ep.03</strong></td>
+<td style="text-align: center;">光學與鏡頭</td>
 <td style="text-align: left;">邊緣變形又鑲紫邊：畸變 (GDC) 與橫向色差 (TCA) 的拆解</td>
 <td style="text-align: left;">Brown-Conrady 模型與 R/G/B 對齊</td>
 <td style="text-align: center;">🗓️ 規劃中</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>Ep.04</strong></td>
+<td style="text-align: center;">光學與鏡頭</td>
 <td style="text-align: left;">平場校正 (LSC) 的隱藏代價：暗角拉亮了，雜訊卻爆了</td>
 <td style="text-align: left;">$\cos^4\theta$ 漸暈與數位增益放大雜訊</td>
 <td style="text-align: center;">🗓️ 規劃中</td>
 </tr>
-</tbody>
-</table>
-<h2>模組 B｜感測器物理與 HDR（光子變成 DN）</h2>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">篇別</th>
-<th style="text-align: left;">主題</th>
-<th style="text-align: left;">核心觀念</th>
-<th style="text-align: center;">狀態</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td style="text-align: center;"><strong>Ep.05</strong></td>
+<td style="text-align: center;">感測器與 HDR</td>
 <td style="text-align: left;">光本身就有雜訊？一張 PTC 曲線看懂 Read / Shot / PRNU</td>
 <td style="text-align: left;">斜率 0 / 0.5 / 1 與 System Gain</td>
 <td style="text-align: center;">🗓️ 規劃中</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>Ep.06</strong></td>
+<td style="text-align: center;">感測器與 HDR</td>
 <td style="text-align: left;">黑電平 (BLC) 少扣 10 DN，畫面會出什麼事？</td>
 <td style="text-align: left;">暗部偏色與 AWB 基準偏移</td>
 <td style="text-align: center;">🗓️ 規劃中</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>Ep.07</strong></td>
+<td style="text-align: center;">感測器與 HDR</td>
 <td style="text-align: left;">HDR Sensor 為什麼會有 SNR Drop？DCG + LOFIC 硬切 vs 平滑融合</td>
 <td style="text-align: left;">Full Well 切換點與過渡帶權衡</td>
 <td style="text-align: center;">🗓️ 規劃中</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>Ep.08</strong></td>
+<td style="text-align: center;">感測器與 HDR</td>
 <td style="text-align: left;">傳統 PTC 模型遇到 HDR 為什麼全面失準？</td>
 <td style="text-align: left;">非線性壓縮與 Step Chart DR 評估</td>
 <td style="text-align: center;">🗓️ 規劃中</td>
 </tr>
-</tbody>
-</table>
-<h2>模組 C｜ISP 還原與色彩（RAW 變成看得見的圖）</h2>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">篇別</th>
-<th style="text-align: left;">主題</th>
-<th style="text-align: left;">核心觀念</th>
-<th style="text-align: center;">狀態</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td style="text-align: center;"><strong>Ep.09</strong></td>
+<td style="text-align: center;">ISP 與色彩</td>
 <td style="text-align: left;">把像素最高位元歸零會怎樣？看懂 RAW Bit-Depth 與高亮色偏</td>
 <td style="text-align: left;">位元權重與通道溢位色偏</td>
 <td style="text-align: center;">🗓️ 規劃中</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>Ep.10</strong></td>
+<td style="text-align: center;">ISP 與色彩</td>
 <td style="text-align: left;">Demosaic 的隱形代價：Bilinear vs VNG 的偽色與拉鍊效應</td>
 <td style="text-align: left;">空間解析力與偽色取捨</td>
 <td style="text-align: center;">🗓️ 規劃中</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>Ep.11</strong></td>
+<td style="text-align: center;">ISP 與色彩</td>
 <td style="text-align: left;">為什麼一定要先 AWB 再套 CCM？</td>
 <td style="text-align: left;">White-Preserving <code>[1,1,1]</code> 與雙色溫 CCM</td>
 <td style="text-align: center;">🗓️ 規劃中</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>Ep.12</strong></td>
+<td style="text-align: center;">ISP 與色彩</td>
 <td style="text-align: left;">Gamma 不是把圖調亮：線性光到人眼感知的位元分配</td>
 <td style="text-align: left;">線性處理邊界與暗部灰階分配</td>
 <td style="text-align: center;">🗓️ 規劃中</td>
@@ -352,5 +408,113 @@
 </tbody>
 </table>
 </main>
+<script>
+(function() {
+  var table = document.querySelector("main.container table");
+  if (!table) return;
+
+  var wrap = document.createElement("div");
+  wrap.className = "table-wrap";
+  table.parentNode.insertBefore(wrap, table);
+  wrap.appendChild(table);
+
+  var headers = table.querySelectorAll("thead th");
+  var catColIdx = 1;
+  for (var i = 0; i < headers.length; i++) {
+    var hText = headers[i].textContent.trim();
+    if (hText === "分類" || hText === "Category") {
+      catColIdx = i;
+      break;
+    }
+  }
+
+  var rows = Array.prototype.slice.call(table.querySelectorAll("tbody tr"));
+  var categories = [];
+  var counts = {};
+  var colorMap = {};
+
+  rows.forEach(function(row) {
+    var cells = row.querySelectorAll("td");
+    if (cells.length <= catColIdx) return;
+    var catCell = cells[catColIdx];
+    var cat = catCell.textContent.trim();
+    if (!cat) return;
+
+    if (!Object.prototype.hasOwnProperty.call(counts, cat)) {
+      counts[cat] = 0;
+      colorMap[cat] = categories.length % 5;
+      categories.push(cat);
+    }
+    counts[cat] += 1;
+    row.dataset.category = cat;
+
+    var badge = document.createElement("span");
+    badge.className = "cat-badge cat-c" + colorMap[cat];
+    badge.textContent = cat;
+    catCell.textContent = "";
+    catCell.appendChild(badge);
+  });
+
+  if (categories.length === 0) return;
+
+  var bar = document.createElement("div");
+  bar.className = "filter-bar";
+  bar.setAttribute("role", "toolbar");
+  bar.setAttribute("aria-label", "依分類篩選");
+
+  function makePill(label, count, value) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-pill";
+    btn.dataset.filter = value;
+    btn.appendChild(document.createTextNode(label + " "));
+    var cnt = document.createElement("span");
+    cnt.className = "filter-count";
+    cnt.textContent = "(" + count + ")";
+    btn.appendChild(cnt);
+    return btn;
+  }
+
+  var pills = [];
+  var allPill = makePill("全部", rows.length, "__all__");
+  bar.appendChild(allPill);
+  pills.push(allPill);
+
+  categories.forEach(function(cat) {
+    var pill = makePill(cat, counts[cat], cat);
+    bar.appendChild(pill);
+    pills.push(pill);
+  });
+
+  wrap.parentNode.insertBefore(bar, wrap);
+
+  function applyFilter(selected) {
+    pills.forEach(function(pill) {
+      var active = pill.dataset.filter === selected;
+      pill.classList.toggle("active", active);
+      pill.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    var visibleIdx = 0;
+    rows.forEach(function(row) {
+      var match = selected === "__all__" || row.dataset.category === selected;
+      row.classList.toggle("row-hidden", !match);
+      row.classList.remove("row-even");
+      if (match) {
+        if (visibleIdx % 2 === 1) row.classList.add("row-even");
+        visibleIdx += 1;
+      }
+    });
+  }
+
+  pills.forEach(function(pill) {
+    pill.addEventListener("click", function() {
+      applyFilter(pill.dataset.filter);
+    });
+  });
+
+  applyFilter("__all__");
+})();
+</script>
 </body>
 </html>
