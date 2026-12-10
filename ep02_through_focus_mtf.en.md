@@ -16,9 +16,9 @@ Sweeping defocus $w_{020}$ exposes two $H^2$-dependent off-axis Seidel terms—f
 ## 3. Synthetic RAW Verification
 We synthesize slanted-edge RAWs (F/2.0, 2.0 µm RGGB, $W_{220}=0.40\lambda$, $W_{222}=0.80\lambda$) and run vertical (T) and horizontal (S) SFR at `0.25 cy/px`:
 
-- **Locked on center best focus (`0.00λ`)**: Center MTF hits `0.7588` and corner S stays at `0.6318`, yet corner T collapses to `0.0654`—virtually wiped out.
-- **Sweeping to the corner peaks**: S peaks at `-0.40λ` (`0.7569`), while T peaks way over at `-1.20λ` (`0.7554`). That `0.80λ` split directly mirrors $W_{222}$, with S and T crossing symmetrically at the `-0.80λ` medial plane (`0.6350 / 0.6367`).
-- **Why factories defocus slightly**: Shifting focus to `-0.60λ` sacrifices a bit of peak center contrast (`0.5056`) so corner S (`0.7233`) and corner T (`0.5028`) all stay above `0.50` across the frame.
+- **Locked on center best focus (`0.00λ`)**: Center MTF hits `0.7615` and corner S stays at `0.6319`, yet corner T collapses to `0.0652`—virtually wiped out.
+- **Sweeping to the corner peaks**: S peaks at `-0.40λ` (`0.7578`), while T peaks way over at `-1.20λ` (`0.7553`). That `0.80λ` split directly mirrors $W_{222}$, with S and T crossing symmetrically at the `-0.80λ` medial plane (`0.6365 / 0.6403`).
+- **Why factories defocus slightly**: Shifting focus to `-0.60λ` sacrifices a bit of peak center contrast (`0.5068`) so corner S (`0.7248`) and corner T (`0.5045`) all stay above `0.50` across the frame.
 
 ## 4. Review Anchors
 - **One-Line Takeaway**: *Peak shift means field curvature; T–S peak split means astigmatism—production focus trades peak center sharpness for the compromise plane.*
