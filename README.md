@@ -8,19 +8,44 @@
 
 ---
 
-## 筆記列表
+## 已發布系列
 
 | 篇別 | 分類 | 主題 | 核心觀念 | 狀態 |
 | :---: | :---: | :--- | :--- | :---: |
 | **Ep.01** | 光學與鏡頭 | [實測 MTF 為什麼會比理論還高？](ep01_sfr_vs_theory.md) | 微分放大高頻雜訊、`|FFT|` 整流與 Monotone Spline | ✅ 已發布 |
 | **Ep.02** | 光學與鏡頭 | [看懂 Through-Focus MTF：場曲與像散怎麼在圖上現形？](ep02_through_focus_mtf.md) | T/S 分離與最佳焦面偏移 | ✅ 已發布 |
-| **Ep.03** | 光學與鏡頭 | 邊緣變形又鑲紫邊：畸變 (GDC) 與橫向色差 (TCA) 的拆解 | Brown-Conrady 模型與 R/G/B 對齊 | 🗓️ 規劃中 |
-| **Ep.04** | 光學與鏡頭 | 平場校正 (LSC) 的隱藏代價：暗角拉亮了，雜訊卻爆了 | $\cos^4\theta$ 漸暈與數位增益放大雜訊 | 🗓️ 規劃中 |
-| **Ep.05** | 感測器與 HDR | 光本身就有雜訊？一張 PTC 曲線看懂 Read / Shot / PRNU | 斜率 0 / 0.5 / 1 與 System Gain | 🗓️ 規劃中 |
-| **Ep.06** | 感測器與 HDR | 黑電平 (BLC) 少扣 10 DN，畫面會出什麼事？ | 暗部偏色與 AWB 基準偏移 | 🗓️ 規劃中 |
-| **Ep.07** | 感測器與 HDR | HDR Sensor 為什麼會有 SNR Drop？DCG + LOFIC 硬切 vs 平滑融合 | Full Well 切換點與過渡帶權衡 | 🗓️ 規劃中 |
-| **Ep.08** | 感測器與 HDR | 傳統 PTC 模型遇到 HDR 為什麼全面失準？ | 非線性壓縮與 Step Chart DR 評估 | 🗓️ 規劃中 |
-| **Ep.09** | ISP 與色彩 | 把像素最高位元歸零會怎樣？看懂 RAW Bit-Depth 與高亮色偏 | 位元權重與通道溢位色偏 | 🗓️ 規劃中 |
-| **Ep.10** | ISP 與色彩 | Demosaic 的隱形代價：Bilinear vs VNG 的偽色與拉鍊效應 | 空間解析力與偽色取捨 | 🗓️ 規劃中 |
-| **Ep.11** | ISP 與色彩 | 為什麼一定要先 AWB 再套 CCM？ | White-Preserving `[1,1,1]` 與雙色溫 CCM | 🗓️ 規劃中 |
-| **Ep.12** | ISP 與色彩 | Gamma 不是把圖調亮：線性光到人眼感知的位元分配 | 線性處理邊界與暗部灰階分配 | 🗓️ 規劃中 |
+| **Ep.03** | 光學與鏡頭 | [同樣 T/S 分開，怎麼分辨像散與彗差 (Coma)？](ep03_coma_vs_astigmatism.md) | 同焦面垂直落差、LSF 偏態與 PTF 相位偏移 | ✅ 已發布 |
+
+---
+
+## 後續規劃主題池（依模組分類，正式發布時依序編號）
+
+### 光學與鏡頭
+- **邊緣變形又鑲彩邊：畸變 (GDC) 與橫向色差 (TCA) 的拆解** *(草稿就緒)* — Brown-Conrady 模型與 R/G/B 獨立校正
+- **5 點 Through-Focus MTF 實戰：三秒拆解場曲、Tilt 與 Decenter** — 4 角落平均焦面、對角翹翹板與中央軸上彗差 PTF
+- **單點 MTF 全過關為何整機判 NG？共通景深窗 (Common DOF) 與 AA 公差** — 5 點景深交集寬度、場曲與 Tilt 吃掉裝配餘裕
+- **平場校正 (LSC) 的隱藏代價：暗角拉亮了，雜訊卻爆了** — $\cos^4\theta$ 漸暈與數位增益放大雜訊
+- **角落變綠又發紫：為什麼產線 OTP 不能只燒一張亮度 LSC？** — Color Shading、IR-Cut 大角度藍移與四通道獨立增益表
+- **球面像差與收光圈跑焦：為什麼 F/1.4 縮到 F/4 最佳焦面反而跑掉？** — 球差 $W_{040}$、近軸 vs. 邊緣光線焦點與 Focus Shift
+- **畫面正中央也冒紫邊？軸向色差 (LoCA) 與 RGB 焦面錯位** — 波長離焦差 $w_{020}(\lambda)$、LoCA vs. TCA
+- **繞射極限與最佳光圈甜蜜點：為什麼 F/16 反而比 F/4 糊？** — 像差 vs. 繞射權衡與光圈葉片各向異性
+- **ISO 12233 斜邊為什麼一定要歪 5°？0° 與 45° 的採樣陷阱** — 次像素相位多樣性、投影餘弦與採樣混疊
+- **像素越密越清楚嗎？Lens MTF × Pixel Aperture 的系統瓶頸** — 像素孔徑 `sinc` 與繞射／像差瓶頸
+
+### 感測器與 HDR
+- **光本身就有雜訊？一張 PTC 曲線看懂 Read / Shot / PRNU** — 斜率 0 / 0.5 / 1 與 System Gain
+- **極低光 ISO 3200 為何 MTF50 幾乎沒掉，畫質卻大崩盤？** — 4:1 斜邊資訊容量 $C_4$、$\text{SNRi}$ 與 PTC 低光預測
+- **黑電平 (BLC) 少扣 10 DN，畫面會出什麼事？** — 暗部偏色與 AWB 基準偏移
+- **標準差很小卻一眼覺得髒：Row / Column Banding 條紋雜訊與 HV 頻譜** — 行列相關 FPN、ADC 偏壓飄移與 1D 投影／頻譜尖峰
+- **明明都是綠像素為何亮度不同？Gr/Gb 不平衡、CRA 失配與迷宮紋** — Bayer 綠通道串擾、CRA 匹配與 Demosaic 棋盤紋
+- **壞點校正 (DPC) 的兩難：為何產線嚴禁叢聚壞點，閾值太緊反而糊掉？** — Hot/Dead Pixels、Cluster 限制與 DPC 誤殺銳利細節
+- **HDR Sensor 為什麼會有 SNR Drop？DCG + LOFIC 硬切 vs. 平滑融合** — Full Well 切換點與過渡帶權衡
+- **傳統 PTC 模型遇到 HDR 為什麼全面失準？** — 非線性壓縮與 Step Chart DR 評估
+
+### ISP 與色彩
+- **把像素最高位元歸零會怎樣？看懂 RAW Bit-Depth 與高亮色偏** — 位元權重與通道溢位色偏
+- **Demosaic 的隱形代價：Bilinear vs. VNG 的偽色與拉鍊效應** — 空間解析力與偽色取捨
+- **為什麼一定要先 AWB 再套 CCM？** — White-Preserving `[1,1,1]` 與雙色溫 CCM
+- **CCM 調得越準越好嗎？色差 $\Delta E$ 與低光色度雜訊暴增的代價** — CCM Aggressiveness、非對角係數雜訊放大與 OTP 白平衡
+- **Gamma 不是把圖調亮：線性光到人眼感知的位元分配** — 線性處理邊界與暗部灰階分配
+- **開銳化 (USM) 讓 MTF 破 1.0，解析力真的變強了嗎？** — USM 過衝、Monotone vs. LOESS 與 Information Capacity / SNRi

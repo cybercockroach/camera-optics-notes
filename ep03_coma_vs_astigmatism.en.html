@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ep.03 | Same T/S Split, Different Cause: Astigmatism vs. Coma</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --border: #d0d7de;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .nav-brand:hover { background: #e5e7eb; }
+    .nav-btn {
+      font-size: 0.9em;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .copy-btn {
+      display: none;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: #ffffff;
+      background: #0a66c2;
+      border: 1px solid #0a66c2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #004182; border-color: #004182; }
+    .copy-btn-secondary {
+      color: #0a66c2;
+      background: #ffffff;
+    }
+    .copy-btn-secondary:hover { background: var(--accent-soft); color: #004182; }
+    .copy-btn.copied {
+      background: #1a7f37;
+      border-color: #1a7f37;
+      color: #ffffff;
+    }
+    .lang-pill {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .container {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75em;
+      line-height: 1.3;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25em;
+      margin-top: 1.6em;
+      margin-bottom: 0.55em;
+      color: #0f172a;
+    }
+    h3 {
+      font-size: 1.06em;
+      margin-top: 1.35em;
+      margin-bottom: 0.45em;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+      color: #0f172a;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0.75em 0; }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.25em auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    blockquote {
+      margin: 1em 0;
+      padding: 8px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0.25em 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0;
+      font-size: 0.94em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    details.quiz-box {
+      margin-top: 1em;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: #f8fbff;
+      padding: 10px 16px;
+    }
+    details.quiz-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    details.quiz-box[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #bfdbfe;
+    }
+    .quiz-answer p { margin: 0.4em 0; }
+    .is-index .nav-inner,
+    .is-index .container {
+      max-width: 960px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 1em 0 0.85em;
+    }
+    .filter-pill {
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .filter-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .filter-count {
+      font-weight: 500;
+      opacity: 0.78;
+      margin-left: 4px;
+      font-size: 0.92em;
+    }
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cat-c0 { background: #e8f1ff; color: #1d4ed8; }
+    .cat-c1 { background: #e6f7f1; color: #0f766e; }
+    .cat-c2 { background: #f3ecff; color: #6d28d9; }
+    .cat-c3 { background: #fef3c7; color: #b45309; }
+    .cat-c4 { background: #ffe4e6; color: #be123c; }
+    .is-index table th:nth-child(1),
+    .is-index table td:nth-child(1),
+    .is-index table th:nth-child(2),
+    .is-index table td:nth-child(2),
+    .is-index table th:nth-child(5),
+    .is-index table td:nth-child(5) {
+      white-space: nowrap;
+      text-align: center;
+    }
+    .is-index tbody tr:nth-child(even) td { background: transparent; }
+    .is-index tbody tr.row-even td { background: #fafbfc; }
+    .is-index tbody tr:hover td { background: #f3f7fc; }
+    .is-index tbody tr.row-hidden { display: none; }
+    @media (max-width: 680px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 22px 18px;
+      }
+    }
+    @media print {
+      .top-nav, .filter-bar { display: none; }
+      body { background: #ffffff; }
+      .container {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-left"><a class="nav-brand" href="index.en.html">Series Index</a><a class="nav-btn" href="ep02_through_focus_mtf.en.html">&larr; Ep.02</a></div>
+    <div class="nav-right"><button type="button" class="copy-btn" data-copy-target="post" data-default-label="Copy LinkedIn Post">Copy LinkedIn Post</button><button type="button" class="copy-btn copy-btn-secondary" data-copy-target="comment" data-default-label="Copy Quiz Answer">Copy Quiz Answer</button><a class="lang-pill" href="ep03_coma_vs_astigmatism.html">繁體中文</a></div>
+  </div>
+</nav>
+<main class="container">
+<h1>Ep.03 | Same T/S Split, Different Cause: Astigmatism vs. Coma</h1>
+<p><a href="ep03_coma_vs_astigmatism.html">繁體中文版</a> · <a href="index.en.html">Series Index</a></p>
+<p><img alt="Ep.03 Same T/S Split, Different Cause: Astigmatism vs. Coma" src="images/ep03_coma_vs_astigmatism.png" /></p>
+<h2>1. The Counterintuitive Trap</h2>
+<p>After seeing how astigmatism splits corner T and S curves in Ep.02, through-focus scans often show another puzzling pattern: T and S still sit far apart, yet <strong>no matter where you move the focus motor, the weaker curve never catches up</strong>. Telling a <em>horizontal</em> shift apart from a <em>vertical</em> gap separates astigmatism from coma in one glance.</p>
+<h2>2. Core Physics</h2>
+<p>Astigmatism ($W_{222}H^2\rho^2\cos^2\theta$) and coma ($W_{131}H\rho^3\cos\theta$) differ in pupil symmetry, producing two unmistakable curve and phase signatures:</p>
+<ol>
+<li><strong>Even symmetry vs. odd asymmetry</strong>: Because astigmatism scales with $\rho^2$, it acts like directional defocus—so T and S peak at <strong>different focus planes with nearly equal peak heights</strong>. Coma scales with $\rho^3\cos\theta$, smearing the spot into an asymmetric one-sided comet flare along the tangential axis. Refocusing never removes that tail, so T and S <strong>peak at the exact same plane (<code>0.00λ</code>) with a persistent vertical MTF gap</strong>.</li>
+<li><strong>Phase distortion (PTF) alongside MTF loss</strong>: That one-sided LSF tail breaks spatial symmetry. Taking the Fourier transform drops MTF magnitude <em>and</em> pushes the Phase Transfer Function (PTF) away from $0^\circ$, introducing frequency-dependent edge shifts.</li>
+</ol>
+<h2>3. Synthetic RAW Verification</h2>
+<p>Under matching optics (F/2.0, 2.0 µm RGGB, edge $H=1.0$, evaluated at <code>0.25 cy/px</code>), we synthesize pure astigmatism and pure coma RAW sweeps:</p>
+<ul>
+<li><strong>Pure Astigmatism ($W_{222}=0.80\lambda$)</strong>: Edge S peaks at <code>0.00λ</code> (<code>0.7566</code>) and T peaks at <code>-0.80λ</code> (<code>0.7545</code>)—<strong>matching peak heights</strong> separated horizontally by <code>0.80λ</code>.</li>
+<li><strong>Pure Coma ($W_{131}=1.20\lambda$)</strong>: Center (<code>0.7603</code>), Edge S (<code>0.6056</code>), and Edge T (<code>0.4321</code>) <strong>all peak together at <code>0.00λ</code></strong>, leaving a <code>0.1735</code> vertical gap that defocus cannot close.</li>
+<li><strong>Skewed LSF &amp; Shifted PTF (<code>0.00λ</code>)</strong>: Measured Edge S stays symmetric (LSF skewness <code>+0.156</code>, PTF <code>+2.0°</code>), while Edge T exhibits a pronounced one-sided tail (skewness <strong><code>-0.850</code></strong>) and a PTF shift of <strong><code>-19.2°</code></strong> (<code>-0.335 rad</code>) at <code>0.25 cy/px</code>.</li>
+</ul>
+<h2>4. Review Anchors</h2>
+<ul>
+<li><strong>One-Line Takeaway</strong>: <em>Astigmatism shifts T and S horizontally onto two focus planes; coma drops T vertically below S on the same plane—with a skewed LSF tail and nonzero PTF.</em></li>
+<li><strong>Self-Check Quiz</strong>: Suppose two lenses post nearly identical corner <code>|FFT|</code> MTF values at <code>0.25 cy/px</code>, yet one makes crisp corner text look strangely "smeared or lopsided." Which two metrics beyond MTF magnitude should you inspect?</li>
+</ul>
+<details class="quiz-box">
+  <summary>Show Answer</summary>
+  <div class="quiz-answer"><p>Inspect <strong>LSF asymmetry (skewness)</strong> and <strong>PTF (Phase Transfer Function)</strong>.</p>
+<p>Taking <code>|FFT|</code> magnitude discards all odd-symmetry phase information. Asymmetric aberrations like coma ($W_{131}$) or element decenter distort edges into one-sided tails, which show up immediately in LSF skewness and a frequency-dependent PTF departure from $0^\circ$ even when MTF curves look deceptively similar.</p></div>
+</details>
+</main>
+<script type="application/json" id="linkedin-data">{"post": "Ep.03 | Same T/S Split, Different Cause: Astigmatism vs. Coma\n\n1. The Counterintuitive Trap\nAfter seeing how astigmatism splits corner T and S curves in Ep.02, through-focus scans often show another puzzling pattern: T and S still sit far apart, yet no matter where you move the focus motor, the weaker curve never catches up. Telling a horizontal shift apart from a vertical gap separates astigmatism from coma in one glance.\n\n2. Core Physics\nAstigmatism (W222H²ρ²cos²θ) and coma (W131Hρ³cosθ) differ in pupil symmetry, producing two unmistakable curve and phase signatures:\n\n1. Even symmetry vs. odd asymmetry: Because astigmatism scales with ρ², it acts like directional defocus—so T and S peak at different focus planes with nearly equal peak heights. Coma scales with ρ³cosθ, smearing the spot into an asymmetric one-sided comet flare along the tangential axis. Refocusing never removes that tail, so T and S peak at the exact same plane (0.00λ) with a persistent vertical MTF gap.\n2. Phase distortion (PTF) alongside MTF loss: That one-sided LSF tail breaks spatial symmetry. Taking the Fourier transform drops MTF magnitude and pushes the Phase Transfer Function (PTF) away from 0°, introducing frequency-dependent edge shifts.\n\n3. Synthetic RAW Verification\nUnder matching optics (F/2.0, 2.0 µm RGGB, edge H=1.0, evaluated at 0.25 cy/px), we synthesize pure astigmatism and pure coma RAW sweeps:\n\n▪ Pure Astigmatism (W222=0.80λ): Edge S peaks at 0.00λ (0.7566) and T peaks at -0.80λ (0.7545)—matching peak heights separated horizontally by 0.80λ.\n▪ Pure Coma (W131=1.20λ): Center (0.7603), Edge S (0.6056), and Edge T (0.4321) all peak together at 0.00λ, leaving a 0.1735 vertical gap that defocus cannot close.\n▪ Skewed LSF & Shifted PTF (0.00λ): Measured Edge S stays symmetric (LSF skewness +0.156, PTF +2.0°), while Edge T exhibits a pronounced one-sided tail (skewness -0.850) and a PTF shift of -19.2° (-0.335 rad) at 0.25 cy/px.\n\n4. Review Anchors\n▪ One-Line Takeaway: Astigmatism shifts T and S horizontally onto two focus planes; coma drops T vertically below S on the same plane—with a skewed LSF tail and nonzero PTF.\n▪ Self-Check Quiz: Suppose two lenses post nearly identical corner |FFT| MTF values at 0.25 cy/px, yet one makes crisp corner text look strangely \"smeared or lopsided.\" Which two metrics beyond MTF magnitude should you inspect?\n\n(Answer in the first comment 👇)\n\n#Optics #ImageQuality #ISP #CameraEngineering", "comment": "💡 Answer: Inspect LSF asymmetry (skewness) and PTF (Phase Transfer Function).\n\nTaking |FFT| magnitude discards all odd-symmetry phase information. Asymmetric aberrations like coma (W131) or element decenter distort edges into one-sided tails, which show up immediately in LSF skewness and a frequency-dependent PTF departure from 0° even when MTF curves look deceptively similar."}</script>
+<script>
+(function() {
+  var dataEl = document.getElementById("linkedin-data");
+  if (!dataEl) return;
+  var payload = JSON.parse(dataEl.textContent);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn) {
+    var done = function() {
+      var orig = btn.getAttribute("data-default-label");
+      btn.textContent = "Copied ✓";
+      btn.classList.add("copied");
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function() {
+        if (fallbackCopy(text)) done();
+      });
+    } else if (fallbackCopy(text)) {
+      done();
+    }
+  }
+
+  var isAuthor = location.protocol === "file:" || location.search.indexOf("author=1") !== -1;
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    if (isAuthor) btn.style.display = "inline-block";
+    btn.addEventListener("click", function() {
+      var key = btn.getAttribute("data-copy-target");
+      if (payload[key]) copyText(payload[key], btn);
+    });
+  });
+})();
+</script>
+</body>
+</html>

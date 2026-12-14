@@ -8,19 +8,44 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 
 ---
 
-## Episode List
+## Published Episodes
 
 | Ep. | Category | Topic | Core Concept | Status |
 | :---: | :---: | :--- | :--- | :---: |
 | **Ep.01** | Optics & Lenses | [Why Can Measured MTF Exceed Theoretical MTF?](ep01_sfr_vs_theory.en.md) | $2\pi f$ noise amplification, `|FFT|` rectification, Monotone Spline | ✅ Published |
 | **Ep.02** | Optics & Lenses | [Reading Through-Focus MTF: Field Curvature & Astigmatism](ep02_through_focus_mtf.en.md) | T/S separation & best-focus shift | ✅ Published |
-| **Ep.03** | Optics & Lenses | Barrel Distortion vs. Purple Fringing: GDC and TCA | Brown-Conrady model & R/G/B alignment | 🗓️ Planned |
-| **Ep.04** | Optics & Lenses | The Hidden Cost of Lens Shading Correction (LSC) | $\cos^4\theta$ falloff & noise amplification | 🗓️ Planned |
-| **Ep.05** | Sensor & HDR | Light Itself Is Noisy: Read, Shot & PRNU on a PTC Curve | Slopes 0 / 0.5 / 1 & System Gain | 🗓️ Planned |
-| **Ep.06** | Sensor & HDR | Off by 10 DN in Black Level (BLC): What Breaks Downstream? | Shadow color cast & AWB shift | 🗓️ Planned |
-| **Ep.07** | Sensor & HDR | Why HDR Sensors Show SNR Drops: DCG + LOFIC Switching | Full-well transitions vs. smooth blending | 🗓️ Planned |
-| **Ep.08** | Sensor & HDR | Why Classic PTC Fails on HDR Sensors | Nonlinear compression & Step-Chart DR | 🗓️ Planned |
-| **Ep.09** | ISP & Color | Zeroing the MSB of a RAW Pixel: Bit-Depth & Highlight Cast | Bit significance & channel clipping | 🗓️ Planned |
-| **Ep.10** | ISP & Color | Demosaic Trade-Offs: Bilinear vs. VNG Zipper & False Color | Spatial resolution vs. color artifacts | 🗓️ Planned |
-| **Ep.11** | ISP & Color | Why AWB Must Precede CCM | White-preserving `[1,1,1]` & multi-illuminant CCM | 🗓️ Planned |
-| **Ep.12** | ISP & Color | Gamma Isn't Brightness: Bit Allocation from Linear Light to Vision | Linear processing boundaries | 🗓️ Planned |
+| **Ep.03** | Optics & Lenses | [Same T/S Split, Different Cause: Astigmatism vs. Coma](ep03_coma_vs_astigmatism.en.md) | Same-plane vertical drop, skewed LSF & PTF shift | ✅ Published |
+
+---
+
+## Upcoming Topic Backlog (Grouped by Module — Numbered Sequentially Upon Publication)
+
+### Optics & Lenses
+- **Barrel Distortion & Color Fringing: Unpacking GDC and TCA** *(Draft Ready)* — Brown-Conrady model & per-channel R/G/B alignment
+- **5-Point Through-Focus MTF: Separating Field Curvature, Tilt & Decenter** — 4-corner focus average, diagonal tilt seesaw & axial-coma PTF
+- **Every Single Point Passes MTF, Yet the Module Fails? Common DOF & AA Tolerance** — 5-point focus overlap window & tolerance budget lost to tilt/curvature
+- **The Hidden Cost of Lens Shading Correction (LSC)** — $\cos^4\theta$ falloff & noise amplification
+- **Greenish-Purple Corners: Why Factory OTP Needs More Than One Luma LSC Table** — Color shading, IR-cut angle blue shift & 4-channel LSC calibration
+- **Spherical Aberration & Focus Shift: Why Stopping Down Moves Best Focus** — Spherical $W_{040}$, paraxial vs. marginal focus & focus shift
+- **Purple Fringing at the Image Center? Longitudinal CA (LoCA) & RGB Focus Split** — Wavelength defocus $w_{020}(\lambda)$, LoCA vs. TCA
+- **Diffraction Limit & Sweet-Spot Aperture: Why F/16 Loses to F/4** — Aberration vs. diffraction trade-off & aperture blades
+- **Why ISO 12233 Demands a 5° Slant: The Sampling Traps at 0° and 45°** — Subpixel phase diversity, projection & sampling aliasing
+- **Do Smaller Pixels Always Mean Higher Resolution? Lens MTF × Pixel Aperture** — Pixel `sinc` MTF & optical bottleneck
+
+### Sensor & HDR
+- **Light Itself Is Noisy: Read, Shot & PRNU on a PTC Curve** — Slopes 0 / 0.5 / 1 & System Gain
+- **Why Low-Light ISO 3200 Barely Moves MTF50 While Image Quality Collapses** — 4:1 edge Information Capacity $C_4$, $\text{SNRi}$ & PTC low-light prediction
+- **Off by 10 DN in Black Level (BLC): What Breaks Downstream?** — Shadow color cast & AWB shift
+- **Tiny RMS Noise, Terrible Visual Quality: Row/Column Banding & HV Spectrograms** — Correlated row/col FPN, ADC offset drift & 1D projection/spectral spikes
+- **Why Two Green Pixels Disagree: Gr/Gb Imbalance, CRA Mismatch & Maze Artifacts** — Bayer green optical crosstalk, CRA matching & demosaic zipper/maze
+- **The DPC Trade-Off: Why Factories Ban Cluster Defects & Tight Thresholds Blur Detail** — Hot/dead pixels, 2x2 clusters & DPC false-positive edge erosion
+- **Why HDR Sensors Show SNR Drops: DCG + LOFIC Switching** — Full-well transitions vs. smooth blending
+- **Why Classic PTC Fails on HDR Sensors** — Nonlinear compression & Step-Chart DR
+
+### ISP & Color
+- **Zeroing the MSB of a RAW Pixel: Bit-Depth & Highlight Cast** — Bit significance & channel clipping
+- **Demosaic Trade-Offs: Bilinear vs. VNG Zipper & False Color** — Spatial resolution vs. color artifacts
+- **Why AWB Must Precede CCM** — White-preserving `[1,1,1]` & multi-illuminant CCM
+- **Is Lower $\Delta E$ Always Better? CCM Aggressiveness vs. Low-Light Chroma Noise** — Off-diagonal CCM noise amplification, $\Delta E_{2000}$ & OTP white balance
+- **Gamma Isn't Brightness: Bit Allocation from Linear Light to Vision** — Linear processing boundaries
+- **When Sharpening (USM) Pushes MTF Above 1.0: Fake Sharpness vs. Capacity** — USM overshoot, Monotone vs. LOESS & Information Capacity / SNRi

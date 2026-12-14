@@ -142,6 +142,14 @@
       margin-bottom: 0.55em;
       color: #0f172a;
     }
+    h3 {
+      font-size: 1.06em;
+      margin-top: 1.35em;
+      margin-bottom: 0.45em;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+      color: #0f172a;
+    }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     p { margin: 0.75em 0; }
@@ -309,7 +317,7 @@
 <p>本系列以<strong>合成物理 Ground Truth RAW 檔</strong>搭配<strong>定量光學／影像分析程式</strong>進行驗證，每篇精煉約 <strong>500 字 + 1 張關鍵對照圖</strong>，設計成既能對外公開分享、也能在 1 分鐘內重複複習的核心光學卡片。</p>
 <p>每篇固定結構：<strong>反直覺現象 → 核心物理 → 合成 RAW 實測驗證 → 一句話口訣＋快問快答</strong>。</p>
 <hr />
-<h2>筆記列表</h2>
+<h2>已發布系列</h2>
 <table>
 <thead>
 <tr>
@@ -338,75 +346,47 @@
 <tr>
 <td style="text-align: center;"><strong>Ep.03</strong></td>
 <td style="text-align: center;">光學與鏡頭</td>
-<td style="text-align: left;">邊緣變形又鑲紫邊：畸變 (GDC) 與橫向色差 (TCA) 的拆解</td>
-<td style="text-align: left;">Brown-Conrady 模型與 R/G/B 對齊</td>
-<td style="text-align: center;">🗓️ 規劃中</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Ep.04</strong></td>
-<td style="text-align: center;">光學與鏡頭</td>
-<td style="text-align: left;">平場校正 (LSC) 的隱藏代價：暗角拉亮了，雜訊卻爆了</td>
-<td style="text-align: left;">$\cos^4\theta$ 漸暈與數位增益放大雜訊</td>
-<td style="text-align: center;">🗓️ 規劃中</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Ep.05</strong></td>
-<td style="text-align: center;">感測器與 HDR</td>
-<td style="text-align: left;">光本身就有雜訊？一張 PTC 曲線看懂 Read / Shot / PRNU</td>
-<td style="text-align: left;">斜率 0 / 0.5 / 1 與 System Gain</td>
-<td style="text-align: center;">🗓️ 規劃中</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Ep.06</strong></td>
-<td style="text-align: center;">感測器與 HDR</td>
-<td style="text-align: left;">黑電平 (BLC) 少扣 10 DN，畫面會出什麼事？</td>
-<td style="text-align: left;">暗部偏色與 AWB 基準偏移</td>
-<td style="text-align: center;">🗓️ 規劃中</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Ep.07</strong></td>
-<td style="text-align: center;">感測器與 HDR</td>
-<td style="text-align: left;">HDR Sensor 為什麼會有 SNR Drop？DCG + LOFIC 硬切 vs 平滑融合</td>
-<td style="text-align: left;">Full Well 切換點與過渡帶權衡</td>
-<td style="text-align: center;">🗓️ 規劃中</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Ep.08</strong></td>
-<td style="text-align: center;">感測器與 HDR</td>
-<td style="text-align: left;">傳統 PTC 模型遇到 HDR 為什麼全面失準？</td>
-<td style="text-align: left;">非線性壓縮與 Step Chart DR 評估</td>
-<td style="text-align: center;">🗓️ 規劃中</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Ep.09</strong></td>
-<td style="text-align: center;">ISP 與色彩</td>
-<td style="text-align: left;">把像素最高位元歸零會怎樣？看懂 RAW Bit-Depth 與高亮色偏</td>
-<td style="text-align: left;">位元權重與通道溢位色偏</td>
-<td style="text-align: center;">🗓️ 規劃中</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Ep.10</strong></td>
-<td style="text-align: center;">ISP 與色彩</td>
-<td style="text-align: left;">Demosaic 的隱形代價：Bilinear vs VNG 的偽色與拉鍊效應</td>
-<td style="text-align: left;">空間解析力與偽色取捨</td>
-<td style="text-align: center;">🗓️ 規劃中</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Ep.11</strong></td>
-<td style="text-align: center;">ISP 與色彩</td>
-<td style="text-align: left;">為什麼一定要先 AWB 再套 CCM？</td>
-<td style="text-align: left;">White-Preserving <code>[1,1,1]</code> 與雙色溫 CCM</td>
-<td style="text-align: center;">🗓️ 規劃中</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Ep.12</strong></td>
-<td style="text-align: center;">ISP 與色彩</td>
-<td style="text-align: left;">Gamma 不是把圖調亮：線性光到人眼感知的位元分配</td>
-<td style="text-align: left;">線性處理邊界與暗部灰階分配</td>
-<td style="text-align: center;">🗓️ 規劃中</td>
+<td style="text-align: left;"><a href="ep03_coma_vs_astigmatism.html">同樣 T/S 分開，怎麼分辨像散與彗差 (Coma)？</a></td>
+<td style="text-align: left;">同焦面垂直落差、LSF 偏態與 PTF 相位偏移</td>
+<td style="text-align: center;">✅ 已發布</td>
 </tr>
 </tbody>
 </table>
+<hr />
+<h2>後續規劃主題池（依模組分類，正式發布時依序編號）</h2>
+<h3>光學與鏡頭</h3>
+<ul>
+<li><strong>邊緣變形又鑲彩邊：畸變 (GDC) 與橫向色差 (TCA) 的拆解</strong> <em>(草稿就緒)</em> — Brown-Conrady 模型與 R/G/B 獨立校正</li>
+<li><strong>5 點 Through-Focus MTF 實戰：三秒拆解場曲、Tilt 與 Decenter</strong> — 4 角落平均焦面、對角翹翹板與中央軸上彗差 PTF</li>
+<li><strong>單點 MTF 全過關為何整機判 NG？共通景深窗 (Common DOF) 與 AA 公差</strong> — 5 點景深交集寬度、場曲與 Tilt 吃掉裝配餘裕</li>
+<li><strong>平場校正 (LSC) 的隱藏代價：暗角拉亮了，雜訊卻爆了</strong> — $\cos^4\theta$ 漸暈與數位增益放大雜訊</li>
+<li><strong>角落變綠又發紫：為什麼產線 OTP 不能只燒一張亮度 LSC？</strong> — Color Shading、IR-Cut 大角度藍移與四通道獨立增益表</li>
+<li><strong>球面像差與收光圈跑焦：為什麼 F/1.4 縮到 F/4 最佳焦面反而跑掉？</strong> — 球差 $W_{040}$、近軸 vs. 邊緣光線焦點與 Focus Shift</li>
+<li><strong>畫面正中央也冒紫邊？軸向色差 (LoCA) 與 RGB 焦面錯位</strong> — 波長離焦差 $w_{020}(\lambda)$、LoCA vs. TCA</li>
+<li><strong>繞射極限與最佳光圈甜蜜點：為什麼 F/16 反而比 F/4 糊？</strong> — 像差 vs. 繞射權衡與光圈葉片各向異性</li>
+<li><strong>ISO 12233 斜邊為什麼一定要歪 5°？0° 與 45° 的採樣陷阱</strong> — 次像素相位多樣性、投影餘弦與採樣混疊</li>
+<li><strong>像素越密越清楚嗎？Lens MTF × Pixel Aperture 的系統瓶頸</strong> — 像素孔徑 <code>sinc</code> 與繞射／像差瓶頸</li>
+</ul>
+<h3>感測器與 HDR</h3>
+<ul>
+<li><strong>光本身就有雜訊？一張 PTC 曲線看懂 Read / Shot / PRNU</strong> — 斜率 0 / 0.5 / 1 與 System Gain</li>
+<li><strong>極低光 ISO 3200 為何 MTF50 幾乎沒掉，畫質卻大崩盤？</strong> — 4:1 斜邊資訊容量 $C_4$、$\text{SNRi}$ 與 PTC 低光預測</li>
+<li><strong>黑電平 (BLC) 少扣 10 DN，畫面會出什麼事？</strong> — 暗部偏色與 AWB 基準偏移</li>
+<li><strong>標準差很小卻一眼覺得髒：Row / Column Banding 條紋雜訊與 HV 頻譜</strong> — 行列相關 FPN、ADC 偏壓飄移與 1D 投影／頻譜尖峰</li>
+<li><strong>明明都是綠像素為何亮度不同？Gr/Gb 不平衡、CRA 失配與迷宮紋</strong> — Bayer 綠通道串擾、CRA 匹配與 Demosaic 棋盤紋</li>
+<li><strong>壞點校正 (DPC) 的兩難：為何產線嚴禁叢聚壞點，閾值太緊反而糊掉？</strong> — Hot/Dead Pixels、Cluster 限制與 DPC 誤殺銳利細節</li>
+<li><strong>HDR Sensor 為什麼會有 SNR Drop？DCG + LOFIC 硬切 vs. 平滑融合</strong> — Full Well 切換點與過渡帶權衡</li>
+<li><strong>傳統 PTC 模型遇到 HDR 為什麼全面失準？</strong> — 非線性壓縮與 Step Chart DR 評估</li>
+</ul>
+<h3>ISP 與色彩</h3>
+<ul>
+<li><strong>把像素最高位元歸零會怎樣？看懂 RAW Bit-Depth 與高亮色偏</strong> — 位元權重與通道溢位色偏</li>
+<li><strong>Demosaic 的隱形代價：Bilinear vs. VNG 的偽色與拉鍊效應</strong> — 空間解析力與偽色取捨</li>
+<li><strong>為什麼一定要先 AWB 再套 CCM？</strong> — White-Preserving <code>[1,1,1]</code> 與雙色溫 CCM</li>
+<li><strong>CCM 調得越準越好嗎？色差 $\Delta E$ 與低光色度雜訊暴增的代價</strong> — CCM Aggressiveness、非對角係數雜訊放大與 OTP 白平衡</li>
+<li><strong>Gamma 不是把圖調亮：線性光到人眼感知的位元分配</strong> — 線性處理邊界與暗部灰階分配</li>
+<li><strong>開銳化 (USM) 讓 MTF 破 1.0，解析力真的變強了嗎？</strong> — USM 過衝、Monotone vs. LOESS 與 Information Capacity / SNRi</li>
+</ul>
 </main>
 <script>
 (function() {

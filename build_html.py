@@ -1,12 +1,12 @@
 """
-Auto-discovering Bilingual HTML Compiler for Camera Optics Field Notes
-=====================================================================
+Auto-discovering Bilingual HTML Compiler for docs/articles/
+===========================================================
 Converts Markdown articles and series index files into standalone,
 browser-ready HTML pages with MathJax rendering, responsive card layout,
 sticky navigation bar, Prev/Next episode links, and interactive quiz boxes.
 
-Usage:
-    python build_html.py
+Usage (from RawProcessor root or anywhere):
+    python docs/articles/build_html.py
 """
 
 import html
@@ -110,6 +110,8 @@ def _clean_plain_text(text: str) -> str:
     """Convert Markdown inline syntax and common LaTeX tokens into LinkedIn-friendly Unicode text."""
     # Convert LaTeX spans before stripping $ delimiters
     def _latex_to_unicode(s: str) -> str:
+        s = re.sub(r"\\text\{([^}]*)\}", r"\1", s)
+        s = re.sub(r"\\Delta\s*", "Δ", s)
         s = re.sub(r"\\pi\s*", "π", s)
         s = re.sub(r"\\theta\s*", "θ", s)
         s = re.sub(r"\\rho\s*", "ρ", s)
@@ -117,10 +119,18 @@ def _clean_plain_text(text: str) -> str:
         s = re.sub(r"\\sigma\s*", "σ", s)
         s = re.sub(r"\\mu\s*", "µ", s)
         s = re.sub(r"\\times\s*", "×", s)
+        s = re.sub(r"\\neq\s*", " ≠ ", s)
+        s = re.sub(r"\\approx\s*", " ≈ ", s)
+        s = re.sub(r"\\c?dots\s*", "...", s)
+        s = s.replace(r"^\circ", "°").replace(r"\circ", "°")
         s = s.replace(r"\cos", "cos").replace(r"\sin", "sin")
         s = re.sub(r"_\{([^}]+)\}", r"\1", s)
+        s = re.sub(r"_([A-Za-z0-9])", r"\1", s)
+        s = s.replace("^{-1}", "⁻¹")
         s = s.replace("^4", "⁴").replace("^{4}", "⁴")
+        s = s.replace("^3", "³").replace("^{3}", "³")
         s = s.replace("^2", "²").replace("^{2}", "²")
+        s = re.sub(r"\s{2,}", " ", s)
         return s.strip()
 
     text = re.sub(r"\$\$(.*?)\$\$", lambda m: _latex_to_unicode(m.group(1)), text, flags=re.DOTALL)
@@ -567,6 +577,14 @@ def render_page_html(
       font-size: 1.25em;
       margin-top: 1.6em;
       margin-bottom: 0.55em;
+      color: #0f172a;
+    }}
+    h3 {{
+      font-size: 1.06em;
+      margin-top: 1.35em;
+      margin-bottom: 0.45em;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
       color: #0f172a;
     }}
     a {{ color: var(--accent); text-decoration: none; }}
