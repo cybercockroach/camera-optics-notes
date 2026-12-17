@@ -15,27 +15,27 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 | **Ep.01** | Optics & Lenses | [Why Can Measured MTF Exceed Theoretical MTF?](ep01_sfr_vs_theory.en.md) | $2\pi f$ noise amplification, `|FFT|` rectification, Monotone Spline | ✅ Published |
 | **Ep.02** | Optics & Lenses | [Reading Through-Focus MTF: Field Curvature & Astigmatism](ep02_through_focus_mtf.en.md) | T/S separation & best-focus shift | ✅ Published |
 | **Ep.03** | Optics & Lenses | [Same T/S Split, Different Cause: Astigmatism vs. Coma](ep03_coma_vs_astigmatism.en.md) | Same-plane vertical drop, skewed LSF & PTF shift | ✅ Published |
+| **Ep.04** | Optics & Lenses | [5-Point Through-Focus MTF: Separating Field Curvature, Tilt & Decenter](ep04_5pt_through_focus.en.md) | 4-corner focus average, diagonal tilt seesaw & axial-coma PTF | ✅ Published |
 
 ---
 
 ## Upcoming Topic Backlog (Grouped by Module — Numbered Sequentially Upon Publication)
 
 ### Optics & Lenses
-- **Barrel Distortion & Color Fringing: Unpacking GDC and TCA** *(Draft Ready)* — Brown-Conrady model & per-channel R/G/B alignment
-- **5-Point Through-Focus MTF: Separating Field Curvature, Tilt & Decenter** — 4-corner focus average, diagonal tilt seesaw & axial-coma PTF
 - **Every Single Point Passes MTF, Yet the Module Fails? Common DOF & AA Tolerance** — 5-point focus overlap window & tolerance budget lost to tilt/curvature
+- **Barrel Distortion & Color Fringing: Unpacking GDC and TCA** *(Draft Ready)* — Brown-Conrady model & per-channel R/G/B alignment
+- **Purple Fringing at the Image Center? Longitudinal CA (LoCA) & RGB Focus Split** — Wavelength defocus $w_{020}(\lambda)$, LoCA vs. TCA
 - **The Hidden Cost of Lens Shading Correction (LSC)** — $\cos^4\theta$ falloff & noise amplification
 - **Greenish-Purple Corners: Why Factory OTP Needs More Than One Luma LSC Table** — Color shading, IR-cut angle blue shift & 4-channel LSC calibration
 - **Spherical Aberration & Focus Shift: Why Stopping Down Moves Best Focus** — Spherical $W_{040}$, paraxial vs. marginal focus & focus shift
-- **Purple Fringing at the Image Center? Longitudinal CA (LoCA) & RGB Focus Split** — Wavelength defocus $w_{020}(\lambda)$, LoCA vs. TCA
 - **Diffraction Limit & Sweet-Spot Aperture: Why F/16 Loses to F/4** — Aberration vs. diffraction trade-off & aperture blades
 - **Why ISO 12233 Demands a 5° Slant: The Sampling Traps at 0° and 45°** — Subpixel phase diversity, projection & sampling aliasing
 - **Do Smaller Pixels Always Mean Higher Resolution? Lens MTF × Pixel Aperture** — Pixel `sinc` MTF & optical bottleneck
 
 ### Sensor & HDR
+- **Off by 10 DN in Black Level (BLC): What Breaks Downstream?** — Shadow color cast & AWB shift
 - **Light Itself Is Noisy: Read, Shot & PRNU on a PTC Curve** — Slopes 0 / 0.5 / 1 & System Gain
 - **Why Low-Light ISO 3200 Barely Moves MTF50 While Image Quality Collapses** — 4:1 edge Information Capacity $C_4$, $\text{SNRi}$ & PTC low-light prediction
-- **Off by 10 DN in Black Level (BLC): What Breaks Downstream?** — Shadow color cast & AWB shift
 - **Tiny RMS Noise, Terrible Visual Quality: Row/Column Banding & HV Spectrograms** — Correlated row/col FPN, ADC offset drift & 1D projection/spectral spikes
 - **Why Two Green Pixels Disagree: Gr/Gb Imbalance, CRA Mismatch & Maze Artifacts** — Bayer green optical crosstalk, CRA matching & demosaic zipper/maze
 - **The DPC Trade-Off: Why Factories Ban Cluster Defects & Tight Thresholds Blur Detail** — Hot/dead pixels, 2x2 clusters & DPC false-positive edge erosion
