@@ -16,13 +16,14 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 | **Ep.02** | Optics & Lenses | [Reading Through-Focus MTF: Field Curvature & Astigmatism](ep02_through_focus_mtf.en.md) | T/S separation & best-focus shift | ✅ Published |
 | **Ep.03** | Optics & Lenses | [Same T/S Split, Different Cause: Astigmatism vs. Coma](ep03_coma_vs_astigmatism.en.md) | Same-plane vertical drop, skewed LSF & PTF shift | ✅ Published |
 | **Ep.04** | Optics & Lenses | [5-Point Through-Focus MTF: Separating Field Curvature, Tilt & Decenter](ep04_5pt_through_focus.en.md) | 4-corner focus average, diagonal tilt seesaw & axial-coma PTF | ✅ Published |
+| **Ep.05** | Optics & Lenses | [Every Single Point Passes MTF, Yet the Module Fails? Common DOF & AA Tolerance](ep05_common_dof_aa.en.md) | 5-point intersection width, curvature/tilt budget loss & AA midpoint lock | ✅ Published |
 
 ---
 
 ## Upcoming Topic Backlog (Grouped by Module — Numbered Sequentially Upon Publication)
 
 ### Optics & Lenses
-- **Every Single Point Passes MTF, Yet the Module Fails? Common DOF & AA Tolerance** — 5-point focus overlap window & tolerance budget lost to tilt/curvature
+- **From Microns to Meters: Mapping Image-Space DOF to Object-Space Depth of Field & AA Hyperfocal Distance** — $\Delta z \approx f^2/s_o$ conversion, focus range budget & chart distance selection
 - **Barrel Distortion & Color Fringing: Unpacking GDC and TCA** *(Draft Ready)* — Brown-Conrady model & per-channel R/G/B alignment
 - **Purple Fringing at the Image Center? Longitudinal CA (LoCA) & RGB Focus Split** — Wavelength defocus $w_{020}(\lambda)$, LoCA vs. TCA
 - **The Hidden Cost of Lens Shading Correction (LSC)** — $\cos^4\theta$ falloff & noise amplification

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ep.05｜單點 MTF 全過關為何整機判 NG？共通景深窗 (Common DOF) 與 AA 公差</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --border: #d0d7de;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .nav-brand:hover { background: #e5e7eb; }
+    .nav-btn {
+      font-size: 0.9em;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .copy-btn {
+      display: none;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: #ffffff;
+      background: #0a66c2;
+      border: 1px solid #0a66c2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #004182; border-color: #004182; }
+    .copy-btn-secondary {
+      color: #0a66c2;
+      background: #ffffff;
+    }
+    .copy-btn-secondary:hover { background: var(--accent-soft); color: #004182; }
+    .copy-btn.copied {
+      background: #1a7f37;
+      border-color: #1a7f37;
+      color: #ffffff;
+    }
+    .lang-pill {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .container {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75em;
+      line-height: 1.3;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25em;
+      margin-top: 1.6em;
+      margin-bottom: 0.55em;
+      color: #0f172a;
+    }
+    h3 {
+      font-size: 1.06em;
+      margin-top: 1.35em;
+      margin-bottom: 0.45em;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+      color: #0f172a;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0.75em 0; }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.25em auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    blockquote {
+      margin: 1em 0;
+      padding: 8px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0.25em 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0;
+      font-size: 0.94em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    details.quiz-box {
+      margin-top: 1em;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: #f8fbff;
+      padding: 10px 16px;
+    }
+    details.quiz-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    details.quiz-box[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #bfdbfe;
+    }
+    .quiz-answer p { margin: 0.4em 0; }
+    .is-index .nav-inner,
+    .is-index .container {
+      max-width: 960px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 1em 0 0.85em;
+    }
+    .filter-pill {
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .filter-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .filter-count {
+      font-weight: 500;
+      opacity: 0.78;
+      margin-left: 4px;
+      font-size: 0.92em;
+    }
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cat-c0 { background: #e8f1ff; color: #1d4ed8; }
+    .cat-c1 { background: #e6f7f1; color: #0f766e; }
+    .cat-c2 { background: #f3ecff; color: #6d28d9; }
+    .cat-c3 { background: #fef3c7; color: #b45309; }
+    .cat-c4 { background: #ffe4e6; color: #be123c; }
+    .is-index table th:nth-child(1),
+    .is-index table td:nth-child(1),
+    .is-index table th:nth-child(2),
+    .is-index table td:nth-child(2),
+    .is-index table th:nth-child(5),
+    .is-index table td:nth-child(5) {
+      white-space: nowrap;
+      text-align: center;
+    }
+    .is-index tbody tr:nth-child(even) td { background: transparent; }
+    .is-index tbody tr.row-even td { background: #fafbfc; }
+    .is-index tbody tr:hover td { background: #f3f7fc; }
+    .is-index tbody tr.row-hidden { display: none; }
+    @media (max-width: 680px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 22px 18px;
+      }
+    }
+    @media print {
+      .top-nav, .filter-bar { display: none; }
+      body { background: #ffffff; }
+      .container {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-left"><a class="nav-brand" href="index.html">系列目錄</a><a class="nav-btn" href="ep04_5pt_through_focus.html">&larr; Ep.04</a></div>
+    <div class="nav-right"><button type="button" class="copy-btn" data-copy-target="post" data-default-label="複製 LinkedIn 貼文">複製 LinkedIn 貼文</button><button type="button" class="copy-btn copy-btn-secondary" data-copy-target="comment" data-default-label="複製留言答案">複製留言答案</button><a class="lang-pill" href="ep05_common_dof_aa.en.html">English</a></div>
+  </div>
+</nav>
+<main class="container">
+<h1>Ep.05｜單點 MTF 全過關為何整機判 NG？共通景深窗 (Common DOF) 與 AA 公差</h1>
+<p><a href="ep05_common_dof_aa.en.html">English Version</a> · <a href="index.html">系列目錄</a></p>
+<p><img alt="Ep.05 5-Point Common DOF &amp; Active Alignment Tolerance" src="images/ep05_common_dof_aa.png" /></p>
+<h2>1. 反直覺現象</h2>
+<p>模組產線驗收最常讓人崩潰的一幕：從 5 點 Through-Focus MTF 曲線來看，中央與四個角落調到各自最佳焦面時，峰值全都在 <code>0.75</code> 以上（遠高於及格線 <code>0.50</code>），單看每一點也有超過 <code>20 µm</code> 的充裕景深——結果套上整機規格卻直接判 <strong>100% NG</strong>。更弔詭的是，有些模組明明「看起來快過了」，照傳統經驗<strong>鎖定中央峰值</strong>卻照樣 fail，改往離焦處退幾微米反而救活。決定良率的從來不是單點峰值，而是 5 個點的<strong>共通景深窗（Common DOF）</strong>。</p>
+<h2>2. 核心物理</h2>
+<p>波前離焦 $w_{020}$ 與感測器軸向位移 $\Delta z$ 的轉換為 $\Delta z = 8\lambda (F/\#)^2 w_{020}$（$F/2.0$、$\lambda = 0.55\text{ µm}$ 下，$1\lambda = 17.6\text{ µm}$）。令第 $i$ 個場點（中央與四角落）的 MTF 達標焦面區間為 $[z_{i,\min}, z_{i,\max}]$、最佳焦面位置為 $z_{i,\text{best}}$，單點景深寬度（Single-Point DOF）為 $D_0 = z_{i,\max} - z_{i,\min}$，則整機同時達標的<strong>共通景深窗</strong>就是五段區間的交集：</p>
+<p>$$\text{Common DOF} = \max\Big(0,\; \min_i z_{i,\max} - \max_i z_{i,\min}\Big) \approx \max\Big(0,\; D_0 - (\max_i z_{i,\text{best}} - \min_i z_{i,\text{best}})\Big)$$</p>
+<ol>
+<li><strong>場曲與傾斜會直接「減法扣光」景深</strong>：五點峰值高度再高，只要最前面和最後面的最佳焦面落差（Spread）逼近或超過單點景深寬度 $D_0$，交集窗就會迅速縮水到零。</li>
+<li><strong>AA 鎖焦應該鎖交集正中央，不是中央峰值</strong>：產線機構還得預留 AA 夾爪回彈、UV 膠固化收縮與溫飄（常需 <code>~10 µm</code> 總公差預算）。一旦場曲＋Tilt 把窗推偏，最佳鎖焦點 <code>AA Opt</code> 往往會把幾何中央推到邊緣、甚至整個被踢出共通景深窗外。</li>
+<li><strong>光圈越大，AA 容錯空間以平方縮水</strong>：由 $\Delta z \propto (F/\#)^2$ 可見，單點景深 $D_0$ 與光圈值的平方成正比——從 $F/2.8$ 做到 $F/1.4$，容錯寬度直接縮成 1/4（從 $F/2.0$ 到 $F/1.4$ 也會腰斬），因此大光圈鏡頭對場曲與 Tilt 公差遠比小光圈嚴苛。</li>
+</ol>
+<h2>3. 合成 RAW 實測驗證</h2>
+<p>固定同一顆微場曲鏡頭（$F/2.0$、<code>2.0 µm</code> RGGB、<code>0.25 cy/px</code>、規格 <code>MTF ≥ 0.50</code>；單點景深理論 $D_0 = 20.75\text{ µm}$／RAW 實測 <code>~21.3 µm</code>；角落固定帶 $-5.28\text{ µm}$ 場曲），僅改變組裝傾斜並合成 RGGB 斜邊 RAW 驗證：</p>
+<ul>
+<li><strong>情境 A｜純微場曲（0 Tilt）</strong>：四角落同在 <code>-5.28 µm</code>，對角全寬落差僅 <code>5.28 µm</code>。<strong>Common DOF = <code>15.47 µm</code></strong>（RAW <code>16.08 µm</code>），區間 <code>[-10.38, +5.10] µm</code>，<code>AA Opt</code> 應鎖在 <strong><code>-2.64 µm</code></strong>（餘裕 <code>±7.74 µm</code>），可輕鬆吃下 <code>10 µm</code> 公差預算。</li>
+<li><strong>情境 B｜同顆鏡頭＋中度殘餘 Tilt</strong>：對角最佳焦面拉開至 <code>UL = -11.62 µm</code> 到 <code>LR = +0.70 µm</code>（落差 <code>12.32 µm</code>）。<strong>Common DOF 瞬間腰斬至 <code>8.43 µm</code></strong>（RAW <code>9.03 µm</code>），交集縮為 <code>[-9.50, -1.06] µm</code>、<code>AA Opt = -5.28 µm</code>（僅剩 <code>±4.22 µm</code> 脆弱餘裕）。更關鍵的是：<strong>中央最佳焦面 <code>0.00 µm</code> 已落在窗外</strong>——鎖死中央時 <code>UL</code> 只剩 <code>0.455</code>（RAW <code>0.471</code>），當場判 NG。</li>
+<li><strong>情境 C｜同顆鏡頭＋較大 Tilt</strong>：<code>UL = -16.90 µm</code> 至 <code>LR = +5.98 µm</code>（落差 <code>22.88 µm</code>，在 <code>4.2 mm</code> 對角距離上相當於約 <code>0.3°</code> 微小傾斜）。儘管 5 點各自峰值仍全數達標（理論 <code>0.747</code>／RAW <code>0.757–0.762</code>），但 <code>UL</code> 在 <code>-6.34 µm</code> 跌破 <code>0.50</code> 時，<code>LR</code> 要到 <code>-4.22 µm</code> 才剛爬過 <code>0.50</code>，出現 <strong><code>-2.13 µm</code> 負交集空窗（Common DOF = <code>0.00 µm</code>）</strong>——任何機構調焦都救不回來。</li>
+</ul>
+<h2>4. 複習錨點</h2>
+<ul>
+<li><strong>一句話口訣</strong>：「單點峰值看鏡頭設計，5 點交集窗看量產良率；場曲與 Tilt 吃光交集寬，AA 要鎖交集中點、別死守中央峰值。」</li>
+<li><strong>自我快問快答</strong>：在情境 B 中（5 點交集窗為 <code>[-9.50, -1.06] µm</code>，而後續 UV 膠固化會產生約 <code>-1.5 µm</code> 焦面漂移），AA 機台如果固定以「中央 MTF 最大處（<code>0.00 µm</code>）」作為對位目標，點膠固化後這顆模組會發生什麼事？</li>
+</ul>
+<details class="quiz-box">
+  <summary>點我看答案</summary>
+  <div class="quiz-answer"><p><strong>固化前後都會在 <code>UL</code> 角落判 NG；唯有改鎖交集窗中點 <code>-5.28 µm</code>（<code>±4.22 µm</code> 餘裕）才能同時保住五點過關。</strong></p>
+<p>在情境 B 中，中央最佳焦面 <code>0.00 µm</code> 早已超出 5 點共通景深窗上限（<code>-1.06 µm</code>）：鎖在 <code>0.00 µm</code> 時 <code>UL</code> MTF 已跌到 <code>0.455</code>（未達 <code>0.50</code>），即使 UV 膠往負方向漂移 <code>-1.5 µm</code>（來到 <code>-1.50 µm</code>），也只剛好擦進窗邊 <code>0.44 µm</code> 處，完全沒有熱飄移與量測誤差空間；相反地，把 AA 目標設為交集窗中點 <code>-5.28 µm</code>，固化後落在 <code>-6.78 µm</code>，離左右邊界仍有超過 <code>2.7 µm</code> 與 <code>5.7 µm</code> 的安全餘裕。</p></div>
+</details>
+</main>
+<script type="application/json" id="linkedin-data">{"post": "Ep.05｜單點 MTF 全過關為何整機判 NG？共通景深窗 (Common DOF) 與 AA 公差\n\n1. 反直覺現象\n模組產線驗收最常讓人崩潰的一幕：從 5 點 Through-Focus MTF 曲線來看，中央與四個角落調到各自最佳焦面時，峰值全都在 0.75 以上（遠高於及格線 0.50），單看每一點也有超過 20 µm 的充裕景深——結果套上整機規格卻直接判 100% NG。更弔詭的是，有些模組明明「看起來快過了」，照傳統經驗鎖定中央峰值卻照樣 fail，改往離焦處退幾微米反而救活。決定良率的從來不是單點峰值，而是 5 個點的共通景深窗（Common DOF）。\n\n2. 核心物理\n波前離焦 w020 與感測器軸向位移 Δ z 的轉換為 Δ z = 8λ (F/#)² w020（F/2.0、λ = 0.55 µm 下，1λ = 17.6 µm）。令第 i 個場點（中央與四角落）的 MTF 達標焦面區間為 [zi,min, zi,max]、最佳焦面位置為 zi,best，單點景深寬度（Single-Point DOF）為 D0 = zi,max - zi,min，則整機同時達標的共通景深窗就是五段區間的交集：\n\nCommon DOF = max(0, min_i zi,max - max_i zi,min) ≈ max(0, D0 - (max_i zi,best - min_i zi,best))\n\n1. 場曲與傾斜會直接「減法扣光」景深：五點峰值高度再高，只要最前面和最後面的最佳焦面落差（Spread）逼近或超過單點景深寬度 D0，交集窗就會迅速縮水到零。\n2. AA 鎖焦應該鎖交集正中央，不是中央峰值：產線機構還得預留 AA 夾爪回彈、UV 膠固化收縮與溫飄（常需 ~10 µm 總公差預算）。一旦場曲＋Tilt 把窗推偏，最佳鎖焦點 AA Opt 往往會把幾何中央推到邊緣、甚至整個被踢出共通景深窗外。\n3. 光圈越大，AA 容錯空間以平方縮水：由 Δ z ∝ (F/#)² 可見，單點景深 D0 與光圈值的平方成正比——從 F/2.8 做到 F/1.4，容錯寬度直接縮成 1/4（從 F/2.0 到 F/1.4 也會腰斬），因此大光圈鏡頭對場曲與 Tilt 公差遠比小光圈嚴苛。\n\n3. 合成 RAW 實測驗證\n固定同一顆微場曲鏡頭（F/2.0、2.0 µm RGGB、0.25 cy/px、規格 MTF ≥ 0.50；單點景深理論 D0 = 20.75 µm／RAW 實測 ~21.3 µm；角落固定帶 -5.28 µm 場曲），僅改變組裝傾斜並合成 RGGB 斜邊 RAW 驗證：\n\n▪ 情境 A｜純微場曲（0 Tilt）：四角落同在 -5.28 µm，對角全寬落差僅 5.28 µm。Common DOF = 15.47 µm（RAW 16.08 µm），區間 [-10.38, +5.10] µm，AA Opt 應鎖在 -2.64 µm（餘裕 ±7.74 µm），可輕鬆吃下 10 µm 公差預算。\n▪ 情境 B｜同顆鏡頭＋中度殘餘 Tilt：對角最佳焦面拉開至 UL = -11.62 µm 到 LR = +0.70 µm（落差 12.32 µm）。Common DOF 瞬間腰斬至 8.43 µm（RAW 9.03 µm），交集縮為 [-9.50, -1.06] µm、AA Opt = -5.28 µm（僅剩 ±4.22 µm 脆弱餘裕）。更關鍵的是：中央最佳焦面 0.00 µm 已落在窗外——鎖死中央時 UL 只剩 0.455（RAW 0.471），當場判 NG。\n▪ 情境 C｜同顆鏡頭＋較大 Tilt：UL = -16.90 µm 至 LR = +5.98 µm（落差 22.88 µm，在 4.2 mm 對角距離上相當於約 0.3° 微小傾斜）。儘管 5 點各自峰值仍全數達標（理論 0.747／RAW 0.757–0.762），但 UL 在 -6.34 µm 跌破 0.50 時，LR 要到 -4.22 µm 才剛爬過 0.50，出現 -2.13 µm 負交集空窗（Common DOF = 0.00 µm）——任何機構調焦都救不回來。\n\n4. 複習錨點\n▪ 一句話口訣：「單點峰值看鏡頭設計，5 點交集窗看量產良率；場曲與 Tilt 吃光交集寬，AA 要鎖交集中點、別死守中央峰值。」\n▪ 自我快問快答：在情境 B 中（5 點交集窗為 [-9.50, -1.06] µm，而後續 UV 膠固化會產生約 -1.5 µm 焦面漂移），AA 機台如果固定以「中央 MTF 最大處（0.00 µm）」作為對位目標，點膠固化後這顆模組會發生什麼事？\n\n（答案放在第一則留言 👇）\n\n#Optics #ImageQuality #ISP #CameraEngineering", "comment": "💡 答案：固化前後都會在 UL 角落判 NG；唯有改鎖交集窗中點 -5.28 µm（±4.22 µm 餘裕）才能同時保住五點過關。\n\n在情境 B 中，中央最佳焦面 0.00 µm 早已超出 5 點共通景深窗上限（-1.06 µm）：鎖在 0.00 µm 時 UL MTF 已跌到 0.455（未達 0.50），即使 UV 膠往負方向漂移 -1.5 µm（來到 -1.50 µm），也只剛好擦進窗邊 0.44 µm 處，完全沒有熱飄移與量測誤差空間；相反地，把 AA 目標設為交集窗中點 -5.28 µm，固化後落在 -6.78 µm，離左右邊界仍有超過 2.7 µm 與 5.7 µm 的安全餘裕。"}</script>
+<script>
+(function() {
+  var dataEl = document.getElementById("linkedin-data");
+  if (!dataEl) return;
+  var payload = JSON.parse(dataEl.textContent);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn) {
+    var done = function() {
+      var orig = btn.getAttribute("data-default-label");
+      btn.textContent = "已複製 ✓";
+      btn.classList.add("copied");
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function() {
+        if (fallbackCopy(text)) done();
+      });
+    } else if (fallbackCopy(text)) {
+      done();
+    }
+  }
+
+  var isAuthor = location.protocol === "file:" || location.search.indexOf("author=1") !== -1;
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    if (isAuthor) btn.style.display = "inline-block";
+    btn.addEventListener("click", function() {
+      var key = btn.getAttribute("data-copy-target");
+      if (payload[key]) copyText(payload[key], btn);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -16,13 +16,14 @@
 | **Ep.02** | 光學與鏡頭 | [看懂 Through-Focus MTF：場曲與像散怎麼在圖上現形？](ep02_through_focus_mtf.md) | T/S 分離與最佳焦面偏移 | ✅ 已發布 |
 | **Ep.03** | 光學與鏡頭 | [同樣 T/S 分開，怎麼分辨像散與彗差 (Coma)？](ep03_coma_vs_astigmatism.md) | 同焦面垂直落差、LSF 偏態與 PTF 相位偏移 | ✅ 已發布 |
 | **Ep.04** | 光學與鏡頭 | [5 點 Through-Focus MTF 實戰：三秒拆解場曲、Tilt 與 Decenter](ep04_5pt_through_focus.md) | 4 角落平均焦面、對角翹翹板與中央軸上彗差 PTF | ✅ 已發布 |
+| **Ep.05** | 光學與鏡頭 | [單點 MTF 全過關為何整機判 NG？共通景深窗 (Common DOF) 與 AA 公差](ep05_common_dof_aa.md) | 5 點景深交集寬度、場曲／Tilt 公差扣減與 AA 中點鎖焦 | ✅ 已發布 |
 
 ---
 
 ## 後續規劃主題池（依模組分類，正式發布時依序編號）
 
 ### 光學與鏡頭
-- **單點 MTF 全過關為何整機判 NG？共通景深窗 (Common DOF) 與 AA 公差** — 5 點景深交集寬度、場曲與 Tilt 吃掉裝配餘裕
+- **像方微米怎麼換成物方公尺？Depth of Focus、Depth of Field 與 AA 超焦距擺站** — $\Delta z \approx f^2/s_o$ 換算、物方清晰範圍與產線圖卡物距設計
 - **邊緣變形又鑲彩邊：畸變 (GDC) 與橫向色差 (TCA) 的拆解** *(草稿就緒)* — Brown-Conrady 模型與 R/G/B 獨立校正
 - **畫面正中央也冒紫邊？軸向色差 (LoCA) 與 RGB 焦面錯位** — 波長離焦差 $w_{020}(\lambda)$、LoCA vs. TCA
 - **平場校正 (LSC) 的隱藏代價：暗角拉亮了，雜訊卻爆了** — $\cos^4\theta$ 漸暈與數位增益放大雜訊
