@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ep.06｜光本身就有雜訊？一張 PTC 曲線看懂 Read / Shot / PRNU</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --border: #d0d7de;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .nav-brand:hover { background: #e5e7eb; }
+    .nav-btn {
+      font-size: 0.9em;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .copy-btn {
+      display: none;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: #ffffff;
+      background: #0a66c2;
+      border: 1px solid #0a66c2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #004182; border-color: #004182; }
+    .copy-btn-secondary {
+      color: #0a66c2;
+      background: #ffffff;
+    }
+    .copy-btn-secondary:hover { background: var(--accent-soft); color: #004182; }
+    .copy-btn.copied {
+      background: #1a7f37;
+      border-color: #1a7f37;
+      color: #ffffff;
+    }
+    .lang-pill {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .container {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75em;
+      line-height: 1.3;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25em;
+      margin-top: 1.6em;
+      margin-bottom: 0.55em;
+      color: #0f172a;
+    }
+    h3 {
+      font-size: 1.06em;
+      margin-top: 1.35em;
+      margin-bottom: 0.45em;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+      color: #0f172a;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0.75em 0; }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.25em auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    blockquote {
+      margin: 1em 0;
+      padding: 8px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0.25em 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0;
+      font-size: 0.94em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    details.quiz-box {
+      margin-top: 1em;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: #f8fbff;
+      padding: 10px 16px;
+    }
+    details.quiz-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    details.quiz-box[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #bfdbfe;
+    }
+    .quiz-answer p { margin: 0.4em 0; }
+    .is-index .nav-inner,
+    .is-index .container {
+      max-width: 960px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 1em 0 0.85em;
+    }
+    .filter-pill {
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .filter-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .filter-count {
+      font-weight: 500;
+      opacity: 0.78;
+      margin-left: 4px;
+      font-size: 0.92em;
+    }
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cat-c0 { background: #e8f1ff; color: #1d4ed8; }
+    .cat-c1 { background: #e6f7f1; color: #0f766e; }
+    .cat-c2 { background: #f3ecff; color: #6d28d9; }
+    .cat-c3 { background: #fef3c7; color: #b45309; }
+    .cat-c4 { background: #ffe4e6; color: #be123c; }
+    .is-index table th:nth-child(1),
+    .is-index table td:nth-child(1),
+    .is-index table th:nth-child(2),
+    .is-index table td:nth-child(2),
+    .is-index table th:nth-child(5),
+    .is-index table td:nth-child(5) {
+      white-space: nowrap;
+      text-align: center;
+    }
+    .is-index tbody tr:nth-child(even) td { background: transparent; }
+    .is-index tbody tr.row-even td { background: #fafbfc; }
+    .is-index tbody tr:hover td { background: #f3f7fc; }
+    .is-index tbody tr.row-hidden { display: none; }
+    @media (max-width: 680px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 22px 18px;
+      }
+    }
+    @media print {
+      .top-nav, .filter-bar { display: none; }
+      body { background: #ffffff; }
+      .container {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-left"><a class="nav-brand" href="index.html">系列目錄</a><a class="nav-btn" href="ep05_common_dof_aa.html">&larr; Ep.05</a></div>
+    <div class="nav-right"><button type="button" class="copy-btn" data-copy-target="post" data-default-label="複製 LinkedIn 貼文">複製 LinkedIn 貼文</button><button type="button" class="copy-btn copy-btn-secondary" data-copy-target="comment" data-default-label="複製留言答案">複製留言答案</button><a class="lang-pill" href="ep06_ptc_noise_regimes.en.html">English</a></div>
+  </div>
+</nav>
+<main class="container">
+<h1>Ep.06｜光本身就有雜訊？一張 PTC 曲線看懂 Read / Shot / PRNU</h1>
+<p><a href="ep06_ptc_noise_regimes.en.html">English Version</a> · <a href="index.html">系列目錄</a></p>
+<p><img alt="Ep.06 Photon Transfer Curve: Read, Shot &amp; PRNU Noise Regimes" src="images/ep06_ptc_noise_regimes.png" /></p>
+<h2>1. 反直覺現象</h2>
+<p>很多人直覺以為「影像雜訊一定是感測器電路做得不夠好」，只要把電路雜訊壓到零，亮部就會完美乾淨——結果把均勻白場的曝光拉高 100 倍後，像素標準差 $\sigma$ 非但沒歸零，反而一路從 <code>2 DN</code> 暴增到超過 <code>230 DN</code>！更反直覺的是，就算把 16 張亮部畫面疊加平均，單幀看到的空間雜訊天花板幾乎紋風不動。這背後的三大雜訊主角，只要一張經典曲線就能一次看穿：<strong>光子轉移曲線（Photon Transfer Curve, PTC）</strong>。</p>
+<h2>2. 核心物理</h2>
+<p>線性感測器的總雜訊變異數由三個統計獨立的物理來源相加而成。先在電子域（$e^-$）列出變異數，再透過轉換增益 $g$（單位：$\text{DN}/e^-$，倒數 $K = 1/g$ 為 $e^-/\text{DN}$）以 $S_{\text{DN}} = g\,S_e$ 乘進 <strong>$\text{DN}^2$ 域</strong>（$p$ 為無因次 PRNU 百分比）：</p>
+<p>$$\sigma_{\text{DN}}^2 = g^2\big(\sigma_{\text{read},e}^2 + S_e + (p\,S_e)^2\big) = \sigma_{\text{read,DN}}^2 + g\,S_{\text{DN}} + (p\,S_{\text{DN}})^2$$</p>
+<p>其中右式<strong>每一項單位都是 $\text{DN}^2$</strong>（第二項是把 $g^2 S_e$ 拆成 $g\cdot(g S_e) = g\,S_{\text{DN}}$，所以保留了一個 $g$ 在前面）。在雙對數（Log-Log）座標上，曲線會自然拆成三段斜率截然不同的區間：</p>
+<ol>
+<li><strong>讀取雜訊區（斜率 $= 0$）</strong>：極暗處光子太少，雜訊被電路本底 $\sigma_{\text{read,DN}}$ 鎖住呈現水平線。</li>
+<li><strong>光子散粒雜訊區（斜率 $= 0.5$）</strong>：光子到達服從 Poisson 分佈（$\sigma_e = \sqrt{S_e}$）——光本身就帶有量子起伏！這一段滿足 $\sigma^2 = g\,S_{\text{DN}}$，<strong>可以直接從數據反推出系統增益 $g$ 與滿井容量</strong>，且訊號每增加 10 倍、SNR 固定爬升 <code>+10 dB</code>。</li>
+<li><strong>PRNU 固定圖樣區（斜率 $= 1.0$）</strong>：亮部每個像素量子效率或微透鏡靈敏度的些微差異會等比例放大（$\sigma = p\,S_{\text{DN}}$），把單幀總 SNR 卡死在天花板 $1/p$。只要<strong>拿兩張同曝光平場相減除以 $\sqrt{2}$</strong>（雙幀時域雜訊），固定不動的 PRNU 就會立刻抵消，露出底下真正的時域極限！</li>
+</ol>
+<h2>3. 合成 RAW 實測驗證</h2>
+<p>以 14-bit 線性 RGGB 平場合成 24 組曝光（含飽和邊緣；<code>BL = 512</code>、<code>WL = 16383</code>、有效滿井 <code>15871 DN</code>、<code>FWC = 32000 e-</code>），對每組連續兩幀量測 G 通道並以三項變異數模型擬合：</p>
+<ul>
+<li><strong>系統參數精準反推（真值 vs. 單幀 PTC 擬合）</strong>：讀取雜訊 <strong><code>4.00 e-</code> → <code>4.03 e-</code></strong>（誤差 <code>0.85%</code>）、轉換增益 $g$ <strong><code>0.496 DN/e-</code> → <code>0.4975 DN/e-</code></strong>（$K = 2.01\,e^-/\text{DN}$，誤差 <code>0.30%</code>）、PRNU <strong><code>1.50%</code> → <code>1.498%</code></strong>（誤差 <code>0.14%</code>）；理論與實測最大相對誤差僅 <strong><code>1.32%</code></strong>。</li>
+<li><strong>兩個轉折交點</strong>：<code>Read = Shot</code> 落在 <strong><code>7.9 DN</code>（<code>16 e-</code>）</strong>，<code>Shot = PRNU</code> 落在 <strong><code>2204 DN</code>（<code>4444 e-</code>）</strong>。</li>
+<li><strong>SNR 天花板與 <code>+8.6 dB</code> 落差</strong>：單幀總 SNR 被 PRNU 卡在理論天花板 <strong><code>36.5 dB</code></strong>（92% 滿井實測 <code>35.9 dB</code>）；雙幀相減後 PRNU 殘留降至 <strong><code>0.028%</code></strong>，時域 SNR 一路衝向滿井散粒極限 <strong><code>45.1 dB</code></strong>（實測 <code>44.7 dB</code>）——光是一項 <code>1.5%</code> 的 PRNU 就吃掉了 <strong><code>8.6 dB</code></strong> 的亮部畫質上限。</li>
+<li><strong>飽和懸崖（Rollover）</strong>：當入射曝光量跨過滿井（<code>99%</code> → <code>104%</code> 滿井曝光量、訊號頂到 <code>15871 DN</code> 上限）時，像素開始頂到上限截斷，雜訊標準差瞬間從 <strong><code>235.1 DN</code> 驟降至 <code>196.2 DN</code> 再摔到 <code>10.1 DN</code></strong>，是判讀 PTC 時確認 Full Well 最明確的指紋（擬合時必須排除飽和區）。</li>
+</ul>
+<h2>4. 複習錨點</h2>
+<ul>
+<li><strong>一句話口訣</strong>：「暗看斜率 0（Read），中段 0.5 抓增益（Shot），亮看斜率 1（PRNU）；兩幀相減消固定，飽和一到曲線摔。」</li>
+<li><strong>自我快問快答</strong>：如果這顆感測器在 92% 滿井亮度下拍 16 張連續平場並直接平均（不做平場／PRNU 校正），整張畫面的總 SNR 會從 <code>35.9 dB</code> 大幅跳升 <code>+12 dB</code> 到 <code>47.9 dB</code> 嗎？</li>
+</ul>
+<details class="quiz-box">
+  <summary>點我看答案</summary>
+  <div class="quiz-answer"><p><strong>不會，只會微升到約 <code>36.4 dB</code>（幾乎還是卡在 PRNU 天花板 <code>36.5 dB</code> 附近）。</strong></p>
+<p>多幀平均只能讓隨機變動的<strong>時域雜訊</strong>（Read + Shot）縮小為 $1/\sqrt{16} = 1/4$（時域 SNR 確實會提升 <code>+12 dB</code>，壓掉原本 <code>85.5 DN</code> 的隨機雜訊）；但每顆像素固定不變的 <strong>PRNU 空間雜訊</strong>（約 <code>219.0 DN</code>）在每一幀都長得一模一樣，平均 16 次完全抵消不掉！想要突破 <code>36.5 dB</code> 天花板，必須搭配<strong>平場增益校正（FFC / Gain Calibration）</strong>或感測器製程壓低 PRNU。</p></div>
+</details>
+</main>
+<script type="application/json" id="linkedin-data">{"post": "Ep.06｜光本身就有雜訊？一張 PTC 曲線看懂 Read / Shot / PRNU\n\n1. 反直覺現象\n很多人直覺以為「影像雜訊一定是感測器電路做得不夠好」，只要把電路雜訊壓到零，亮部就會完美乾淨——結果把均勻白場的曝光拉高 100 倍後，像素標準差 σ 非但沒歸零，反而一路從 2 DN 暴增到超過 230 DN！更反直覺的是，就算把 16 張亮部畫面疊加平均，單幀看到的空間雜訊天花板幾乎紋風不動。這背後的三大雜訊主角，只要一張經典曲線就能一次看穿：光子轉移曲線（Photon Transfer Curve, PTC）。\n\n2. 核心物理\n線性感測器的總雜訊變異數由三個統計獨立的物理來源相加而成。先在電子域（e^-）列出變異數，再透過轉換增益 g（單位：DN/e^-，倒數 K = 1/g 為 e^-/DN）以 SDN = g Se 乘進 DN² 域（p 為無因次 PRNU 百分比）：\n\nσDN² = g²(σread,e² + Se + (p Se)²) = σread,DN² + g SDN + (p SDN)²\n\n其中右式每一項單位都是 DN²（第二項是把 g² Se 拆成 g·(g Se) = g SDN，所以保留了一個 g 在前面）。在雙對數（Log-Log）座標上，曲線會自然拆成三段斜率截然不同的區間：\n\n1. 讀取雜訊區（斜率 = 0）：極暗處光子太少，雜訊被電路本底 σread,DN 鎖住呈現水平線。\n2. 光子散粒雜訊區（斜率 = 0.5）：光子到達服從 Poisson 分佈（σe = √(Se)）——光本身就帶有量子起伏！這一段滿足 σ² = g SDN，可以直接從數據反推出系統增益 g 與滿井容量，且訊號每增加 10 倍、SNR 固定爬升 +10 dB。\n3. PRNU 固定圖樣區（斜率 = 1.0）：亮部每個像素量子效率或微透鏡靈敏度的些微差異會等比例放大（σ = p SDN），把單幀總 SNR 卡死在天花板 1/p。只要拿兩張同曝光平場相減除以 √(2)（雙幀時域雜訊），固定不動的 PRNU 就會立刻抵消，露出底下真正的時域極限！\n\n3. 合成 RAW 實測驗證\n以 14-bit 線性 RGGB 平場合成 24 組曝光（含飽和邊緣；BL = 512、WL = 16383、有效滿井 15871 DN、FWC = 32000 e-），對每組連續兩幀量測 G 通道並以三項變異數模型擬合：\n\n▪ 系統參數精準反推（真值 vs. 單幀 PTC 擬合）：讀取雜訊 4.00 e- → 4.03 e-（誤差 0.85%）、轉換增益 g 0.496 DN/e- → 0.4975 DN/e-（K = 2.01 e^-/DN，誤差 0.30%）、PRNU 1.50% → 1.498%（誤差 0.14%）；理論與實測最大相對誤差僅 1.32%。\n▪ 兩個轉折交點：Read = Shot 落在 7.9 DN（16 e-），Shot = PRNU 落在 2204 DN（4444 e-）。\n▪ SNR 天花板與 +8.6 dB 落差：單幀總 SNR 被 PRNU 卡在理論天花板 36.5 dB（92% 滿井實測 35.9 dB）；雙幀相減後 PRNU 殘留降至 0.028%，時域 SNR 一路衝向滿井散粒極限 45.1 dB（實測 44.7 dB）——光是一項 1.5% 的 PRNU 就吃掉了 8.6 dB 的亮部畫質上限。\n▪ 飽和懸崖（Rollover）：當入射曝光量跨過滿井（99% → 104% 滿井曝光量、訊號頂到 15871 DN 上限）時，像素開始頂到上限截斷，雜訊標準差瞬間從 235.1 DN 驟降至 196.2 DN 再摔到 10.1 DN，是判讀 PTC 時確認 Full Well 最明確的指紋（擬合時必須排除飽和區）。\n\n4. 複習錨點\n▪ 一句話口訣：「暗看斜率 0（Read），中段 0.5 抓增益（Shot），亮看斜率 1（PRNU）；兩幀相減消固定，飽和一到曲線摔。」\n▪ 自我快問快答：如果這顆感測器在 92% 滿井亮度下拍 16 張連續平場並直接平均（不做平場／PRNU 校正），整張畫面的總 SNR 會從 35.9 dB 大幅跳升 +12 dB 到 47.9 dB 嗎？\n\n（答案放在第一則留言 👇）\n\n#Optics #ImageQuality #ISP #CameraEngineering", "comment": "💡 答案：不會，只會微升到約 36.4 dB（幾乎還是卡在 PRNU 天花板 36.5 dB 附近）。\n\n多幀平均只能讓隨機變動的時域雜訊（Read + Shot）縮小為 1/√(16) = 1/4（時域 SNR 確實會提升 +12 dB，壓掉原本 85.5 DN 的隨機雜訊）；但每顆像素固定不變的 PRNU 空間雜訊（約 219.0 DN）在每一幀都長得一模一樣，平均 16 次完全抵消不掉！想要突破 36.5 dB 天花板，必須搭配平場增益校正（FFC / Gain Calibration）或感測器製程壓低 PRNU。"}</script>
+<script>
+(function() {
+  var dataEl = document.getElementById("linkedin-data");
+  if (!dataEl) return;
+  var payload = JSON.parse(dataEl.textContent);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn) {
+    var done = function() {
+      var orig = btn.getAttribute("data-default-label");
+      btn.textContent = "已複製 ✓";
+      btn.classList.add("copied");
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function() {
+        if (fallbackCopy(text)) done();
+      });
+    } else if (fallbackCopy(text)) {
+      done();
+    }
+  }
+
+  var isAuthor = location.protocol === "file:" || location.search.indexOf("author=1") !== -1;
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    if (isAuthor) btn.style.display = "inline-block";
+    btn.addEventListener("click", function() {
+      var key = btn.getAttribute("data-copy-target");
+      if (payload[key]) copyText(payload[key], btn);
+    });
+  });
+})();
+</script>
+</body>
+</html>

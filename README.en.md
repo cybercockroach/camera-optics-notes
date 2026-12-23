@@ -17,6 +17,7 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 | **Ep.03** | Optics & Lenses | [Same T/S Split, Different Cause: Astigmatism vs. Coma](ep03_coma_vs_astigmatism.en.md) | Same-plane vertical drop, skewed LSF & PTF shift | ✅ Published |
 | **Ep.04** | Optics & Lenses | [5-Point Through-Focus MTF: Separating Field Curvature, Tilt & Decenter](ep04_5pt_through_focus.en.md) | 4-corner focus average, diagonal tilt seesaw & axial-coma PTF | ✅ Published |
 | **Ep.05** | Optics & Lenses | [Every Single Point Passes MTF, Yet the Module Fails? Common DOF & AA Tolerance](ep05_common_dof_aa.en.md) | 5-point intersection width, curvature/tilt budget loss & AA midpoint lock | ✅ Published |
+| **Ep.06** | Sensor & HDR | [Light Itself Is Noisy: Read, Shot & PRNU on a PTC Curve](ep06_ptc_noise_regimes.en.md) | Slopes 0 / 0.5 / 1.0, conversion gain $g$ & PRNU ceiling | ✅ Published |
 
 ---
 
@@ -35,7 +36,6 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 
 ### Sensor & HDR
 - **Off by 10 DN in Black Level (BLC): What Breaks Downstream?** — Shadow color cast & AWB shift
-- **Light Itself Is Noisy: Read, Shot & PRNU on a PTC Curve** — Slopes 0 / 0.5 / 1 & System Gain
 - **Why Low-Light ISO 3200 Barely Moves MTF50 While Image Quality Collapses** — 4:1 edge Information Capacity $C_4$, $\text{SNRi}$ & PTC low-light prediction
 - **Tiny RMS Noise, Terrible Visual Quality: Row/Column Banding & HV Spectrograms** — Correlated row/col FPN, ADC offset drift & 1D projection/spectral spikes
 - **Why Two Green Pixels Disagree: Gr/Gb Imbalance, CRA Mismatch & Maze Artifacts** — Bayer green optical crosstalk, CRA matching & demosaic zipper/maze
