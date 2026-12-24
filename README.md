@@ -47,6 +47,7 @@
 - **把像素最高位元歸零會怎樣？看懂 RAW Bit-Depth 與高亮色偏** — 位元權重與通道溢位色偏
 - **Demosaic 的隱形代價：Bilinear vs. VNG 的偽色與拉鍊效應** — 空間解析力與偽色取捨
 - **為什麼一定要先 AWB 再套 CCM？** — White-Preserving `[1,1,1]` 與雙色溫 CCM
+- **白雲過曝為什麼會變粉紫色？非對稱通道飽和、Bit Headroom 與高光重建** — 綠通道先撞頂、AWB 增益放大與硬截斷 vs. 高光重建權衡
 - **CCM 調得越準越好嗎？色差 $\Delta E$ 與低光色度雜訊暴增的代價** — CCM Aggressiveness、非對角係數雜訊放大與 OTP 白平衡
 - **Gamma 不是把圖調亮：線性光到人眼感知的位元分配** — 線性處理邊界與暗部灰階分配
 - **開銳化 (USM) 讓 MTF 破 1.0，解析力真的變強了嗎？** — USM 過衝、Monotone vs. LOESS 與 Information Capacity / SNRi

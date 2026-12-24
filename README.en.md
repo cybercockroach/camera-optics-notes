@@ -47,6 +47,7 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 - **Zeroing the MSB of a RAW Pixel: Bit-Depth & Highlight Cast** — Bit significance & channel clipping
 - **Demosaic Trade-Offs: Bilinear vs. VNG Zipper & False Color** — Spatial resolution vs. color artifacts
 - **Why AWB Must Precede CCM** — White-preserving `[1,1,1]` & multi-illuminant CCM
+- **Why Do Overexposed Clouds Turn Pink? Asymmetric Channel Clipping, Bit Headroom & Highlight Reconstruction** — G-first saturation, AWB gain overshoot & Hard Clip vs. Highlight Reconstruction trade-off
 - **Is Lower $\Delta E$ Always Better? CCM Aggressiveness vs. Low-Light Chroma Noise** — Off-diagonal CCM noise amplification, $\Delta E_{2000}$ & OTP white balance
 - **Gamma Isn't Brightness: Bit Allocation from Linear Light to Vision** — Linear processing boundaries
 - **When Sharpening (USM) Pushes MTF Above 1.0: Fake Sharpness vs. Capacity** — USM overshoot, Monotone vs. LOESS & Information Capacity / SNRi
