@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ep.07 | Off by 10 DN in Black Level (BLC): What Breaks Downstream?</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --border: #d0d7de;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .nav-brand:hover { background: #e5e7eb; }
+    .nav-btn {
+      font-size: 0.9em;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .copy-btn {
+      display: none;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: #ffffff;
+      background: #0a66c2;
+      border: 1px solid #0a66c2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #004182; border-color: #004182; }
+    .copy-btn-secondary {
+      color: #0a66c2;
+      background: #ffffff;
+    }
+    .copy-btn-secondary:hover { background: var(--accent-soft); color: #004182; }
+    .copy-btn.copied {
+      background: #1a7f37;
+      border-color: #1a7f37;
+      color: #ffffff;
+    }
+    .lang-pill {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .container {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75em;
+      line-height: 1.3;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25em;
+      margin-top: 1.6em;
+      margin-bottom: 0.55em;
+      color: #0f172a;
+    }
+    h3 {
+      font-size: 1.06em;
+      margin-top: 1.35em;
+      margin-bottom: 0.45em;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+      color: #0f172a;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0.75em 0; }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.25em auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    blockquote {
+      margin: 1em 0;
+      padding: 8px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0.25em 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0;
+      font-size: 0.94em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    details.quiz-box {
+      margin-top: 1em;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: #f8fbff;
+      padding: 10px 16px;
+    }
+    details.quiz-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    details.quiz-box[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #bfdbfe;
+    }
+    .quiz-answer p { margin: 0.4em 0; }
+    .is-index .nav-inner,
+    .is-index .container {
+      max-width: 960px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 1em 0 0.85em;
+    }
+    .filter-pill {
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .filter-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .filter-count {
+      font-weight: 500;
+      opacity: 0.78;
+      margin-left: 4px;
+      font-size: 0.92em;
+    }
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cat-c0 { background: #e8f1ff; color: #1d4ed8; }
+    .cat-c1 { background: #e6f7f1; color: #0f766e; }
+    .cat-c2 { background: #f3ecff; color: #6d28d9; }
+    .cat-c3 { background: #fef3c7; color: #b45309; }
+    .cat-c4 { background: #ffe4e6; color: #be123c; }
+    .is-index table th:nth-child(1),
+    .is-index table td:nth-child(1),
+    .is-index table th:nth-child(2),
+    .is-index table td:nth-child(2),
+    .is-index table th:nth-child(5),
+    .is-index table td:nth-child(5) {
+      white-space: nowrap;
+      text-align: center;
+    }
+    .is-index tbody tr:nth-child(even) td { background: transparent; }
+    .is-index tbody tr.row-even td { background: #fafbfc; }
+    .is-index tbody tr:hover td { background: #f3f7fc; }
+    .is-index tbody tr.row-hidden { display: none; }
+    @media (max-width: 680px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 22px 18px;
+      }
+    }
+    @media print {
+      .top-nav, .filter-bar { display: none; }
+      body { background: #ffffff; }
+      .container {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-left"><a class="nav-brand" href="index.en.html">Series Index</a><a class="nav-btn" href="ep06_ptc_noise_regimes.en.html">&larr; Ep.06</a></div>
+    <div class="nav-right"><button type="button" class="copy-btn" data-copy-target="post" data-default-label="Copy LinkedIn Post">Copy LinkedIn Post</button><button type="button" class="copy-btn copy-btn-secondary" data-copy-target="comment" data-default-label="Copy Quiz Answer">Copy Quiz Answer</button><a class="lang-pill" href="ep07_blc_shadow_cast.html">繁體中文</a></div>
+  </div>
+</nav>
+<main class="container">
+<h1>Ep.07 | Off by 10 DN in Black Level (BLC): What Breaks Downstream?</h1>
+<p><a href="ep07_blc_shadow_cast.html">繁體中文版</a> · <a href="index.en.html">Series Index</a></p>
+<p><img alt="Ep.07 Black Level Correction Error: Magenta Fog vs. Green Shadow Crush" src="images/ep07_blc_shadow_cast.png" /></p>
+<h2>1. The Counterintuitive Trap</h2>
+<p>On a 12-bit RAW sensor (<code>BL = 256</code>, <code>WL = 4095</code>, usable swing <code>3839 DN</code>), under-subtracting the black level by just <strong><code>10 DN</code></strong> (setting <code>BL = 246</code> in <code>RAW − BL</code>)—a tiny <strong><code>0.26%</code></strong> of full scale—barely touches bright patches (<code>ΔE = 0.31</code> at <code>3250 DN</code>). Yet deep shadows suddenly lift into an unmistakable <strong>magenta/purple fog</strong>. Flip the mistake to <code>+10 DN</code> over-subtraction (<code>BL = 266</code>), and shadows <strong>crush to dead black with a sickly green cast</strong>. How can a <code>0.26%</code> offset get blown up nearly <strong>30×</strong> at the bottom of the tone curve?</p>
+<h2>2. Core Physics</h2>
+<p>Because Black Level Correction (BLC) sits at the very front of the ISP pipeline, any residual offset $\Delta \text{BL}$ passes straight through a <strong>3-stage amplification chain</strong>:</p>
+<ol>
+<li><strong>Asymmetric AWB Gains</strong>: Raw <code>R</code> and <code>B</code> sensitivities are typically half that of <code>G</code>, so AWB multiplies <code>R</code> and <code>B</code> by ~<code>2×</code> while <code>G</code> stays near <code>1.0×</code>. An identical <code>+10 DN</code> offset immediately turns into <strong><code>R, B &gt;&gt; G</code></strong>.</li>
+<li><strong>CCM Negative Off-Diagonals</strong>: A white-preserving color matrix has diagonal entries $> 1$ and off-diagonal entries $< 0$. Given <code>R, B &gt; G</code>, the positive diagonals push <code>R</code> and <code>B</code> higher while the negative off-diagonals push <code>G</code> even lower.</li>
+<li><strong>Steep sRGB Gamma Toe</strong>: Near black, sRGB applies a <strong><code>12.92×</code></strong> linear slope, turning sub-1% linear residuals into immediately visible shadow haze.</li>
+</ol>
+<p>That gives ISP engineers a one-second mirror diagnostic: <strong>BLC too low = lifted magenta fog (<code>R, B &gt;&gt; G</code>); BLC too high = crushed green shadows (<code>R, B</code> clip to zero first, leaving <code>G</code> behind).</strong></p>
+<h2>3. Synthetic RAW Verification</h2>
+<p>Rendering a 12-bit linear RGGB <code>0–2900 DN</code> full-range grayscale strip, <code>0–160 DN</code> 6-step dark shadow strip (<code>BL = 256</code>, <code>WL = 4095</code>, <code>RGB_sens = [0.46, 1.00, 0.56]</code>, <code>WB = [2.174, 1.000, 1.786]</code>), and dense 25-step grayscale ramp through identical ISP settings under <code>BL = 246 / 256 / 266</code> (DN values denote true G-channel signal above BL):</p>
+<ul>
+<li><strong>3-Stage Amplification on <code>0 DN</code> Pure Black (<code>BL = 246</code>, <code>-10 DN</code> too low)</strong>: <code>RAW</code> residual <code>0.26%</code> (<code>10 / 3849 DN</code>) → after <code>AWB</code>: <strong><code>R 0.56% / G 0.26% / B 0.46%</code></strong> → after <code>CCM</code>: <strong><code>R 0.68% / G 0.17% / B 0.51%</code></strong> → after <code>sRGB Gamma</code>: <strong><code>RGB (20, 6, 16)</code></strong> (<strong><code>29.6×</code> lift on R</strong>, rendered patch <code>ΔE = 6.8</code>).</li>
+<li><strong>Daytime <code>0 EV</code> Mirror Comparison (<code>-10 DN</code> vs. <code>+10 DN</code>)</strong>: Under <code>BL = 246</code>, <code>0 DN</code> black lifts to <strong><code>RGB (19, 5, 15)</code></strong> (<code>ΔE = 6.8</code>); under <code>BL = 266</code>, <code>20 DN</code> gray turns green <strong><code>RGB (0, 10, 1)</code></strong> (<code>ΔE = 5.2</code>). Both peak at <strong><code>ΔE = 7.0</code></strong> (<code>17 DN</code> and <code>41 DN</code>) and exceed <code>JND ≈ 2.3</code> below <code>180 DN</code>, yet <code>2900 DN</code> highlights look virtually identical (<code>ΔE = 0.31</code> at <code>3250 DN</code>)—making the bug easy to miss on normally exposed scenes.</li>
+<li><strong>Night / Tone-Curve <code>+2.5 EV</code> Shadow Lift</strong>: Lifting the <code>0–160 DN</code> strip blows the defect wide open—<code>BL = 246</code> turns <code>0 DN</code> black into glowing magenta fog <strong><code>RGB (55, 25, 47)</code></strong> (<strong><code>ΔE = 24.2</code></strong>), while <code>BL = 266</code> crushes <code>0–8 DN</code> dead black and paints <code>20 DN</code> gray unmistakably green <strong><code>RGB (2, 37, 7)</code></strong> (<strong><code>ΔE = 25.7</code></strong>).</li>
+</ul>
+<h2>4. Review Anchors</h2>
+<ul>
+<li><strong>One-Line Takeaway</strong>: <em>Small BLC errors multiply through AWB, CCM, and sRGB gamma—too low paints magenta fog, while too high crushes blacks green.</em></li>
+<li><strong>Self-Check Quiz</strong>: On a night test shot, bright highlights have neutral white balance, yet deep shadows look crushed and distinctly dark green. Was the black level set too low or too high?</li>
+</ul>
+<details class="quiz-box">
+  <summary>Show Answer</summary>
+  <div class="quiz-answer"><p><strong>BLC was set too high (over-subtracted).</strong></p>
+<p>Before AWB, native <code>R</code> and <code>B</code> sensitivity is typically ~half that of <code>G</code>. Subtracting too much black level drives the smaller <code>R</code> and <code>B</code> signals negative and clips them to zero sooner than <code>G</code>, leaving crushed shadows tinted green. By contrast, a lifted magenta/purple haze indicates BLC was set too low (under-subtracted).</p></div>
+</details>
+</main>
+<script type="application/json" id="linkedin-data">{"post": "Ep.07 | Off by 10 DN in Black Level (BLC): What Breaks Downstream?\n\n1. The Counterintuitive Trap\nOn a 12-bit RAW sensor (BL = 256, WL = 4095, usable swing 3839 DN), under-subtracting the black level by just 10 DN (setting BL = 246 in RAW − BL)—a tiny 0.26% of full scale—barely touches bright patches (ΔE = 0.31 at 3250 DN). Yet deep shadows suddenly lift into an unmistakable magenta/purple fog. Flip the mistake to +10 DN over-subtraction (BL = 266), and shadows crush to dead black with a sickly green cast. How can a 0.26% offset get blown up nearly 30× at the bottom of the tone curve?\n\n2. Core Physics\nBecause Black Level Correction (BLC) sits at the very front of the ISP pipeline, any residual offset Δ BL passes straight through a 3-stage amplification chain:\n\n1. Asymmetric AWB Gains: Raw R and B sensitivities are typically half that of G, so AWB multiplies R and B by ~2× while G stays near 1.0×. An identical +10 DN offset immediately turns into R, B >> G.\n2. CCM Negative Off-Diagonals: A white-preserving color matrix has diagonal entries > 1 and off-diagonal entries < 0. Given R, B > G, the positive diagonals push R and B higher while the negative off-diagonals push G even lower.\n3. Steep sRGB Gamma Toe: Near black, sRGB applies a 12.92× linear slope, turning sub-1% linear residuals into immediately visible shadow haze.\n\nThat gives ISP engineers a one-second mirror diagnostic: BLC too low = lifted magenta fog (R, B >> G); BLC too high = crushed green shadows (R, B clip to zero first, leaving G behind).\n\n3. Synthetic RAW Verification\nRendering a 12-bit linear RGGB 0–2900 DN full-range grayscale strip, 0–160 DN 6-step dark shadow strip (BL = 256, WL = 4095, RGB_sens = [0.46, 1.00, 0.56], WB = [2.174, 1.000, 1.786]), and dense 25-step grayscale ramp through identical ISP settings under BL = 246 / 256 / 266 (DN values denote true G-channel signal above BL):\n\n▪ 3-Stage Amplification on 0 DN Pure Black (BL = 246, -10 DN too low): RAW residual 0.26% (10 / 3849 DN) → after AWB: R 0.56% / G 0.26% / B 0.46% → after CCM: R 0.68% / G 0.17% / B 0.51% → after sRGB Gamma: RGB (20, 6, 16) (29.6× lift on R, rendered patch ΔE = 6.8).\n▪ Daytime 0 EV Mirror Comparison (-10 DN vs. +10 DN): Under BL = 246, 0 DN black lifts to RGB (19, 5, 15) (ΔE = 6.8); under BL = 266, 20 DN gray turns green RGB (0, 10, 1) (ΔE = 5.2). Both peak at ΔE = 7.0 (17 DN and 41 DN) and exceed JND ≈ 2.3 below 180 DN, yet 2900 DN highlights look virtually identical (ΔE = 0.31 at 3250 DN)—making the bug easy to miss on normally exposed scenes.\n▪ Night / Tone-Curve +2.5 EV Shadow Lift: Lifting the 0–160 DN strip blows the defect wide open—BL = 246 turns 0 DN black into glowing magenta fog RGB (55, 25, 47) (ΔE = 24.2), while BL = 266 crushes 0–8 DN dead black and paints 20 DN gray unmistakably green RGB (2, 37, 7) (ΔE = 25.7).\n\n4. Review Anchors\n▪ One-Line Takeaway: Small BLC errors multiply through AWB, CCM, and sRGB gamma—too low paints magenta fog, while too high crushes blacks green.\n▪ Self-Check Quiz: On a night test shot, bright highlights have neutral white balance, yet deep shadows look crushed and distinctly dark green. Was the black level set too low or too high?\n\n(Answer in the first comment 👇)\n\n#Optics #ImageQuality #ISP #CameraEngineering", "comment": "💡 Answer: BLC was set too high (over-subtracted).\n\nBefore AWB, native R and B sensitivity is typically ~half that of G. Subtracting too much black level drives the smaller R and B signals negative and clips them to zero sooner than G, leaving crushed shadows tinted green. By contrast, a lifted magenta/purple haze indicates BLC was set too low (under-subtracted)."}</script>
+<script>
+(function() {
+  var dataEl = document.getElementById("linkedin-data");
+  if (!dataEl) return;
+  var payload = JSON.parse(dataEl.textContent);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn) {
+    var done = function() {
+      var orig = btn.getAttribute("data-default-label");
+      btn.textContent = "Copied ✓";
+      btn.classList.add("copied");
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function() {
+        if (fallbackCopy(text)) done();
+      });
+    } else if (fallbackCopy(text)) {
+      done();
+    }
+  }
+
+  var isAuthor = location.protocol === "file:" || location.search.indexOf("author=1") !== -1;
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    if (isAuthor) btn.style.display = "inline-block";
+    btn.addEventListener("click", function() {
+      var key = btn.getAttribute("data-copy-target");
+      if (payload[key]) copyText(payload[key], btn);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ep.07｜黑電平 (BLC) 少扣 10 DN，畫面會出什麼事？</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --border: #d0d7de;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .nav-brand:hover { background: #e5e7eb; }
+    .nav-btn {
+      font-size: 0.9em;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .copy-btn {
+      display: none;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: #ffffff;
+      background: #0a66c2;
+      border: 1px solid #0a66c2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #004182; border-color: #004182; }
+    .copy-btn-secondary {
+      color: #0a66c2;
+      background: #ffffff;
+    }
+    .copy-btn-secondary:hover { background: var(--accent-soft); color: #004182; }
+    .copy-btn.copied {
+      background: #1a7f37;
+      border-color: #1a7f37;
+      color: #ffffff;
+    }
+    .lang-pill {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .container {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75em;
+      line-height: 1.3;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25em;
+      margin-top: 1.6em;
+      margin-bottom: 0.55em;
+      color: #0f172a;
+    }
+    h3 {
+      font-size: 1.06em;
+      margin-top: 1.35em;
+      margin-bottom: 0.45em;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+      color: #0f172a;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0.75em 0; }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.25em auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    blockquote {
+      margin: 1em 0;
+      padding: 8px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0.25em 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0;
+      font-size: 0.94em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    details.quiz-box {
+      margin-top: 1em;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: #f8fbff;
+      padding: 10px 16px;
+    }
+    details.quiz-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    details.quiz-box[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #bfdbfe;
+    }
+    .quiz-answer p { margin: 0.4em 0; }
+    .is-index .nav-inner,
+    .is-index .container {
+      max-width: 960px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 1em 0 0.85em;
+    }
+    .filter-pill {
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .filter-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .filter-count {
+      font-weight: 500;
+      opacity: 0.78;
+      margin-left: 4px;
+      font-size: 0.92em;
+    }
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cat-c0 { background: #e8f1ff; color: #1d4ed8; }
+    .cat-c1 { background: #e6f7f1; color: #0f766e; }
+    .cat-c2 { background: #f3ecff; color: #6d28d9; }
+    .cat-c3 { background: #fef3c7; color: #b45309; }
+    .cat-c4 { background: #ffe4e6; color: #be123c; }
+    .is-index table th:nth-child(1),
+    .is-index table td:nth-child(1),
+    .is-index table th:nth-child(2),
+    .is-index table td:nth-child(2),
+    .is-index table th:nth-child(5),
+    .is-index table td:nth-child(5) {
+      white-space: nowrap;
+      text-align: center;
+    }
+    .is-index tbody tr:nth-child(even) td { background: transparent; }
+    .is-index tbody tr.row-even td { background: #fafbfc; }
+    .is-index tbody tr:hover td { background: #f3f7fc; }
+    .is-index tbody tr.row-hidden { display: none; }
+    @media (max-width: 680px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 22px 18px;
+      }
+    }
+    @media print {
+      .top-nav, .filter-bar { display: none; }
+      body { background: #ffffff; }
+      .container {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-left"><a class="nav-brand" href="index.html">系列目錄</a><a class="nav-btn" href="ep06_ptc_noise_regimes.html">&larr; Ep.06</a></div>
+    <div class="nav-right"><button type="button" class="copy-btn" data-copy-target="post" data-default-label="複製 LinkedIn 貼文">複製 LinkedIn 貼文</button><button type="button" class="copy-btn copy-btn-secondary" data-copy-target="comment" data-default-label="複製留言答案">複製留言答案</button><a class="lang-pill" href="ep07_blc_shadow_cast.en.html">English</a></div>
+  </div>
+</nav>
+<main class="container">
+<h1>Ep.07｜黑電平 (BLC) 少扣 10 DN，畫面會出什麼事？</h1>
+<p><a href="ep07_blc_shadow_cast.en.html">English Version</a> · <a href="index.html">系列目錄</a></p>
+<p><img alt="Ep.07 Black Level Correction Error: Magenta Fog vs. Green Shadow Crush" src="images/ep07_blc_shadow_cast.png" /></p>
+<h2>1. 反直覺現象</h2>
+<p>12-bit RAW 的有效滿值有 <code>3839 DN</code>（<code>BL = 256</code>、<code>WL = 4095</code>），黑電平（真值 <code>256</code>，做 <code>RAW − BL</code>）如果只少扣區區 <strong><code>10 DN</code></strong>（設成 <code>BL = 246</code>）——佔滿量程還不到 <strong><code>0.26%</code></strong>——亮部白塊幾乎完全看不出差別（<code>2900 DN</code> 處幾乎一致，<code>3250 DN</code> 處 <code>ΔE = 0.31</code>），但暗部卻會<strong>整片起霧、明顯泛紫偏洋紅</strong>；反過來，如果多扣 <code>10 DN</code>（設成 <code>BL = 266</code>），暗部則會<strong>瞬間死黑並冒出詭異的綠色偏色</strong>。區區 <code>0.26%</code> 的小誤差，為什麼在畫面暗部會被放大將近 <strong>30 倍</strong>？</p>
+<h2>2. 核心物理</h2>
+<p>因為黑電平校正（BLC）站在 ISP 管線的最源頭，任何微小的殘餘偏移 $\Delta \text{BL}$ 都會依序穿過<strong>三級放大器</strong>：</p>
+<ol>
+<li><strong>AWB 通道增益失衡</strong>：Bayer 感測器的紅、藍通道靈敏度通常只有綠通道的一半，所以 AWB 會把 <code>R</code>、<code>B</code> 乘上約 <code>2×</code> 增益（<code>G</code> 維持 <code>1.0×</code>），原本等量的 <code>+10 DN</code> 殘餘瞬間變成 <strong><code>R、B 遠高於 G</code></strong>。</li>
+<li><strong>CCM 非對角負係數再推一把</strong>：白點守恆的色彩校正矩陣對角線 $> 1$、非對角線 $< 0$；當 <code>R、B</code> 大於 <code>G</code> 時，正的對角項會把 <code>R、B</code> 繼續推高，負的非對角項卻把 <code>G</code> 再往下壓，色差進一步拉開。</li>
+<li><strong>sRGB Gamma 暗部超陡斜率</strong>：sRGB 在極暗區擁有 <strong><code>12.92×</code></strong> 的線性放大斜率（比亮部陡很多），把線性域不到 <code>1%</code> 的微小偏移直接拉成肉眼一眼可見的灰霧。</li>
+</ol>
+<p>這也給了 ISP 工程師一秒診斷的鏡像指紋：<strong>少扣 BLC（偏低）＝ 紫紅霧感（<code>R,B &gt;&gt; G</code>）；多扣 BLC（偏高）＝ 暗部發綠且死黑（<code>R,B</code> 先被截斷歸零，只剩 <code>G</code> 活著）。</strong></p>
+<h2>3. 合成 RAW 實測驗證</h2>
+<p>以真實 12-bit 線性 RGGB（<code>BL = 256</code>、<code>WL = 4095</code>、<code>RGB_sens = [0.46, 1.00, 0.56]</code>、<code>WB = [2.174, 1.000, 1.786]</code>）合成 <code>0–2900 DN</code> 全範圍灰階條、<code>0–160 DN</code> 6 階暗部灰階條與 25 階高密度灰階，套用相同 ISP 管線比較 <code>BL = 246 / 256 / 266</code>（以下 DN 皆指扣除真值黑電平後的原始 G 通道訊號）：</p>
+<ul>
+<li><strong>純黑（<code>0 DN</code>）上的三級放大鏈（<code>BL = 246</code>，少扣 <code>10 DN</code>）</strong>：<code>RAW</code> 殘餘 <code>0.26%</code>（<code>10 / 3849 DN</code>）→ 過 <code>AWB</code> 變 <strong><code>R 0.56% / G 0.26% / B 0.46%</code></strong> → 過 <code>CCM</code> 再拉開為 <strong><code>R 0.68% / G 0.17% / B 0.51%</code></strong> → 過 <code>sRGB Gamma</code> 暴增至 <strong><code>RGB (20, 6, 16)</code></strong>（<code>R</code> 通道足足放大 <strong><code>29.6×</code></strong>，實測圖塊 <code>ΔE = 6.8</code>！）。</li>
+<li><strong>白天正常曝光（<code>0 EV</code>）鏡像對照</strong>：<code>BL = 246</code>（少扣 <code>10 DN</code>）在 <code>0 DN</code> 純黑為 <strong><code>RGB (19, 5, 15)</code></strong>（<code>ΔE = 6.8</code>），<code>BL = 266</code>（多扣 <code>10 DN</code>）在 <code>20 DN</code> 暗灰為 <strong><code>RGB (0, 10, 1)</code></strong>（<code>ΔE = 5.2</code>），兩者 <code>0 EV</code> 峰值皆為 <strong><code>ΔE = 7.0</code></strong>（分別落在 <code>17 DN</code> 與 <code>41 DN</code>），整段 <code>&lt; 180 DN</code> 暗部都超出人眼可辨門檻（<code>JND ≈ 2.3</code>）；但 <code>2900 DN</code> 亮灰三張 <code>RGB</code> 幾乎完全相同（<code>3250 DN</code> 處 <code>ΔE</code> 僅 <strong><code>0.31</code></strong>），所以<strong>正常亮度畫面很容易漏看</strong>。</li>
+<li><strong>夜景／Tone Curve 暗部拉亮（<code>+2.5 EV</code>）</strong>：誤差瞬間炸開——<code>BL = 246</code> 的 <code>0 DN</code> 純黑直接拉成明顯紫紅霧 <strong><code>RGB (55, 25, 47)</code></strong>（<strong><code>ΔE = 24.2</code></strong>）；<code>BL = 266</code> 的 <code>0–8 DN</code> 死黑、<code>20 DN</code> 瞬間冒出鮮明暗綠 <strong><code>RGB (2, 37, 7)</code></strong>（<strong><code>ΔE = 25.7</code></strong>）！</li>
+</ul>
+<h2>4. 複習錨點</h2>
+<ul>
+<li><strong>一句話口訣</strong>：「BLC 誤差藏在源頭、三級放大專炸暗部；少扣泛紫起灰霧，多扣死黑冒綠光。」</li>
+<li><strong>自我快問快答</strong>：實拍夜景測試時，發現亮部白平衡完全正常，但極暗的陰影區不但細節死黑、還泛著明顯的暗綠色調——你應該檢查 BLC 是設得「太低」還是「太高」？</li>
+</ul>
+<details class="quiz-box">
+  <summary>點我看答案</summary>
+  <div class="quiz-answer"><p><strong>BLC 設得太高（多扣了黑電平）。</strong></p>
+<p>因為在 AWB 之前，綠通道 <code>G</code> 的原始靈敏度通常高於 <code>R</code>、<code>B</code>（本例約 <code>2×</code>）。當 BLC 扣太多時，低照度下原始訊號本來就較小的 <code>R</code> 與 <code>B</code> 通道會比 <code>G</code> 更早被減到負數並截斷歸零，最後畫面暗部只剩下 <code>G</code> 通道的殘餘訊號，呈現「死黑＋偏綠」；反之若暗部整體泛紫紅灰霧，才是 BLC 設得太低（少扣）。</p></div>
+</details>
+</main>
+<script type="application/json" id="linkedin-data">{"post": "Ep.07｜黑電平 (BLC) 少扣 10 DN，畫面會出什麼事？\n\n1. 反直覺現象\n12-bit RAW 的有效滿值有 3839 DN（BL = 256、WL = 4095），黑電平（真值 256，做 RAW − BL）如果只少扣區區 10 DN（設成 BL = 246）——佔滿量程還不到 0.26%——亮部白塊幾乎完全看不出差別（2900 DN 處幾乎一致，3250 DN 處 ΔE = 0.31），但暗部卻會整片起霧、明顯泛紫偏洋紅；反過來，如果多扣 10 DN（設成 BL = 266），暗部則會瞬間死黑並冒出詭異的綠色偏色。區區 0.26% 的小誤差，為什麼在畫面暗部會被放大將近 30 倍？\n\n2. 核心物理\n因為黑電平校正（BLC）站在 ISP 管線的最源頭，任何微小的殘餘偏移 Δ BL 都會依序穿過三級放大器：\n\n1. AWB 通道增益失衡：Bayer 感測器的紅、藍通道靈敏度通常只有綠通道的一半，所以 AWB 會把 R、B 乘上約 2× 增益（G 維持 1.0×），原本等量的 +10 DN 殘餘瞬間變成 R、B 遠高於 G。\n2. CCM 非對角負係數再推一把：白點守恆的色彩校正矩陣對角線 > 1、非對角線 < 0；當 R、B 大於 G 時，正的對角項會把 R、B 繼續推高，負的非對角項卻把 G 再往下壓，色差進一步拉開。\n3. sRGB Gamma 暗部超陡斜率：sRGB 在極暗區擁有 12.92× 的線性放大斜率（比亮部陡很多），把線性域不到 1% 的微小偏移直接拉成肉眼一眼可見的灰霧。\n\n這也給了 ISP 工程師一秒診斷的鏡像指紋：少扣 BLC（偏低）＝ 紫紅霧感（R,B >> G）；多扣 BLC（偏高）＝ 暗部發綠且死黑（R,B 先被截斷歸零，只剩 G 活著）。\n\n3. 合成 RAW 實測驗證\n以真實 12-bit 線性 RGGB（BL = 256、WL = 4095、RGB_sens = [0.46, 1.00, 0.56]、WB = [2.174, 1.000, 1.786]）合成 0–2900 DN 全範圍灰階條、0–160 DN 6 階暗部灰階條與 25 階高密度灰階，套用相同 ISP 管線比較 BL = 246 / 256 / 266（以下 DN 皆指扣除真值黑電平後的原始 G 通道訊號）：\n\n▪ 純黑（0 DN）上的三級放大鏈（BL = 246，少扣 10 DN）：RAW 殘餘 0.26%（10 / 3849 DN）→ 過 AWB 變 R 0.56% / G 0.26% / B 0.46% → 過 CCM 再拉開為 R 0.68% / G 0.17% / B 0.51% → 過 sRGB Gamma 暴增至 RGB (20, 6, 16)（R 通道足足放大 29.6×，實測圖塊 ΔE = 6.8！）。\n▪ 白天正常曝光（0 EV）鏡像對照：BL = 246（少扣 10 DN）在 0 DN 純黑為 RGB (19, 5, 15)（ΔE = 6.8），BL = 266（多扣 10 DN）在 20 DN 暗灰為 RGB (0, 10, 1)（ΔE = 5.2），兩者 0 EV 峰值皆為 ΔE = 7.0（分別落在 17 DN 與 41 DN），整段 < 180 DN 暗部都超出人眼可辨門檻（JND ≈ 2.3）；但 2900 DN 亮灰三張 RGB 幾乎完全相同（3250 DN 處 ΔE 僅 0.31），所以正常亮度畫面很容易漏看。\n▪ 夜景／Tone Curve 暗部拉亮（+2.5 EV）：誤差瞬間炸開——BL = 246 的 0 DN 純黑直接拉成明顯紫紅霧 RGB (55, 25, 47)（ΔE = 24.2）；BL = 266 的 0–8 DN 死黑、20 DN 瞬間冒出鮮明暗綠 RGB (2, 37, 7)（ΔE = 25.7）！\n\n4. 複習錨點\n▪ 一句話口訣：「BLC 誤差藏在源頭、三級放大專炸暗部；少扣泛紫起灰霧，多扣死黑冒綠光。」\n▪ 自我快問快答：實拍夜景測試時，發現亮部白平衡完全正常，但極暗的陰影區不但細節死黑、還泛著明顯的暗綠色調——你應該檢查 BLC 是設得「太低」還是「太高」？\n\n（答案放在第一則留言 👇）\n\n#Optics #ImageQuality #ISP #CameraEngineering", "comment": "💡 答案：BLC 設得太高（多扣了黑電平）。\n\n因為在 AWB 之前，綠通道 G 的原始靈敏度通常高於 R、B（本例約 2×）。當 BLC 扣太多時，低照度下原始訊號本來就較小的 R 與 B 通道會比 G 更早被減到負數並截斷歸零，最後畫面暗部只剩下 G 通道的殘餘訊號，呈現「死黑＋偏綠」；反之若暗部整體泛紫紅灰霧，才是 BLC 設得太低（少扣）。"}</script>
+<script>
+(function() {
+  var dataEl = document.getElementById("linkedin-data");
+  if (!dataEl) return;
+  var payload = JSON.parse(dataEl.textContent);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn) {
+    var done = function() {
+      var orig = btn.getAttribute("data-default-label");
+      btn.textContent = "已複製 ✓";
+      btn.classList.add("copied");
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function() {
+        if (fallbackCopy(text)) done();
+      });
+    } else if (fallbackCopy(text)) {
+      done();
+    }
+  }
+
+  var isAuthor = location.protocol === "file:" || location.search.indexOf("author=1") !== -1;
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    if (isAuthor) btn.style.display = "inline-block";
+    btn.addEventListener("click", function() {
+      var key = btn.getAttribute("data-copy-target");
+      if (payload[key]) copyText(payload[key], btn);
+    });
+  });
+})();
+</script>
+</body>
+</html>

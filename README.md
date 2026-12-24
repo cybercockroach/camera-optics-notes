@@ -18,6 +18,7 @@
 | **Ep.04** | 光學與鏡頭 | [5 點 Through-Focus MTF 實戰：三秒拆解場曲、Tilt 與 Decenter](ep04_5pt_through_focus.md) | 4 角落平均焦面、對角翹翹板與中央軸上彗差 PTF | ✅ 已發布 |
 | **Ep.05** | 光學與鏡頭 | [單點 MTF 全過關為何整機判 NG？共通景深窗 (Common DOF) 與 AA 公差](ep05_common_dof_aa.md) | 5 點景深交集寬度、場曲／Tilt 公差扣減與 AA 中點鎖焦 | ✅ 已發布 |
 | **Ep.06** | 感測器與 HDR | [光本身就有雜訊？一張 PTC 曲線看懂 Read / Shot / PRNU](ep06_ptc_noise_regimes.md) | 斜率 0 / 0.5 / 1.0、系統增益 $g$ 與 PRNU 天花板 | ✅ 已發布 |
+| **Ep.07** | ISP 與色彩 | [黑電平 (BLC) 少扣 10 DN，畫面會出什麼事？](ep07_blc_shadow_cast.md) | AWB / CCM / Gamma 三級放大與暗部偏紫／偏綠診斷 | ✅ 已發布 |
 
 ---
 
@@ -36,7 +37,6 @@
 - **像素越密越清楚嗎？Lens MTF × Pixel Aperture 的系統瓶頸** — 像素孔徑 `sinc` 與繞射／像差瓶頸
 
 ### 感測器與 HDR
-- **黑電平 (BLC) 少扣 10 DN，畫面會出什麼事？** — 暗部偏色與 AWB 基準偏移
 - **極低光 ISO 3200 為何 MTF50 幾乎沒掉，畫質卻大崩盤？** — 4:1 斜邊資訊容量 $C_4$、$\text{SNRi}$ 與 PTC 低光預測
 - **標準差很小卻一眼覺得髒：Row / Column Banding 條紋雜訊與 HV 頻譜** — 行列相關 FPN、ADC 偏壓飄移與 1D 投影／頻譜尖峰
 - **明明都是綠像素為何亮度不同？Gr/Gb 不平衡、CRA 失配與迷宮紋** — Bayer 綠通道串擾、CRA 匹配與 Demosaic 棋盤紋
