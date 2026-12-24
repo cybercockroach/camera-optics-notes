@@ -30,6 +30,7 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 - **The Hidden Cost of Lens Shading Correction (LSC)** — $\cos^4\theta$ falloff & noise amplification
 - **Greenish-Purple Corners: Why Factory OTP Needs More Than One Luma LSC Table** — Color shading, IR-cut angle blue shift & 4-channel LSC calibration
 - **Spherical Aberration & Focus Shift: Why Stopping Down Moves Best Focus** — Spherical $W_{040}$, paraxial vs. marginal focus & focus shift
+- **Spot All Five Aberrations in One Chart: Through-Focus MTF Fingerprints & Nonlinear Coupling** — Distinct signatures of defocus, spherical, field curvature, astigmatism & coma; linear wavefront sum vs. nonlinear PSF/MTF coupling
 - **Diffraction Limit & Sweet-Spot Aperture: Why F/16 Loses to F/4** — Aberration vs. diffraction trade-off & aperture blades
 - **Why ISO 12233 Demands a 5° Slant: The Sampling Traps at 0° and 45°** — Subpixel phase diversity, projection & sampling aliasing
 - **Do Smaller Pixels Always Mean Higher Resolution? Lens MTF × Pixel Aperture** — Pixel `sinc` MTF & optical bottleneck
