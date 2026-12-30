@@ -19,6 +19,7 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 | **Ep.05** | Optics & Lenses | [Every Single Point Passes MTF, Yet the Module Fails? Common DOF & AA Tolerance](ep05_common_dof_aa.en.md) | 5-point intersection width, curvature/tilt budget loss & AA midpoint lock | ✅ Published |
 | **Ep.06** | Sensor & HDR | [Light Itself Is Noisy: Read, Shot & PRNU on a PTC Curve](ep06_ptc_noise_regimes.en.md) | Slopes 0 / 0.5 / 1.0, conversion gain $g$ & PRNU ceiling | ✅ Published |
 | **Ep.07** | ISP & Color | [Off by 10 DN in Black Level (BLC): What Breaks Downstream?](ep07_blc_shadow_cast.en.md) | 3-stage AWB/CCM/Gamma lift & magenta vs. green shadow cast | ✅ Published |
+| **Ep.08** | Optics & Lenses | [Spot All Five Aberrations in One Chart: Through-Focus MTF Fingerprints & Nonlinear Coupling](ep08_five_aberrations_guide.en.md) | 5 Seidel fingerprints, wavefront phase sum & nonlinear MTF coupling | ✅ Published |
 
 ---
 
@@ -32,7 +33,6 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 - **The Hidden Cost of Lens Shading Correction (LSC)** — $\cos^4\theta$ falloff & noise amplification
 - **Greenish-Purple Corners: Why Factory OTP Needs More Than One Luma LSC Table** — Color shading, IR-cut angle blue shift & 4-channel LSC calibration
 - **Spherical Aberration & Focus Shift: Why Stopping Down Moves Best Focus** — Spherical $W_{040}$, paraxial vs. marginal focus & focus shift
-- **Spot All Five Aberrations in One Chart: Through-Focus MTF Fingerprints & Nonlinear Coupling** — Distinct signatures of defocus, spherical, field curvature, astigmatism & coma; linear wavefront sum vs. nonlinear PSF/MTF coupling
 - **How "Zero-Power" Flat Glass Ruins MTF: Cover Glass / IRCF Spherical Aberration, Tilt Astigmatism & Ghosting** — Converging-beam focus shift $\Delta z = d(1-1/n)$, $|W_{040}| \propto d/(F/\#)^4$, on-axis astigmatism & front AR/wedge ghosts
 - **Diffraction Limit & Sweet-Spot Aperture: Why F/16 Loses to F/4** — Aberration vs. diffraction trade-off & aperture blades
 - **Why ISO 12233 Demands a 5° Slant: The Sampling Traps at 0° and 45°** — Subpixel phase diversity, projection & sampling aliasing
