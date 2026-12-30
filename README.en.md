@@ -26,12 +26,14 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 
 ### Optics & Lenses
 - **From Microns to Meters: Mapping Image-Space DOF to Object-Space Depth of Field & AA Hyperfocal Distance** — $\Delta z \approx f^2/s_o$ conversion, focus range budget & chart distance selection
+- **The Fast-Lens × Small-Pixel Yield Trap: Why $\text{DOF} \propto p\cdot(F/\#)$ Squeezes Production Margins** — Shallow depth of focus, higher Nyquist test frequency & AA/glue-shrink/thermal DOF budgeting
 - **Barrel Distortion & Color Fringing: Unpacking GDC and TCA** *(Draft Ready)* — Brown-Conrady model & per-channel R/G/B alignment
 - **Purple Fringing at the Image Center? Longitudinal CA (LoCA) & RGB Focus Split** — Wavelength defocus $w_{020}(\lambda)$, LoCA vs. TCA
 - **The Hidden Cost of Lens Shading Correction (LSC)** — $\cos^4\theta$ falloff & noise amplification
 - **Greenish-Purple Corners: Why Factory OTP Needs More Than One Luma LSC Table** — Color shading, IR-cut angle blue shift & 4-channel LSC calibration
 - **Spherical Aberration & Focus Shift: Why Stopping Down Moves Best Focus** — Spherical $W_{040}$, paraxial vs. marginal focus & focus shift
 - **Spot All Five Aberrations in One Chart: Through-Focus MTF Fingerprints & Nonlinear Coupling** — Distinct signatures of defocus, spherical, field curvature, astigmatism & coma; linear wavefront sum vs. nonlinear PSF/MTF coupling
+- **How "Zero-Power" Flat Glass Ruins MTF: Cover Glass / IRCF Spherical Aberration, Tilt Astigmatism & Ghosting** — Converging-beam focus shift $\Delta z = d(1-1/n)$, $|W_{040}| \propto d/(F/\#)^4$, on-axis astigmatism & front AR/wedge ghosts
 - **Diffraction Limit & Sweet-Spot Aperture: Why F/16 Loses to F/4** — Aberration vs. diffraction trade-off & aperture blades
 - **Why ISO 12233 Demands a 5° Slant: The Sampling Traps at 0° and 45°** — Subpixel phase diversity, projection & sampling aliasing
 - **Do Smaller Pixels Always Mean Higher Resolution? Lens MTF × Pixel Aperture** — Pixel `sinc` MTF & optical bottleneck
