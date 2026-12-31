@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ep.09 | Why Do Overexposed Clouds Turn Pink? Asymmetric Channel Clipping, Bit Headroom &amp; Highlight Reconstruction</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --border: #d0d7de;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .nav-brand:hover { background: #e5e7eb; }
+    .nav-btn {
+      font-size: 0.9em;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .copy-btn {
+      display: none;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: #ffffff;
+      background: #0a66c2;
+      border: 1px solid #0a66c2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #004182; border-color: #004182; }
+    .copy-btn-secondary {
+      color: #0a66c2;
+      background: #ffffff;
+    }
+    .copy-btn-secondary:hover { background: var(--accent-soft); color: #004182; }
+    .copy-btn.copied {
+      background: #1a7f37;
+      border-color: #1a7f37;
+      color: #ffffff;
+    }
+    .lang-pill {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .container {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75em;
+      line-height: 1.3;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25em;
+      margin-top: 1.6em;
+      margin-bottom: 0.55em;
+      color: #0f172a;
+    }
+    h3 {
+      font-size: 1.06em;
+      margin-top: 1.35em;
+      margin-bottom: 0.45em;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+      color: #0f172a;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0.75em 0; }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.25em auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    blockquote {
+      margin: 1em 0;
+      padding: 8px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0.25em 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0;
+      font-size: 0.94em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    details.quiz-box {
+      margin-top: 1em;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: #f8fbff;
+      padding: 10px 16px;
+    }
+    details.quiz-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    details.quiz-box[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #bfdbfe;
+    }
+    .quiz-answer p { margin: 0.4em 0; }
+    .is-index .nav-inner,
+    .is-index .container {
+      max-width: 960px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 1em 0 0.85em;
+    }
+    .filter-pill {
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .filter-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .filter-count {
+      font-weight: 500;
+      opacity: 0.78;
+      margin-left: 4px;
+      font-size: 0.92em;
+    }
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cat-c0 { background: #e8f1ff; color: #1d4ed8; }
+    .cat-c1 { background: #e6f7f1; color: #0f766e; }
+    .cat-c2 { background: #f3ecff; color: #6d28d9; }
+    .cat-c3 { background: #fef3c7; color: #b45309; }
+    .cat-c4 { background: #ffe4e6; color: #be123c; }
+    .is-index table th:nth-child(1),
+    .is-index table td:nth-child(1),
+    .is-index table th:nth-child(2),
+    .is-index table td:nth-child(2),
+    .is-index table th:nth-child(5),
+    .is-index table td:nth-child(5) {
+      white-space: nowrap;
+      text-align: center;
+    }
+    .is-index tbody tr:nth-child(even) td { background: transparent; }
+    .is-index tbody tr.row-even td { background: #fafbfc; }
+    .is-index tbody tr:hover td { background: #f3f7fc; }
+    .is-index tbody tr.row-hidden { display: none; }
+    @media (max-width: 680px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 22px 18px;
+      }
+    }
+    @media print {
+      .top-nav, .filter-bar { display: none; }
+      body { background: #ffffff; }
+      .container {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-left"><a class="nav-brand" href="index.en.html">Series Index</a><a class="nav-btn" href="ep08_five_aberrations_guide.en.html">&larr; Ep.08</a></div>
+    <div class="nav-right"><button type="button" class="copy-btn" data-copy-target="post" data-default-label="Copy LinkedIn Post">Copy LinkedIn Post</button><button type="button" class="copy-btn copy-btn-secondary" data-copy-target="comment" data-default-label="Copy Quiz Answer">Copy Quiz Answer</button><a class="lang-pill" href="ep09_pink_highlights_headroom.html">繁體中文</a></div>
+  </div>
+</nav>
+<main class="container">
+<h1>Ep.09 | Why Do Overexposed Clouds Turn Pink? Asymmetric Channel Clipping, Bit Headroom &amp; Highlight Reconstruction</h1>
+<p><a href="ep09_pink_highlights_headroom.html">繁體中文版</a> · <a href="index.en.html">Series Index</a></p>
+<p><img alt="Ep.09 Pink Highlights: Asymmetric Clipping, Bit Headroom &amp; Highlight Reconstruction" src="images/ep09_pink_highlights_headroom.png" /></p>
+<h2>1. The Counterintuitive Trap</h2>
+<p>You would expect an overexposed white cumulus cloud to clip cleanly to flat white. Instead, it frequently turns a loud <strong>pink or magenta</strong>—showing up even at normal exposure (<code>0 EV</code>: <code>RGB (254, 213, 254)</code>, <code>ΔE = 27.5</code>), and exploding to <strong><code>RGB (254, 156, 252)</code> (<code>ΔE = 64.2</code>)</strong> when you pull highlights down by <code>-1.0 EV</code>. This is the exact bright-end mirror of Ep.07's black-level trap: <strong>asymmetric channel clipping at the top rail</strong>.</p>
+<h2>2. Core Physics</h2>
+<p>Pink highlights emerge from a three-step chain between the Bayer sensor and the ISP:</p>
+<ol>
+<li><strong>Green clips first while R and B stay alive</strong>: On a typical Bayer sensor (<code>RGB_sens = [0.46, 1.00, 0.56]</code>), <code>G</code> is roughly twice as sensitive as <code>R</code> and <code>B</code>. As cloud brightness passes <code>100%</code> (<code>3839 DN</code> above BL), <code>G</code> slams into the 12-bit rail (<code>4095 DN</code>), while <code>R</code> and <code>B</code> sit near half-scale with <strong><code>+0.84</code> to <code>+1.12 EV</code></strong> of unclipped detail still intact.</li>
+<li><strong>AWB overshoot + negative CCM terms pull <code>G</code> downward (even full 3-channel clipping turns <em>most</em> magenta)</strong>: After white balance, <code>G</code> freezes at <code>3839 DN</code>, while <code>B</code> climbs to <strong><code>6855 DN</code></strong> and <code>R</code> reaches <strong><code>8344 DN</code></strong>—breaking right past the 13-bit ceiling (<code>8191 DN</code>), so the ISP needs 14-bit (<strong><code>+2 bit</code> Bit Headroom</strong>) to avoid early clipping. Even when all 3 channels slam into <code>4095 DN</code> (<code>[3839, 3839, 3839]</code>), AWB still stretches them apart into <code>[8344, 3839, 6855]</code>—so unprotected full clipping turns <strong>most</strong> magenta rather than white. A white-preserving CCM (diagonals <code>&gt; 1</code>, off-diagonals <code>&lt; 0</code>) then pushes <code>G</code> even <strong>lower</strong>, widening the gap.</li>
+<li><strong>Hard Clip vs. Highlight Reconstruction</strong>: Clamping every channel at the <code>G</code> ceiling of <strong><code>3839 DN</code></strong> (<strong>Hard Clip</strong>) removes the pink cast but throws away all luminance above <code>100%</code>, turning puffy clouds into a flat gray cutout. <strong>Highlight Reconstruction</strong> uses the still-unsaturated <code>R</code> / <code>B</code> channels inside the <strong><code>100%–217%</code></strong> window to <strong>recover <code>+1.12 EV</code> of cloud volume</strong>, while in <strong><code>&gt; 217%</code></strong> (where all 3 channels are clipped and texture is gone) it still neutralizes pink back to clean pure white.</li>
+</ol>
+<p>$$L_{\text{sat}, c} = \frac{1}{s_c} = g_c, \;\; \Delta \text{EV}_c = \text{log}_2(g_c)$$</p>
+<p>Here $s_c$ is the raw sensitivity of channel $c$ (<code>R / G / B</code>) relative to green and $g_c = 1/s_c$ is its white-balance gain (<code>WB Gain</code>): the left side says a channel's saturation rail <strong>equals its WB gain</strong> ($g_B = 1.79 \rightarrow$ <code>179%</code>, $g_R = 2.17 \rightarrow$ <code>217%</code>); the right side converts that into recoverable highlight stops ($\Delta \text{EV}_B =$ <code>+0.84 EV</code>, $\Delta \text{EV}_R =$ <code>+1.12 EV</code>), and rounding $\max_c \Delta \text{EV}_c$ up (<code>+1.12 → +2 bit</code>) immediately gives the minimum internal ISP <strong>Bit Headroom</strong>.</p>
+<h2>3. Synthetic RAW Verification</h2>
+<p>Using the same 12-bit linear RGGB sensor model as Ep.07 (<code>BL = 256</code>, <code>WL = 4095</code>, <code>RGB_sens = [0.46, 1.00, 0.56]</code>, <code>WB = [2.174, 1.000, 1.786]</code>), we synthesize a sunlit cumulus cloud (<strong><code>222%</code></strong> peak, <code>10.8%</code> 1-channel clipped, <code>2.7%</code> 2-channel clipped, <code>0.5%</code> 3-channel clipped), a 6-step highlight strip (<strong><code>60% → 220%</code></strong>), and a 49-step neutral brightness ramp (<strong><code>0% → 240%</code></strong>), detecting single- or dual-channel saturation to compare three standard ISP highlight strategies:</p>
+<ul>
+<li><strong>Asymmetric Saturation Rails (<code>100%</code>)</strong>: When total RAW <code>G</code> hits <strong><code>4083 DN</code></strong> (right at the <code>4095</code> rail), <code>B</code> sits at <strong><code>2401 DN</code></strong> and <code>R</code> at <strong><code>2024 DN</code></strong>. The channels clip sequentially at <code>G = 100% (0.00 EV)</code>, <code>B = 179% (+0.84 EV)</code>, and <code>R = 217% (+1.12 EV)</code>. Post-WB values diverge to <code>G = 3839 DN</code>, <code>B = 6855 DN</code>, and <strong><code>R = 8344 DN</code></strong> (exceeding the 13-bit max <code>8191 DN</code>), proving why <strong>14-bit (<code>+2 bit</code> Bit Headroom)</strong> is needed internally.</li>
+<li><strong>No Highlight Protection</strong>: At <strong><code>160%</code></strong> (only <code>G</code> clipped), <code>0 EV</code> turns pink <strong><code>RGB (254, 229, 254)</code></strong> (<code>ΔE = 16.7</code>) and <code>-1.0 EV</code> jumps to <strong><code>RGB (244, 168, 240)</code></strong> (<code>ΔE = 47.4</code>). At <strong><code>220%</code></strong> (all 3 clipped), negative CCM terms pull <code>-1.0 EV</code> <code>G</code> all the way down to <strong><code>156</code></strong>, producing vivid magenta <strong><code>RGB (254, 156, 252)</code></strong> (<code>ΔE = 64.2</code>; <code>0 EV</code> reaches <code>ΔE = 27.5</code>).</li>
+<li><strong>Hard Clip vs. Highlight Reconstruction (<code>-1.0 EV</code>)</strong>: <strong>Hard Clip</strong> flattens everything past <code>100%</code> (<code>3839 DN</code>) into <strong><code>RGB (187, 187, 187)</code></strong> (<code>ΔE = 23.8</code> luminance loss), erasing cloud shape. <strong>Highlight Reconstruction</strong> smoothly restores neutral <strong><code>RGB (231, 230, 231)</code></strong> at <code>160%</code> and rises cleanly to pure white <strong><code>RGB (254, 254, 254)</code></strong> at <code>220%</code>, saving the full <code>+1.12 EV</code> highlight roll-off.</li>
+</ul>
+<h2>4. Review Anchors</h2>
+<ul>
+<li><strong>One-Line Takeaway</strong>: <em>Green clips first while R/B live on, AWB lifts them into magenta, and negative CCM terms pull green down—pair ISP Bit Headroom with Highlight Reconstruction to recover pure white.</em></li>
+<li><strong>Self-Check Quiz</strong>: Under <code>WB = [2.17, 1.00, 1.79]</code>, if an ISP clamps post-WB values at <code>3839 DN</code> (<code>100%</code>) in 12-bit integer math <strong>before</strong> running <strong>Highlight Reconstruction</strong>, can it still recover the <code>+1.12 EV</code> cloud detail?</li>
+</ul>
+<details class="quiz-box">
+  <summary>Show Answer</summary>
+  <div class="quiz-answer"><p><strong>No—that headroom is gone forever.</strong></p>
+<p>Highlight Reconstruction works by borrowing unclipped brightness above <code>3839 DN</code> from <code>R</code> and <code>B</code>. If the pipeline truncates post-WB values to <code>3839 DN</code> before reconstruction without extra <strong>Bit Headroom</strong> (float or at least 14-bit / <code>+2</code> integer bits), the <code>+1.12 EV</code> cloud contour carried by <code>R</code> and <code>B</code> (<code>3839 → 8344 DN</code>) is permanently destroyed—leaving a flat gray plateau identical to <strong>Hard Clip</strong> (<code>RGB (187, 187, 187)</code> at <code>-1.0 EV</code>).</p></div>
+</details>
+</main>
+<script type="application/json" id="linkedin-data">{"post": "Ep.09 | Why Do Overexposed Clouds Turn Pink? Asymmetric Channel Clipping, Bit Headroom & Highlight Reconstruction\n\n1. The Counterintuitive Trap\nYou would expect an overexposed white cumulus cloud to clip cleanly to flat white. Instead, it frequently turns a loud pink or magenta—showing up even at normal exposure (0 EV: RGB (254, 213, 254), ΔE = 27.5), and exploding to RGB (254, 156, 252) (ΔE = 64.2) when you pull highlights down by -1.0 EV. This is the exact bright-end mirror of Ep.07's black-level trap: asymmetric channel clipping at the top rail.\n\n2. Core Physics\nPink highlights emerge from a three-step chain between the Bayer sensor and the ISP:\n\n1. Green clips first while R and B stay alive: On a typical Bayer sensor (RGB_sens = [0.46, 1.00, 0.56]), G is roughly twice as sensitive as R and B. As cloud brightness passes 100% (3839 DN above BL), G slams into the 12-bit rail (4095 DN), while R and B sit near half-scale with +0.84 to +1.12 EV of unclipped detail still intact.\n2. AWB overshoot + negative CCM terms pull G downward (even full 3-channel clipping turns most magenta): After white balance, G freezes at 3839 DN, while B climbs to 6855 DN and R reaches 8344 DN—breaking right past the 13-bit ceiling (8191 DN), so the ISP needs 14-bit (+2 bit Bit Headroom) to avoid early clipping. Even when all 3 channels slam into 4095 DN ([3839, 3839, 3839]), AWB still stretches them apart into [8344, 3839, 6855]—so unprotected full clipping turns most magenta rather than white. A white-preserving CCM (diagonals > 1, off-diagonals < 0) then pushes G even lower, widening the gap.\n3. Hard Clip vs. Highlight Reconstruction: Clamping every channel at the G ceiling of 3839 DN (Hard Clip) removes the pink cast but throws away all luminance above 100%, turning puffy clouds into a flat gray cutout. Highlight Reconstruction uses the still-unsaturated R / B channels inside the 100%–217% window to recover +1.12 EV of cloud volume, while in > 217% (where all 3 channels are clipped and texture is gone) it still neutralizes pink back to clean pure white.\n\nLsat, c = 1/sc = gc, Δ EVc = log2(gc)\n\nHere sc is the raw sensitivity of channel c (R / G / B) relative to green and gc = 1/sc is its white-balance gain (WB Gain): the left side says a channel's saturation rail equals its WB gain (gB = 1.79 → 179%, gR = 2.17 → 217%); the right side converts that into recoverable highlight stops (Δ EVB = +0.84 EV, Δ EVR = +1.12 EV), and rounding max_c Δ EVc up (+1.12 → +2 bit) immediately gives the minimum internal ISP Bit Headroom.\n\n3. Synthetic RAW Verification\nUsing the same 12-bit linear RGGB sensor model as Ep.07 (BL = 256, WL = 4095, RGB_sens = [0.46, 1.00, 0.56], WB = [2.174, 1.000, 1.786]), we synthesize a sunlit cumulus cloud (222% peak, 10.8% 1-channel clipped, 2.7% 2-channel clipped, 0.5% 3-channel clipped), a 6-step highlight strip (60% → 220%), and a 49-step neutral brightness ramp (0% → 240%), detecting single- or dual-channel saturation to compare three standard ISP highlight strategies:\n\n▪ Asymmetric Saturation Rails (100%): When total RAW G hits 4083 DN (right at the 4095 rail), B sits at 2401 DN and R at 2024 DN. The channels clip sequentially at G = 100% (0.00 EV), B = 179% (+0.84 EV), and R = 217% (+1.12 EV). Post-WB values diverge to G = 3839 DN, B = 6855 DN, and R = 8344 DN (exceeding the 13-bit max 8191 DN), proving why 14-bit (+2 bit Bit Headroom) is needed internally.\n▪ No Highlight Protection: At 160% (only G clipped), 0 EV turns pink RGB (254, 229, 254) (ΔE = 16.7) and -1.0 EV jumps to RGB (244, 168, 240) (ΔE = 47.4). At 220% (all 3 clipped), negative CCM terms pull -1.0 EV G all the way down to 156, producing vivid magenta RGB (254, 156, 252) (ΔE = 64.2; 0 EV reaches ΔE = 27.5).\n▪ Hard Clip vs. Highlight Reconstruction (-1.0 EV): Hard Clip flattens everything past 100% (3839 DN) into RGB (187, 187, 187) (ΔE = 23.8 luminance loss), erasing cloud shape. Highlight Reconstruction smoothly restores neutral RGB (231, 230, 231) at 160% and rises cleanly to pure white RGB (254, 254, 254) at 220%, saving the full +1.12 EV highlight roll-off.\n\n4. Review Anchors\n▪ One-Line Takeaway: Green clips first while R/B live on, AWB lifts them into magenta, and negative CCM terms pull green down—pair ISP Bit Headroom with Highlight Reconstruction to recover pure white.\n▪ Self-Check Quiz: Under WB = [2.17, 1.00, 1.79], if an ISP clamps post-WB values at 3839 DN (100%) in 12-bit integer math before running Highlight Reconstruction, can it still recover the +1.12 EV cloud detail?\n\n(Answer in the first comment 👇)\n\n#Optics #ImageQuality #ISP #CameraEngineering", "comment": "💡 Answer: No—that headroom is gone forever.\n\nHighlight Reconstruction works by borrowing unclipped brightness above 3839 DN from R and B. If the pipeline truncates post-WB values to 3839 DN before reconstruction without extra Bit Headroom (float or at least 14-bit / +2 integer bits), the +1.12 EV cloud contour carried by R and B (3839 → 8344 DN) is permanently destroyed—leaving a flat gray plateau identical to Hard Clip (RGB (187, 187, 187) at -1.0 EV)."}</script>
+<script>
+(function() {
+  var dataEl = document.getElementById("linkedin-data");
+  if (!dataEl) return;
+  var payload = JSON.parse(dataEl.textContent);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn) {
+    var done = function() {
+      var orig = btn.getAttribute("data-default-label");
+      btn.textContent = "Copied ✓";
+      btn.classList.add("copied");
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function() {
+        if (fallbackCopy(text)) done();
+      });
+    } else if (fallbackCopy(text)) {
+      done();
+    }
+  }
+
+  var isAuthor = location.protocol === "file:" || location.search.indexOf("author=1") !== -1;
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    if (isAuthor) btn.style.display = "inline-block";
+    btn.addEventListener("click", function() {
+      var key = btn.getAttribute("data-copy-target");
+      if (payload[key]) copyText(payload[key], btn);
+    });
+  });
+})();
+</script>
+</body>
+</html>

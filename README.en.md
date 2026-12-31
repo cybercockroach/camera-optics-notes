@@ -20,6 +20,7 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 | **Ep.06** | Sensor & HDR | [Light Itself Is Noisy: Read, Shot & PRNU on a PTC Curve](ep06_ptc_noise_regimes.en.md) | Slopes 0 / 0.5 / 1.0, conversion gain $g$ & PRNU ceiling | ✅ Published |
 | **Ep.07** | ISP & Color | [Off by 10 DN in Black Level (BLC): What Breaks Downstream?](ep07_blc_shadow_cast.en.md) | 3-stage AWB/CCM/Gamma lift & magenta vs. green shadow cast | ✅ Published |
 | **Ep.08** | Optics & Lenses | [Spot All Five Aberrations in One Chart: Through-Focus MTF Fingerprints & Nonlinear Coupling](ep08_five_aberrations_guide.en.md) | 5 Seidel fingerprints, wavefront phase sum & nonlinear MTF coupling | ✅ Published |
+| **Ep.09** | ISP & Color | [Why Do Overexposed Clouds Turn Pink? Asymmetric Channel Clipping, Bit Headroom & Highlight Reconstruction](ep09_pink_highlights_headroom.en.md) | G-first clipping, AWB/CCM magenta gap, Bit Headroom & reconstruction | ✅ Published |
 
 ---
 
@@ -51,7 +52,6 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 - **Zeroing the MSB of a RAW Pixel: Bit-Depth & Highlight Cast** — Bit significance & channel clipping
 - **Demosaic Trade-Offs: Bilinear vs. VNG Zipper & False Color** — Spatial resolution vs. color artifacts
 - **Why AWB Must Precede CCM** — White-preserving `[1,1,1]` & multi-illuminant CCM
-- **Why Do Overexposed Clouds Turn Pink? Asymmetric Channel Clipping, Bit Headroom & Highlight Reconstruction** — G-first saturation, AWB gain overshoot & Hard Clip vs. Highlight Reconstruction trade-off
 - **Is Lower $\Delta E$ Always Better? CCM Aggressiveness vs. Low-Light Chroma Noise** — Off-diagonal CCM noise amplification, $\Delta E_{2000}$ & OTP white balance
 - **Gamma Isn't Brightness: Bit Allocation from Linear Light to Vision** — Linear processing boundaries
 - **When Sharpening (USM) Pushes MTF Above 1.0: Fake Sharpness vs. Capacity** — USM overshoot, Monotone vs. LOESS & Information Capacity / SNRi

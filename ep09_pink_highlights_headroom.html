@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ep.09｜白雲過曝為什麼會變粉紫色？非對稱通道飽和、Bit Headroom 與高光重建</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --border: #d0d7de;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .nav-brand:hover { background: #e5e7eb; }
+    .nav-btn {
+      font-size: 0.9em;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .copy-btn {
+      display: none;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: #ffffff;
+      background: #0a66c2;
+      border: 1px solid #0a66c2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #004182; border-color: #004182; }
+    .copy-btn-secondary {
+      color: #0a66c2;
+      background: #ffffff;
+    }
+    .copy-btn-secondary:hover { background: var(--accent-soft); color: #004182; }
+    .copy-btn.copied {
+      background: #1a7f37;
+      border-color: #1a7f37;
+      color: #ffffff;
+    }
+    .lang-pill {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .container {
+      max-width: 840px;
+      margin: 28px auto 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75em;
+      line-height: 1.3;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25em;
+      margin-top: 1.6em;
+      margin-bottom: 0.55em;
+      color: #0f172a;
+    }
+    h3 {
+      font-size: 1.06em;
+      margin-top: 1.35em;
+      margin-bottom: 0.45em;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+      color: #0f172a;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0.75em 0; }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.25em auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    blockquote {
+      margin: 1em 0;
+      padding: 8px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0.25em 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0;
+      font-size: 0.94em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    details.quiz-box {
+      margin-top: 1em;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: #f8fbff;
+      padding: 10px 16px;
+    }
+    details.quiz-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    details.quiz-box[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #bfdbfe;
+    }
+    .quiz-answer p { margin: 0.4em 0; }
+    .is-index .nav-inner,
+    .is-index .container {
+      max-width: 960px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 1em 0 0.85em;
+    }
+    .filter-pill {
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .filter-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .filter-count {
+      font-weight: 500;
+      opacity: 0.78;
+      margin-left: 4px;
+      font-size: 0.92em;
+    }
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cat-c0 { background: #e8f1ff; color: #1d4ed8; }
+    .cat-c1 { background: #e6f7f1; color: #0f766e; }
+    .cat-c2 { background: #f3ecff; color: #6d28d9; }
+    .cat-c3 { background: #fef3c7; color: #b45309; }
+    .cat-c4 { background: #ffe4e6; color: #be123c; }
+    .is-index table th:nth-child(1),
+    .is-index table td:nth-child(1),
+    .is-index table th:nth-child(2),
+    .is-index table td:nth-child(2),
+    .is-index table th:nth-child(5),
+    .is-index table td:nth-child(5) {
+      white-space: nowrap;
+      text-align: center;
+    }
+    .is-index tbody tr:nth-child(even) td { background: transparent; }
+    .is-index tbody tr.row-even td { background: #fafbfc; }
+    .is-index tbody tr:hover td { background: #f3f7fc; }
+    .is-index tbody tr.row-hidden { display: none; }
+    @media (max-width: 680px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 22px 18px;
+      }
+    }
+    @media print {
+      .top-nav, .filter-bar { display: none; }
+      body { background: #ffffff; }
+      .container {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-left"><a class="nav-brand" href="index.html">系列目錄</a><a class="nav-btn" href="ep08_five_aberrations_guide.html">&larr; Ep.08</a></div>
+    <div class="nav-right"><button type="button" class="copy-btn" data-copy-target="post" data-default-label="複製 LinkedIn 貼文">複製 LinkedIn 貼文</button><button type="button" class="copy-btn copy-btn-secondary" data-copy-target="comment" data-default-label="複製留言答案">複製留言答案</button><a class="lang-pill" href="ep09_pink_highlights_headroom.en.html">English</a></div>
+  </div>
+</nav>
+<main class="container">
+<h1>Ep.09｜白雲過曝為什麼會變粉紫色？非對稱通道飽和、Bit Headroom 與高光重建</h1>
+<p><a href="ep09_pink_highlights_headroom.en.html">English Version</a> · <a href="index.html">系列目錄</a></p>
+<p><img alt="Ep.09 Pink Highlights: Asymmetric Clipping, Bit Headroom &amp; Highlight Reconstruction" src="images/ep09_pink_highlights_headroom.png" /></p>
+<h2>1. 反直覺現象</h2>
+<p>純白色的太陽雲過曝後，照理說最多變成「死白一片」，怎麼常常整坨染成詭異的<strong>粉紅／紫紅色</strong>？就連沒特別拉暗的正常曝光（<code>0 EV</code>），雲心都會泛出粉紫（<code>RGB (254, 213, 254)</code>、<code>ΔE = 27.5</code>）；一旦後製拉回 <code>-1.0 EV</code> 想救回雲朵層次，粉紫色更是直接炸開成 <strong><code>RGB (254, 156, 252)</code>（<code>ΔE = 64.2</code>）</strong>！這其實是 Ep.07 黑電平（暗部下限）的鏡像兄弟——<strong>亮部上限的不對稱截斷</strong>。</p>
+<h2>2. 核心物理</h2>
+<p>白雲過曝變粉紫，背後是三條連續的物理與 ISP 連鎖反應：</p>
+<ol>
+<li><strong>綠通道率先撞頂，R／B 卻還活著</strong>：拜耳感測器在 RAW 域的 <code>G</code> 靈敏度通常遠高於 <code>R</code> 與 <code>B</code>（本例 <code>[0.46, 1.00, 0.56]</code>）。白雲亮度一過 <code>100%</code>（扣除 BL 後 <code>3839 DN</code>）滿曝門檻，<code>G</code> 就先撞死在 12-bit 上限 <code>4095 DN</code>，但此時 <code>R</code>、<code>B</code> 只有一半左右的電位，還有 <strong><code>+0.84 ~ +1.12 EV</code></strong> 的真實亮度資訊沒有飽和。</li>
+<li><strong>AWB 放大＋CCM 負係數把 <code>G</code> 再往下拉（連三通道全爆也最粉紅）</strong>：進入白平衡後，<code>G</code> 卡死在 <code>3839 DN</code>，<code>B</code> 卻一路衝到 <strong><code>6855 DN</code></strong>、<code>R</code> 更飆到 <strong><code>8344 DN</code></strong>——直接衝破 13-bit 上限 <code>8191 DN</code>（所以 ISP 內部至少得留到 14-bit、也就是 <strong>+2 bit Bit Headroom</strong> 才裝得下！）；很多人以為「亮到三通道全爆就會變回純白」，但其實三通道全撞 <code>4095 DN</code>（<code>[3839, 3839, 3839]</code>）進 AWB 後照樣會被拉開成 <code>[8344, 3839, 6855]</code>，<strong>沒有保護時反而最粉紅</strong>。接著白點守恆 CCM（對角線 <code>&gt; 1</code>、非對角線 <code>&lt; 0</code>）透過負係數<strong>反過來把 <code>G</code> 越壓越低</strong>，紫紅色差進一步炸開。</li>
+<li><strong>硬截斷（Hard Clip）vs. 高光重建（Highlight Reconstruction）的取捨</strong>：直接把三通道硬鎖在 <code>G</code> 滿值天花板 <strong><code>3839 DN</code></strong>（<strong>Hard Clip</strong>）雖然保住中性灰，但會犧牲掉所有超過 <code>100%</code> 的雲朵層次，變成一塊死平的灰紙板；<strong>高光重建（Highlight Reconstruction）</strong>在 <strong><code>100%–217%</code></strong>（<code>G</code> 爆但 <code>R</code>／<code>B</code> 仍未飽和）會借用 <code>R</code>／<code>B</code> <strong>完整救回 <code>+1.12 EV</code> 的雲層立體感</strong>，到了 <strong><code>&gt; 217%</code></strong> 三通道全爆區雖然紋理已不可逆，仍會鎖回乾淨純白去除粉紫。</li>
+</ol>
+<p>$$L_{\text{sat}, c} = \frac{1}{s_c} = g_c, \;\; \Delta \text{EV}_c = \text{log}_2(g_c)$$</p>
+<p>其中 $s_c$ 是通道 $c$（<code>R / G / B</code>）相對綠通道的原始靈敏度、$g_c = 1/s_c$ 是白平衡增益（<code>WB Gain</code>）：左式代表各通道的飽和門檻<strong>剛好等於它的 WB 增益</strong>（$g_B = 1.79 \rightarrow$ <code>179%</code>、$g_R = 2.17 \rightarrow$ <code>217%</code>）；右式則換算出多救得回的曝光檔數（$\Delta \text{EV}_B =$ <code>+0.84 EV</code>、$\Delta \text{EV}_R =$ <code>+1.12 EV</code>），而把 $\max_c \Delta \text{EV}_c$ 無條件進位（<code>+1.12 → +2 bit</code>）就是 ISP 內部最少要多留的 <strong>Bit Headroom</strong>。</p>
+<h2>3. 合成 RAW 實測驗證</h2>
+<p>延續 Ep.07 相同的 12-bit 線性 RGGB 感測器模型（<code>BL = 256</code>、<code>WL = 4095</code>、<code>RGB_sens = [0.46, 1.00, 0.56]</code>、<code>WB = [2.174, 1.000, 1.786]</code>），分別合成「藍天白雲場景」（最高亮度 <strong><code>222%</code></strong>，<code>10.8%</code> 像素僅 <code>G</code> 飽和、<code>2.7%</code> 像素 <code>G+B</code> 飽和、<code>0.5%</code> 像素三通道全飽和）、6 階高光色塊條（<strong><code>60% → 220%</code></strong>）與 49 階中性亮度斜坡（<strong><code>0% → 240%</code></strong>），偵測單一或雙通道飽和並對照三種常見 ISP 高光策略：</p>
+<ul>
+<li><strong>非對稱飽和門檻（<code>100%</code> 處 <code>G</code> 率先撞頂）</strong>：實測原始總值 <code>G = 4083 DN</code>（貼近 <code>4095</code> 滿值）時，<code>B</code> 僅 <strong><code>2401 DN</code></strong>、<code>R</code> 僅 <strong><code>2024 DN</code></strong>；三通道依序錯開在 <code>G = 100% (0.00 EV)</code>、<code>B = 179% (+0.84 EV)</code>、<code>R = 217% (+1.12 EV)</code> 飽和。過白平衡後 <code>G</code> 停在 <code>3839 DN</code>、<code>B</code> 衝到 <strong><code>6855 DN</code></strong>、<code>R</code> 飆上 <strong><code>8344 DN</code></strong>（超越 13-bit 上限 <code>8191 DN</code>），因此 ISP 內部必須留到 <strong>14-bit（<code>+2 bit</code> Bit Headroom）</strong>才不會提前截斷。</li>
+<li><strong>無高光保護（No Highlight Protection）的粉紫災情</strong>：在只有 <code>G</code> 飽和的 <strong><code>160%</code></strong> 處，正常曝光 <code>0 EV</code> 已染成 <strong><code>RGB (254, 229, 254)</code></strong>（<code>ΔE = 16.7</code>），拉回 <code>-1.0 EV</code> 後更炸裂為 <strong><code>RGB (244, 168, 240)</code></strong>（<code>ΔE = 47.4</code>）；到了三通道全飽和的 <strong><code>220%</code></strong> 處，CCM 負係數更把 <code>-1.0 EV</code> 的 <code>G</code> 壓低到 <strong><code>156</code></strong>，形成 <strong><code>RGB (254, 156, 252)</code></strong> 的極端洋紅（<code>ΔE = 64.2</code>，<code>0 EV</code> 亦有 <code>ΔE = 27.5</code>）。</li>
+<li><strong>硬截斷 vs. 高光重建的 <code>-1.0 EV</code> 對決</strong>：<strong>硬截斷（Hard Clip）</strong>在超過 <code>100%</code>（<code>3839 DN</code>）後整片鎖死在 <strong><code>RGB (187, 187, 187)</code></strong>（亮度損失 <code>ΔE = 23.8</code>），白雲變成扁平灰貼紙；<strong>高光重建（Highlight Reconstruction）</strong>則在 <code>160%</code> 精準還原為中性 <strong><code>RGB (231, 230, 231)</code></strong>、於 <code>220%</code> 平順拉升至純白 <strong><code>RGB (254, 254, 254)</code></strong>，把 <code>+1.12 EV</code> 雲層過渡完整救回。</li>
+</ul>
+<h2>4. 複習錨點</h2>
+<ul>
+<li><strong>一句話口訣</strong>：「綠先撞頂紅藍活、白平衡放大變洋紅；CCM 負項往下壓，Bit Headroom 配高光重建救純白。」</li>
+<li><strong>自我快問快答</strong>：如果改把感測器對著純白燈光拍到過曝（<code>WB = [2.17, 1.00, 1.79]</code>），而且我們在 ISP <strong>內部</strong>只用 12-bit 無號整數把 AWB 後的數值截斷在 <code>3839 DN</code>（<code>100%</code>），之後才做高光重建（Highlight Reconstruction），還能救回那 <code>+1.12 EV</code> 的白雲層次嗎？</li>
+</ul>
+<details class="quiz-box">
+  <summary>點我看答案</summary>
+  <div class="quiz-answer"><p><strong>救不回來！</strong></p>
+<p>因為高光重建的原理是利用「尚未飽和的 <code>R</code>、<code>B</code> 通道」推算真正超過 <code>3839 DN</code> 的高亮亮度。如果在 AWB 之後、高光重建之前沒有保留額外的 <strong>Bit Headroom</strong>（例如 float 或至少 14-bit / <code>+2 bit</code> 動態範圍），把 <code>3839 ~ 8344 DN</code> 提前截斷成 <code>3839 DN</code>，那 <code>R</code>、<code>B</code> 攜帶的 <code>+1.12 EV</code> 雲層起伏就已經永久遺失，後段無論怎麼重建，最高也只會得到跟硬截斷（Hard Clip）一樣死平的 <code>RGB (187, 187, 187)</code>。</p></div>
+</details>
+</main>
+<script type="application/json" id="linkedin-data">{"post": "Ep.09｜白雲過曝為什麼會變粉紫色？非對稱通道飽和、Bit Headroom 與高光重建\n\n1. 反直覺現象\n純白色的太陽雲過曝後，照理說最多變成「死白一片」，怎麼常常整坨染成詭異的粉紅／紫紅色？就連沒特別拉暗的正常曝光（0 EV），雲心都會泛出粉紫（RGB (254, 213, 254)、ΔE = 27.5）；一旦後製拉回 -1.0 EV 想救回雲朵層次，粉紫色更是直接炸開成 RGB (254, 156, 252)（ΔE = 64.2）！這其實是 Ep.07 黑電平（暗部下限）的鏡像兄弟——亮部上限的不對稱截斷。\n\n2. 核心物理\n白雲過曝變粉紫，背後是三條連續的物理與 ISP 連鎖反應：\n\n1. 綠通道率先撞頂，R／B 卻還活著：拜耳感測器在 RAW 域的 G 靈敏度通常遠高於 R 與 B（本例 [0.46, 1.00, 0.56]）。白雲亮度一過 100%（扣除 BL 後 3839 DN）滿曝門檻，G 就先撞死在 12-bit 上限 4095 DN，但此時 R、B 只有一半左右的電位，還有 +0.84 ~ +1.12 EV 的真實亮度資訊沒有飽和。\n2. AWB 放大＋CCM 負係數把 G 再往下拉（連三通道全爆也最粉紅）：進入白平衡後，G 卡死在 3839 DN，B 卻一路衝到 6855 DN、R 更飆到 8344 DN——直接衝破 13-bit 上限 8191 DN（所以 ISP 內部至少得留到 14-bit、也就是 +2 bit Bit Headroom 才裝得下！）；很多人以為「亮到三通道全爆就會變回純白」，但其實三通道全撞 4095 DN（[3839, 3839, 3839]）進 AWB 後照樣會被拉開成 [8344, 3839, 6855]，沒有保護時反而最粉紅。接著白點守恆 CCM（對角線 > 1、非對角線 < 0）透過負係數反過來把 G 越壓越低，紫紅色差進一步炸開。\n3. 硬截斷（Hard Clip）vs. 高光重建（Highlight Reconstruction）的取捨：直接把三通道硬鎖在 G 滿值天花板 3839 DN（Hard Clip）雖然保住中性灰，但會犧牲掉所有超過 100% 的雲朵層次，變成一塊死平的灰紙板；高光重建（Highlight Reconstruction）在 100%–217%（G 爆但 R／B 仍未飽和）會借用 R／B 完整救回 +1.12 EV 的雲層立體感，到了 > 217% 三通道全爆區雖然紋理已不可逆，仍會鎖回乾淨純白去除粉紫。\n\nLsat, c = 1/sc = gc, Δ EVc = log2(gc)\n\n其中 sc 是通道 c（R / G / B）相對綠通道的原始靈敏度、gc = 1/sc 是白平衡增益（WB Gain）：左式代表各通道的飽和門檻剛好等於它的 WB 增益（gB = 1.79 → 179%、gR = 2.17 → 217%）；右式則換算出多救得回的曝光檔數（Δ EVB = +0.84 EV、Δ EVR = +1.12 EV），而把 max_c Δ EVc 無條件進位（+1.12 → +2 bit）就是 ISP 內部最少要多留的 Bit Headroom。\n\n3. 合成 RAW 實測驗證\n延續 Ep.07 相同的 12-bit 線性 RGGB 感測器模型（BL = 256、WL = 4095、RGB_sens = [0.46, 1.00, 0.56]、WB = [2.174, 1.000, 1.786]），分別合成「藍天白雲場景」（最高亮度 222%，10.8% 像素僅 G 飽和、2.7% 像素 G+B 飽和、0.5% 像素三通道全飽和）、6 階高光色塊條（60% → 220%）與 49 階中性亮度斜坡（0% → 240%），偵測單一或雙通道飽和並對照三種常見 ISP 高光策略：\n\n▪ 非對稱飽和門檻（100% 處 G 率先撞頂）：實測原始總值 G = 4083 DN（貼近 4095 滿值）時，B 僅 2401 DN、R 僅 2024 DN；三通道依序錯開在 G = 100% (0.00 EV)、B = 179% (+0.84 EV)、R = 217% (+1.12 EV) 飽和。過白平衡後 G 停在 3839 DN、B 衝到 6855 DN、R 飆上 8344 DN（超越 13-bit 上限 8191 DN），因此 ISP 內部必須留到 14-bit（+2 bit Bit Headroom）才不會提前截斷。\n▪ 無高光保護（No Highlight Protection）的粉紫災情：在只有 G 飽和的 160% 處，正常曝光 0 EV 已染成 RGB (254, 229, 254)（ΔE = 16.7），拉回 -1.0 EV 後更炸裂為 RGB (244, 168, 240)（ΔE = 47.4）；到了三通道全飽和的 220% 處，CCM 負係數更把 -1.0 EV 的 G 壓低到 156，形成 RGB (254, 156, 252) 的極端洋紅（ΔE = 64.2，0 EV 亦有 ΔE = 27.5）。\n▪ 硬截斷 vs. 高光重建的 -1.0 EV 對決：硬截斷（Hard Clip）在超過 100%（3839 DN）後整片鎖死在 RGB (187, 187, 187)（亮度損失 ΔE = 23.8），白雲變成扁平灰貼紙；高光重建（Highlight Reconstruction）則在 160% 精準還原為中性 RGB (231, 230, 231)、於 220% 平順拉升至純白 RGB (254, 254, 254)，把 +1.12 EV 雲層過渡完整救回。\n\n4. 複習錨點\n▪ 一句話口訣：「綠先撞頂紅藍活、白平衡放大變洋紅；CCM 負項往下壓，Bit Headroom 配高光重建救純白。」\n▪ 自我快問快答：如果改把感測器對著純白燈光拍到過曝（WB = [2.17, 1.00, 1.79]），而且我們在 ISP 內部只用 12-bit 無號整數把 AWB 後的數值截斷在 3839 DN（100%），之後才做高光重建（Highlight Reconstruction），還能救回那 +1.12 EV 的白雲層次嗎？\n\n（答案放在第一則留言 👇）\n\n#Optics #ImageQuality #ISP #CameraEngineering", "comment": "💡 答案：救不回來！\n\n因為高光重建的原理是利用「尚未飽和的 R、B 通道」推算真正超過 3839 DN 的高亮亮度。如果在 AWB 之後、高光重建之前沒有保留額外的 Bit Headroom（例如 float 或至少 14-bit / +2 bit 動態範圍），把 3839 ~ 8344 DN 提前截斷成 3839 DN，那 R、B 攜帶的 +1.12 EV 雲層起伏就已經永久遺失，後段無論怎麼重建，最高也只會得到跟硬截斷（Hard Clip）一樣死平的 RGB (187, 187, 187)。"}</script>
+<script>
+(function() {
+  var dataEl = document.getElementById("linkedin-data");
+  if (!dataEl) return;
+  var payload = JSON.parse(dataEl.textContent);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn) {
+    var done = function() {
+      var orig = btn.getAttribute("data-default-label");
+      btn.textContent = "已複製 ✓";
+      btn.classList.add("copied");
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function() {
+        if (fallbackCopy(text)) done();
+      });
+    } else if (fallbackCopy(text)) {
+      done();
+    }
+  }
+
+  var isAuthor = location.protocol === "file:" || location.search.indexOf("author=1") !== -1;
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    if (isAuthor) btn.style.display = "inline-block";
+    btn.addEventListener("click", function() {
+      var key = btn.getAttribute("data-copy-target");
+      if (payload[key]) copyText(payload[key], btn);
+    });
+  });
+})();
+</script>
+</body>
+</html>
