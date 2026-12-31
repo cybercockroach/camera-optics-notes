@@ -45,6 +45,7 @@
 - **壞點校正 (DPC) 的兩難：為何產線嚴禁叢聚壞點，閾值太緊反而糊掉？** — Hot/Dead Pixels、Cluster 限制與 DPC 誤殺銳利細節
 - **HDR Sensor 為什麼會有 SNR Drop？DCG + LOFIC 硬切 vs. 平滑融合** — Full Well 切換點與過渡帶權衡
 - **傳統 PTC 模型遇到 HDR 為什麼全面失準？** — 非線性壓縮與 Step Chart DR 評估
+- **連錄 20 分鐘為何右下角冒紫霧？暗電流熱倍增、自發熱梯度與 OB 鉗位失效** — 每升 $7^\circ\text{C}$ 暗電流倍增、熱角殘餘 BLC 染紫與不可逆的 $\sqrt{N_{\text{dark}}}$ 散粒雜訊
 
 ### ISP 與色彩
 - **把像素最高位元歸零會怎樣？看懂 RAW Bit-Depth 與高亮色偏** — 位元權重與通道溢位色偏

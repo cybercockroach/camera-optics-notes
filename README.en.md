@@ -45,6 +45,7 @@ Fixed structure: **Counterintuitive Trap → Core Physics → Synthetic RAW Veri
 - **The DPC Trade-Off: Why Factories Ban Cluster Defects & Tight Thresholds Blur Detail** — Hot/dead pixels, 2x2 clusters & DPC false-positive edge erosion
 - **Why HDR Sensors Show SNR Drops: DCG + LOFIC Switching** — Full-well transitions vs. smooth blending
 - **Why Classic PTC Fails on HDR Sensors** — Nonlinear compression & Step-Chart DR
+- **Why Does a Corner Turn Purple After 20 Minutes of Recording? Thermal Dark Current, Self-Heating Gradient & OB Failure** — $7^\circ\text{C}$ dark-current doubling, local residual BLC magenta glow & irreducible $\sqrt{N_{\text{dark}}}$ shot noise
 
 ### ISP & Color
 - **Zeroing the MSB of a RAW Pixel: Bit-Depth & Highlight Cast** — Bit significance & channel clipping
